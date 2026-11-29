@@ -1,0 +1,2371 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="久诚的 CTF 学习笔记">
+      
+      
+        <meta name="author" content="Jiucheng">
+      
+      
+        <link rel="canonical" href="https://jiuchengovo.github.io/study/oop/object-lifetime/">
+      
+      
+        <link rel="prev" href="../classes-and-objects/">
+      
+      
+        <link rel="next" href="../inheritance/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../theme/assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Lec 2 对象生命周期 - Jiucheng's CTF Note</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../theme/css/variables.css?v=9f9b41943f15">
+    
+      <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
+    
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=b259d1c8f5a1">
+    
+      <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <link rel="preload" as="style" href="/theme/css/github.min.css">
+  <link rel="preload" as="style" href="/theme/css/github-dark.min.css">
+  <script>
+    (function () {
+      try {
+        var saved = (typeof __md_get === "function") ? __md_get("__palette") : null;
+        var scheme;
+        if (saved && saved.color && saved.color.scheme) {
+          // 尊重用户已保存的选择
+          scheme = saved.color.scheme;
+        } else {
+          // 站点默认深色
+          scheme = "slate";
+        }
+        document.documentElement.setAttribute("data-md-color-scheme", scheme);
+        var hljsTheme = document.createElement("link");
+        hljsTheme.id = "hljs-theme";
+        hljsTheme.rel = "stylesheet";
+        hljsTheme.href = scheme === "slate"
+          ? "/theme/css/github-dark.min.css"
+          : "/theme/css/github.min.css";
+        document.head.appendChild(hljsTheme);
+        var attach = function () {
+          document.body.setAttribute("data-md-color-scheme", scheme);
+          new MutationObserver(function () {
+            var s = document.body.getAttribute("data-md-color-scheme");
+            if (s) document.documentElement.setAttribute("data-md-color-scheme", s);
+          }).observe(document.body, {
+            attributes: true,
+            attributeFilter: ["data-md-color-scheme"],
+          });
+        };
+        if (document.body) {
+          attach();
+        } else {
+          new MutationObserver(function (_, obs) {
+            if (document.body) {
+              attach();
+              obs.disconnect();
+            }
+          }).observe(document.documentElement, { childList: true });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lec-2-对象生命周期" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+      <!-- Jiucheng 字体图标 Logo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
+  <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
+</svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lec 2 对象生命周期
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Jiuchengovo.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  工具
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../diaries/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  随笔
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+      <!-- Jiucheng 字体图标 Logo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
+  <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
+</svg>
+    </a>
+    Jiucheng's CTF Note
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Jiuchengovo.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ctf/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CTF 夺旗赛
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CTF 夺旗赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%200/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Lab%201%EF%BC%9AWeb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Web_Lab1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Pwn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pwn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Lab%201%20Misc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/rev%20lab%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Misc%20Lab%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%203/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Misc%20Lab%203/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 面向对象程序设计
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ 面向对象程序设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../classes-and-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 1 类与对象
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 2 对象生命周期
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 2 对象生命周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#构造函数constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构造函数（Constructor）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="构造函数（Constructor）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#编译器何时提供默认构造函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器何时提供默认构造函数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#初始化列表和函数体赋值有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初始化列表和函数体赋值有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#成员变量的初始化顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成员变量的初始化顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#析构函数destructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        析构函数（Destructor）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="析构函数（Destructor）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#执行时机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        执行时机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#构造与析构顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构造与析构顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#拷贝构造与拷贝赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拷贝构造与拷贝赋值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="拷贝构造与拷贝赋值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#拷贝构造" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拷贝构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#拷贝赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拷贝赋值
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#深拷贝与浅拷贝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深拷贝与浅拷贝
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="深拷贝与浅拷贝">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#浅拷贝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        浅拷贝
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#深拷贝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深拷贝
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 3 继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/ads-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS 算法可视化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/sports-check-in/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科技打卡
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../diaries/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随笔
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    随笔
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../diaries/nansanhuan-east-road/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    《南三环东路》
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#构造函数constructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构造函数（Constructor）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="构造函数（Constructor）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#编译器何时提供默认构造函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        编译器何时提供默认构造函数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#初始化列表和函数体赋值有什么区别" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        初始化列表和函数体赋值有什么区别？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#成员变量的初始化顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成员变量的初始化顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#析构函数destructor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        析构函数（Destructor）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="析构函数（Destructor）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#执行时机" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        执行时机
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#构造与析构顺序" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        构造与析构顺序
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#拷贝构造与拷贝赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拷贝构造与拷贝赋值
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="拷贝构造与拷贝赋值">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#拷贝构造" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拷贝构造
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#拷贝赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        拷贝赋值
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#深拷贝与浅拷贝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深拷贝与浅拷贝
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="深拷贝与浅拷贝">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#浅拷贝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        浅拷贝
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#深拷贝" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        深拷贝
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+    <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io/edit/master/docs/study/oop/object-lifetime.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+
+
+
+<h1 id="lec-2-对象生命周期">Lec 2 对象生命周期<a class="headerlink" href="#lec-2-对象生命周期" title="Permanent link">&para;</a></h1>
+<p><img alt="对象的创建、使用、拷贝与销毁流程" src="../images/image.png" /></p>
+<h2 id="构造函数constructor">构造函数（Constructor）<a class="headerlink" href="#构造函数constructor" title="Permanent link">&para;</a></h2>
+<p>构造函数的作用是在对象创建时完成初始化，使对象进入合法的初始状态</p>
+<p>不同的创建方式会调用不同的构造函数</p>
+<pre class="highlight"><code class="language-cpp">class A {
+    int x;
+
+public:
+    A() : x(0) {}       // 默认构造函数
+    A(int n) : x(n) {}  // 有参构造函数
+};</code></pre>
+<h3 id="编译器何时提供默认构造函数">编译器何时提供默认构造函数？<a class="headerlink" href="#编译器何时提供默认构造函数" title="Permanent link">&para;</a></h3>
+<p>如果只有下面这个有参构造函数</p>
+<pre class="highlight"><code class="language-cpp">class A {
+public:
+    A(int n) {}
+};</code></pre>
+<p>那么</p>
+<pre class="highlight"><code class="language-cpp">A a;      // ❌
+A b(10);  // ✅</code></pre>
+<p>这说明如果程序员已经声明了构造函数，编译器就不会再隐式声明默认构造函数。如果我们仍然需要默认构造函数，可以主动声明 <code>A() = default;</code>。</p>
+<h3 id="初始化列表和函数体赋值有什么区别">初始化列表和函数体赋值有什么区别？<a class="headerlink" href="#初始化列表和函数体赋值有什么区别" title="Permanent link">&para;</a></h3>
+<p><img alt="初始化列表与构造函数体赋值的对照" src="../images/image-1.png" /></p>
+<pre class="highlight"><code class="language-cpp">// 写法一：在初始化列表中初始化 x
+A(int n) : x(n) {}
+
+// 写法二：进入构造函数体后给 x 赋值
+A(int n) {
+    x = n;
+}</code></pre>
+<p>哪些情况下必须使用初始化列表？</p>
+<table>
+<thead>
+<tr>
+<th>成员类型</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>没有默认成员初始化器的 const 成员</td>
+<td>不能先创建再赋值</td>
+</tr>
+<tr>
+<td>没有默认成员初始化器的引用成员</td>
+<td>引用必须在初始化时绑定</td>
+</tr>
+<tr>
+<td>没有可用默认构造函数的成员对象</td>
+<td>必须指定如何构造它</td>
+</tr>
+<tr>
+<td>没有可用默认构造函数的父类</td>
+<td>必须指定如何构造父类</td>
+</tr>
+</tbody>
+</table>
+<h3 id="成员变量的初始化顺序">成员变量的初始化顺序<a class="headerlink" href="#成员变量的初始化顺序" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-cpp">class A {
+    int x;
+    int y;
+
+public:
+    A() : y(20), x(10) {}
+};</code></pre>
+<p>虽然初始化列表中 y 写在前面，但实际上仍然是先初始化 x，再初始化 y。</p>
+<p>成员变量的初始化顺序取决于它们在类中的声明顺序，而不是初始化列表中的书写顺序。</p>
+<p>因此建议初始化列表的书写顺序与成员声明顺序保持一致。</p>
+<pre class="highlight"><code class="language-cpp">class A {
+    int x;
+
+public:
+    A(int n) : x(n) {}
+};
+
+class B {
+    A a;
+    const int y;
+
+public:
+    // 此处补充构造函数
+    B(int n, int m) : a(n), y(m) {}
+};</code></pre>
+<h2 id="析构函数destructor">析构函数（Destructor）<a class="headerlink" href="#析构函数destructor" title="Permanent link">&para;</a></h2>
+<p>构造函数负责对象的创建，析构函数（Destructor）负责对象销毁时的清理工作。</p>
+<p>析构函数有以下基本特点：</p>
+<ul>
+<li>函数名为 ~类名()。</li>
+<li>没有返回类型，也没有参数。</li>
+<li>一个类不能重载出多个析构函数。</li>
+<li>对象被销毁时自动调用析构函数。</li>
+<li>如果没有自己声明析构函数，编译器会隐式声明析构函数。</li>
+</ul>
+<h3 id="执行时机">执行时机<a class="headerlink" href="#执行时机" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>创建方式</th>
+<th>析构时机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A a;</code>（普通局部变量）</td>
+<td>离开作用域</td>
+</tr>
+<tr>
+<td><code>A* p = new A;</code></td>
+<td>执行 <code>delete p</code></td>
+</tr>
+<tr>
+<td><code>A a[3];</code>（局部数组）</td>
+<td>离开作用域</td>
+</tr>
+<tr>
+<td><code>A* p = new A[3];</code></td>
+<td>执行 <code>delete[] p</code></td>
+</tr>
+<tr>
+<td><code>static A a;</code></td>
+<td>正常程序终止时</td>
+</tr>
+</tbody>
+</table>
+<p>特别注意下面这种情况：</p>
+<pre class="highlight"><code class="language-cpp">void f() {
+    A* p = new A;
+}</code></pre>
+<p>函数结束时，局部指针 p 消失了，但是 new A 创建的对象并没有被销毁，因此会产生内存泄漏。</p>
+<p>正确写法：</p>
+<pre class="highlight"><code class="language-cpp">void f() {
+    A* p = new A;
+    delete p;
+}</code></pre>
+<h3 id="构造与析构顺序">构造与析构顺序<a class="headerlink" href="#构造与析构顺序" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-cpp">class A {
+    int id;
+
+public:
+    A(int n) : id(n) {
+        cout &lt;&lt; "C" &lt;&lt; id &lt;&lt; endl;
+    }
+
+    ~A() {
+        cout &lt;&lt; "D" &lt;&lt; id &lt;&lt; endl;
+    }
+};
+
+int main() {
+    A a(1);
+    A b(2);
+    A c(3);
+}</code></pre>
+<p><img alt="三个局部对象按创建顺序构造、按相反顺序析构" src="../images/image-2.png" /></p>
+<h2 id="拷贝构造与拷贝赋值">拷贝构造与拷贝赋值<a class="headerlink" href="#拷贝构造与拷贝赋值" title="Permanent link">&para;</a></h2>
+<pre class="highlight"><code class="language-cpp">A a(10);
+A b = a;
+b = a;</code></pre>
+<p>这里面虽然第二行和第三行都有等号，但是它们调用的是完全不同的函数。</p>
+<p>第二行是拷贝构造，<code>b</code> 原本不存在，现在创建 <code>b</code>。</p>
+<p>第三行是拷贝赋值，<code>b</code> 已经存在，只是修改其内容。</p>
+<h3 id="拷贝构造">拷贝构造<a class="headerlink" href="#拷贝构造" title="Permanent link">&para;</a></h3>
+<p>构造函数可以如下写</p>
+<pre class="highlight"><code class="language-cpp">A(const A&amp; other) : x(other.x) {}
+
+
+A a(10);
+// 下面两种写法都会调用拷贝构造函数
+A b(a);
+A c = a;</code></pre>
+<h3 id="拷贝赋值">拷贝赋值<a class="headerlink" href="#拷贝赋值" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-cpp">A&amp; operator=(const A&amp; other){
+    x = other.x;
+    return *this;
+}
+
+a = b = c;
+a.operator=(b.operator=(c));</code></pre>
+<h2 id="深拷贝与浅拷贝">深拷贝与浅拷贝<a class="headerlink" href="#深拷贝与浅拷贝" title="Permanent link">&para;</a></h2>
+<p>编译器生成的拷贝构造函数和拷贝赋值运算符会逐个拷贝成员。像前面的 <code>int x</code>，直接拷贝它的值就可以了。但如果成员是指针，直接拷贝指针只会复制它保存的地址。</p>
+<h3 id="浅拷贝">浅拷贝<a class="headerlink" href="#浅拷贝" title="Permanent link">&para;</a></h3>
+<p>假设 <code>Array</code> 的拷贝构造函数这样写：</p>
+<pre class="highlight"><code class="language-cpp">Array(const Array&amp; other) : data(other.data), size(other.size) {}</code></pre>
+<p>这时 <code>Array b = a;</code> 会让 <code>a.data</code> 和 <code>b.data</code> 指向同一块数组。执行 <code>b.set(0, 100);</code>，再读 <code>a.get(0)</code> 也会得到 100。</p>
+<p>如果两个对象的析构函数都会执行 <code>delete[] data</code>，先析构的对象会释放数组，另一个对象的指针就成了悬空指针。之后再释放同一块内存会导致未定义行为。</p>
+<h3 id="深拷贝">深拷贝<a class="headerlink" href="#深拷贝" title="Permanent link">&para;</a></h3>
+<p>如果我们希望每个 <code>Array</code> 都有自己的数组，就要重新申请一块内存，再把原数组的元素逐个拷贝过去。这样修改其中一个对象，就不会影响另一个对象。</p>
+<ul>
+<li>拷贝构造时，新的对象还没有数组，直接申请内存再拷贝。</li>
+<li>拷贝赋值时，左边的对象已经有自己的数组。先申请新数组并拷贝元素，再释放旧数组。这样即使申请失败，原来的数组也还在。</li>
+<li><code>this == &amp;other</code> 表示自赋值（例如 <code>a = a;</code>），原来的内容直接保留。</li>
+</ul>
+<pre class="highlight"><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Array {
+private:
+    int* data;
+    int size;
+
+public:
+    Array(int n) : data(new int[n]()), size(n) {}
+
+    ~Array() {
+        delete[] data;
+    }
+
+    Array(const Array&amp; other) : data(new int[other.size]), size(other.size) {
+        for (int i = 0; i &lt; size; i++) {
+            data[i] = other.data[i];
+        }
+    }
+
+    Array&amp; operator=(const Array&amp; other) {
+        if (this != &amp;other) {
+            int* temp = new int[other.size];
+            for (int i = 0; i &lt; other.size; i++) {
+                temp[i] = other.data[i];
+            }
+            delete[] data;
+            data = temp;
+            size = other.size;
+        }
+        return *this;
+    }
+
+    void set(int index, int value) {
+        data[index] = value;
+    }
+
+    int get(int index) const {
+        return data[index];
+    }
+};
+
+int main() {
+    Array a(3);
+    a.set(0, 10);
+    a.set(1, 20);
+    a.set(2, 30);
+
+    Array b = a;  // 拷贝构造
+    b.set(0, 100);
+
+    cout &lt;&lt; a.get(0) &lt;&lt; endl;  // 10
+    cout &lt;&lt; b.get(0) &lt;&lt; endl;  // 100
+
+    Array c(2);
+    c = a;       // 拷贝赋值，c 的长度也变成 3
+    c.set(1, 200);
+
+    cout &lt;&lt; a.get(1) &lt;&lt; endl;  // 20
+    cout &lt;&lt; c.get(1) &lt;&lt; endl;  // 200
+    cout &lt;&lt; c.get(2) &lt;&lt; endl;  // 30
+
+    a = a;
+    cout &lt;&lt; a.get(0) &lt;&lt; endl;  // 10
+}</code></pre>
+<p>注意 <code>new int(n)</code> 只会创建一个值为 <code>n</code> 的整数。<code>new int[n]()</code> 才会创建一个长度为 <code>n</code>、元素初始值都是 0 的数组，对应的释放方式是 <code>delete[]</code>。</p>
+<p>像 <code>Array</code> 这样自己管理动态内存的类，写析构函数时，也要一起考虑拷贝构造函数和拷贝赋值运算符。这就是三法则（Rule of Three）。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="site-comments" aria-labelledby="site-comments-title">
+  <h2 id="site-comments-title">评论</h2>
+  <div class="giscus"
+       data-repo="Jiuchengovo/Jiuchengovo.github.io"
+       data-repo-id="R_kgDOSUBROw"
+       data-light-theme="https://jiuchengovo.github.io/theme/css/giscus-light.css?v=78fef8b51e30"
+       data-category="Announcements"
+       data-category-id="DIC_kwDOSUBRO84DIxJc"></div>
+  <p class="site-comments__status" role="status" hidden></p>
+  <noscript>启用 JavaScript 后即可加载评论，也可以前往 <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io/discussions">GitHub Discussions</a>。</noscript>
+</section>
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../classes-and-objects/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Lec 1 类与对象">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Lec 1 类与对象
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../inheritance/" class="md-footer__link md-footer__link--next" aria-label="下一页: Lec 3 继承">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Lec 3 继承
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Jiucheng
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "content.action.edit", "content.code.annotate", "content.code.copy", "content.code.select", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../theme/js/theme-sync.js?v=c24e4e6b78f0"></script>
+      
+        <script src="../../../theme/js/mathjax.js?v=0bc1c4b67faf"></script>
+      
+        <script src="../../../theme/js/hljs/highlight.min.js?v=837a6fa5b0c7"></script>
+      
+        <script src="../../../theme/js/hljs/x86asm.min.js?v=73c8d6a92761"></script>
+      
+        <script src="../../../theme/js/hljs/cmake.min.js?v=e107ee6d92a7"></script>
+      
+        <script src="../../../theme/js/hljs/http.min.js?v=fc86f0ebfcf9"></script>
+      
+        <script src="../../../theme/js/highlight.js?v=c8074d04b453"></script>
+      
+        <script src="../../../theme/js/site.js?v=3812fb26df9f"></script>
+      
+        <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
+      
+        <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
+      
+        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
+      
+        <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
+      
+        <script src="../../../theme/js/site-github.js?v=9e513e7475b7"></script>
+      
+        <script src="../../../theme/js/site-comments.js?v=79721cc3f863"></script>
+      
+    
+  </body>
+</html>
