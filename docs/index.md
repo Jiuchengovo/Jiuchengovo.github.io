@@ -86,6 +86,10 @@ rainbow: true
     </div>
     <div class="home-log-list">
       <div class="home-log">
+        <span class="home-log__date">2026.11.29</span>
+        <span>学习栏目新增<a href="study/oop/">C++ 面向对象程序设计笔记</a>，收录类与对象、对象生命周期和继承三章。</span>
+      </div>
+      <div class="home-log">
         <span class="home-log__date">2026.10.21</span>
         <span>随笔新增<a href="diaries/nansanhuan-east-road/">《南三环东路》</a>，记录听歌时的感受。</span>
       </div>
