@@ -136,11 +136,15 @@ void print(const Student& s) {
 
 ## Practice
 
-1. 一定要注意函数的参数！
-2. `private` 可以定义在 `public` 前面或后面，类内函数体都能访问后面声明的成员。
-3. 本例在类外用 `int Student::count = 0;` 定义并初始化静态成员变量。
-4. 注意 `.` 和 `->` 的区别！`const Student& b` 是对象的引用，调用成员函数用 `.`。
-5. 注意const！注意const！要和函数声明对应的！
+!!! note "要点"
+
+    1. 一定要注意函数的参数！
+    2. `private` 可以定义在 `public` 前面或后面，类内函数体都能访问后面声明的成员。
+    3. 本例在类外用 `int Student::count = 0;` 定义并初始化静态成员变量。
+    4. 注意 `.` 和 `->` 的区别！`const Student& b` 是对象的引用，调用成员函数用 `.`。
+    5. 注意const！注意const！要和函数声明对应的！
+
+`Lec1_practice.cpp`
 
 ```cpp
 #include <iostream>

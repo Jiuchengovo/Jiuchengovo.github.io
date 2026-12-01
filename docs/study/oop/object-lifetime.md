@@ -299,3 +299,80 @@ int main() {
 注意 `new int(n)` 只会创建一个值为 `n` 的整数。`new int[n]()` 才会创建一个长度为 `n`、元素初始值都是 0 的数组，对应的释放方式是 `delete[]`。
 
 像 `Array` 这样自己管理动态内存的类，写析构函数时，也要一起考虑拷贝构造函数和拷贝赋值运算符。这就是三法则（Rule of Three）。
+
+## Practice
+
+!!! note "要点"
+
+    1. `strlen` 不包含结尾的 `\0`，所以分配字符数组时要多留一个位置。用 `new[]` 申请的数组要用 `delete[]` 释放。
+    2. `Text b = a;` 调用拷贝构造，`c = a;` 调用拷贝赋值。两种情况都要让每个对象有自己的一份字符数组。
+    3. 改动 `b` 或 `c` 后，`a` 仍然输出 `Hello`。赋值时先申请、复制新数组，再释放旧数组，并用 `this != &other` 跳过自赋值。
+
+`Lec2_practice4.cpp`
+
+```cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class Text {
+private:
+    char* data;
+
+public:
+    // TODO 1
+    Text(const char* s) : data(new char[strlen(s)+1]()) {
+        strcpy(data, s);
+    }
+
+    // TODO 2
+    ~Text(){
+        delete[] data;
+    }
+
+    // TODO 3
+    Text(const Text& other) : data(new char[strlen(other.data)+1]){
+        strcpy(data, other.data);
+    }
+
+    // TODO 4
+    Text& operator=(const Text& other){
+        if(this != &other){
+            char *temp = new char[strlen(other.data)+1];
+            strcpy(temp, other.data);
+            delete[] data;
+            data = temp;
+        }
+        return *this;
+    }
+
+    // 已实现，不需要修改
+    void set(int i, char c) {
+        data[i] = c;
+    }
+
+    void show() const {
+        cout << data << endl;
+    }
+};
+
+int main() {
+    Text a("Hello");
+    Text b = a;
+
+    b.set(0, 'Y');
+
+    a.show();
+    b.show();
+
+    Text c("Hi");
+    c = a;
+    c.set(1, 'a');
+
+    a.show();
+    c.show();
+
+    a = a;
+    a.show();
+}
+```
