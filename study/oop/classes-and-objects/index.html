@@ -2145,6 +2145,8 @@ void print(const Student&amp; s) {
 <p>虽然 friend 声明写在类里面，但它声明的函数并不是这个类的成员函数。</p>
 <p>它相当于 Student 类主动授予外部函数访问私有成员的权限。</p>
 <h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">要点</p>
 <ol>
 <li>一定要注意函数的参数！</li>
 <li><code>private</code> 可以定义在 <code>public</code> 前面或后面，类内函数体都能访问后面声明的成员。</li>
@@ -2152,6 +2154,8 @@ void print(const Student&amp; s) {
 <li>注意 <code>.</code> 和 <code>-&gt;</code> 的区别！<code>const Student&amp; b</code> 是对象的引用，调用成员函数用 <code>.</code>。</li>
 <li>注意const！注意const！要和函数声明对应的！</li>
 </ol>
+</div>
+<p><code>Lec1_practice.cpp</code></p>
 <pre class="highlight"><code class="language-cpp">#include &lt;iostream&gt;
 #include &lt;string&gt;
 using namespace std;

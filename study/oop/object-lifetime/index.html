@@ -1449,6 +1449,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2040,6 +2051,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2327,6 +2349,80 @@ int main() {
 }</code></pre>
 <p>注意 <code>new int(n)</code> 只会创建一个值为 <code>n</code> 的整数。<code>new int[n]()</code> 才会创建一个长度为 <code>n</code>、元素初始值都是 0 的数组，对应的释放方式是 <code>delete[]</code>。</p>
 <p>像 <code>Array</code> 这样自己管理动态内存的类，写析构函数时，也要一起考虑拷贝构造函数和拷贝赋值运算符。这就是三法则（Rule of Three）。</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">要点</p>
+<ol>
+<li><code>strlen</code> 不包含结尾的 <code>\0</code>，所以分配字符数组时要多留一个位置。用 <code>new[]</code> 申请的数组要用 <code>delete[]</code> 释放。</li>
+<li><code>Text b = a;</code> 调用拷贝构造，<code>c = a;</code> 调用拷贝赋值。两种情况都要让每个对象有自己的一份字符数组。</li>
+<li>改动 <code>b</code> 或 <code>c</code> 后，<code>a</code> 仍然输出 <code>Hello</code>。赋值时先申请、复制新数组，再释放旧数组，并用 <code>this != &amp;other</code> 跳过自赋值。</li>
+</ol>
+</div>
+<p><code>Lec2_practice4.cpp</code></p>
+<pre class="highlight"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;cstring&gt;
+using namespace std;
+
+class Text {
+private:
+    char* data;
+
+public:
+    // TODO 1
+    Text(const char* s) : data(new char[strlen(s)+1]()) {
+        strcpy(data, s);
+    }
+
+    // TODO 2
+    ~Text(){
+        delete[] data;
+    }
+
+    // TODO 3
+    Text(const Text&amp; other) : data(new char[strlen(other.data)+1]){
+        strcpy(data, other.data);
+    }
+
+    // TODO 4
+    Text&amp; operator=(const Text&amp; other){
+        if(this != &amp;other){
+            char *temp = new char[strlen(other.data)+1];
+            strcpy(temp, other.data);
+            delete[] data;
+            data = temp;
+        }
+        return *this;
+    }
+
+    // 已实现，不需要修改
+    void set(int i, char c) {
+        data[i] = c;
+    }
+
+    void show() const {
+        cout &lt;&lt; data &lt;&lt; endl;
+    }
+};
+
+int main() {
+    Text a("Hello");
+    Text b = a;
+
+    b.set(0, 'Y');
+
+    a.show();
+    b.show();
+
+    Text c("Hi");
+    c = a;
+    c.set(1, 'a');
+
+    a.show();
+    c.show();
+
+    a = a;
+    a.show();
+}</code></pre>
 
 
 

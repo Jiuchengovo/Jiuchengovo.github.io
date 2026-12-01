@@ -1593,6 +1593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2272,6 +2283,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2782,6 +2804,83 @@ public:
 而且虚基类先于普通直接父类构造，完整的构造顺序如下（析构反过来）</li>
 </ul>
 <p><strong>虚基类 → 普通直接父类 → 成员 → 构造函数体</strong></p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">要点</p>
+<ol>
+<li><code>Student</code> 和 <code>Employee</code> 都虚继承 <code>Person</code>，所以 <code>TeachingAssistant</code> 中只有一个 <code>Person</code> 子对象。</li>
+<li>创建 <code>TeachingAssistant</code> 对象时，由最派生类初始化虚基类 <code>Person</code>。随后构造 <code>Student</code> 和 <code>Employee</code>，再初始化 <code>const</code> 成员 <code>hours</code>。</li>
+<li>两个父类都有 <code>getId()</code>，用 <code>Student::getId()</code> 和 <code>Employee::getId()</code> 分别取学号和工号。练习里的 <code>ta</code> 是 <code>const</code> 对象，所以 <code>show()</code> 也要声明为 <code>const</code>。</li>
+</ol>
+</div>
+<p><code>Lec3_practice5.cpp</code></p>
+<pre class="highlight"><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person {
+private:
+    string name;
+
+public:
+    Person(const string&amp; n) : name(n) {}
+
+    string getName() const {
+        return name;
+    }
+};
+
+class Student : virtual public Person {
+private:
+    int studentId;
+
+public:
+    Student(const string&amp; n, int id)
+        : Person(n), studentId(id) {}
+
+    int getId() const {
+        return studentId;
+    }
+};
+
+class Employee : virtual public Person {
+private:
+    int employeeId;
+
+public:
+    Employee(const string&amp; n, int id)
+        : Person(n), employeeId(id) {}
+
+    int getId() const {
+        return employeeId;
+    }
+};
+
+// TODO：独立实现 TeachingAssistant 类
+class TeachingAssistant : public Student, public Employee{
+private:
+    const int hours;
+public:
+    TeachingAssistant(const string&amp; n, int id_stu, int id_emp, int h)
+        : Person(n), Student(n, id_stu), Employee(n, id_emp), hours(h) {}
+
+    void show() const{
+        int id_stu = this-&gt;Student::getId();
+        int id_emp = this-&gt;Employee::getId();
+        cout &lt;&lt; "Name: " &lt;&lt; this-&gt;getName() &lt;&lt; endl;
+        cout &lt;&lt; "Student ID: " &lt;&lt; id_stu &lt;&lt; endl;
+        cout &lt;&lt; "Employee ID: " &lt;&lt; id_emp &lt;&lt; endl;
+        cout &lt;&lt; "Hours: " &lt;&lt; this-&gt;hours &lt;&lt; endl;
+    }
+};
+
+int main() {
+    const TeachingAssistant ta(
+        "Alice", 1001, 2001, 20
+    );
+
+    ta.show();
+}</code></pre>
 
 
 
