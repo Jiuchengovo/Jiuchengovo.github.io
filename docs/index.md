@@ -86,6 +86,10 @@ rainbow: true
     </div>
     <div class="home-log-list">
       <div class="home-log">
+        <span class="home-log__date">2026.12.01</span>
+        <span>学习栏目新增<a href="study/ads/approximation/">ADS Lec 11 近似算法笔记</a>，包含经典算法、近似比对照和复习清单。</span>
+      </div>
+      <div class="home-log">
         <span class="home-log__date">2026.11.29</span>
         <span>学习栏目新增<a href="study/oop/">C++ 面向对象程序设计笔记</a>，收录类与对象、对象生命周期和继承三章。</span>
       </div>
