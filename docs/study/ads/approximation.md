@@ -210,7 +210,7 @@ $$
 
 一般图的 Minimum Vertex Cover 是 NP-Hard 问题
 
-### $O(\log n)$-approximation
+### $O(\log n)$-approximation { #olog-n-approximation data-toc-label="O(log n) 近似" }
 
 每次选择能够覆盖最多未覆盖边的顶点，近似比是 $O(\log n)$
 
@@ -262,7 +262,7 @@ $$
 
 它是最难的 NP-Hard 问题之一
 
-### $O(n)$-approximation
+### $O(n)$-approximation { #on-approximation data-toc-label="O(n) 近似" }
 
 非常简单。对于一个有 $n$ 个顶点的非空图，任意一个顶点都构成一个团，而最优解最多包含 $n$ 个顶点，因此有 $O(n)$ 的近似比。对任意固定的 $0<\varepsilon<1$，达到 $n^{1-\varepsilon}$ 的近似比是 NP-hard 的。
 
