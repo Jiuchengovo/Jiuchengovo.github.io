@@ -134,6 +134,9 @@ nav:
           - Lec 1 类与对象: study/oop/classes-and-objects.md
           - Lec 2 对象生命周期: study/oop/object-lifetime.md
           - Lec 3 继承: study/oop/inheritance.md
+      - 高级数据结构与算法分析:
+          - ADS 目录: study/ads/index.md
+          - Lec 11 近似算法: study/ads/approximation.md
   - 工具:
       - 工具: tools/index.md
       - ADS 算法可视化: tools/ads-visualization.md
