@@ -768,6 +768,16 @@ body.home-active .md-typeset {
   background-color: var(--scrollbar-thumb-hover);
 }
 
+/* 右侧目录的滚动条更醒目，滚到边缘时不带动正文。 */
+.md-sidebar--secondary .md-sidebar__scrollwrap {
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.md-sidebar--secondary .md-sidebar__scrollwrap,
+.md-sidebar--secondary .md-sidebar__scrollwrap:is(:hover, :focus-within) {
+  scrollbar-color: var(--md-default-fg-color--light) var(--md-default-fg-color--lightest);
+}
+
 /* ---- highlight.js 运行时行号（不破坏高亮） ----
    每个 <code> 由 theme/js/highlight.js 在 <pre> 内 <code> 前插入独立的
    .code-gutter 行号列，与 <code> 用 flex 并排。不修改 <code> 内部的高亮
