@@ -492,3 +492,83 @@ public:
 而且虚基类先于普通直接父类构造，完整的构造顺序如下（析构反过来）
 
 **虚基类 → 普通直接父类 → 成员 → 构造函数体**
+
+## Practice
+
+!!! note "要点"
+
+    1. `Student` 和 `Employee` 都虚继承 `Person`，所以 `TeachingAssistant` 中只有一个 `Person` 子对象。
+    2. 创建 `TeachingAssistant` 对象时，由最派生类初始化虚基类 `Person`。随后构造 `Student` 和 `Employee`，再初始化 `const` 成员 `hours`。
+    3. 两个父类都有 `getId()`，用 `Student::getId()` 和 `Employee::getId()` 分别取学号和工号。练习里的 `ta` 是 `const` 对象，所以 `show()` 也要声明为 `const`。
+
+`Lec3_practice5.cpp`
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+private:
+    string name;
+
+public:
+    Person(const string& n) : name(n) {}
+
+    string getName() const {
+        return name;
+    }
+};
+
+class Student : virtual public Person {
+private:
+    int studentId;
+
+public:
+    Student(const string& n, int id)
+        : Person(n), studentId(id) {}
+
+    int getId() const {
+        return studentId;
+    }
+};
+
+class Employee : virtual public Person {
+private:
+    int employeeId;
+
+public:
+    Employee(const string& n, int id)
+        : Person(n), employeeId(id) {}
+
+    int getId() const {
+        return employeeId;
+    }
+};
+
+// TODO：独立实现 TeachingAssistant 类
+class TeachingAssistant : public Student, public Employee{
+private:
+    const int hours;
+public:
+    TeachingAssistant(const string& n, int id_stu, int id_emp, int h)
+        : Person(n), Student(n, id_stu), Employee(n, id_emp), hours(h) {}
+
+    void show() const{
+        int id_stu = this->Student::getId();
+        int id_emp = this->Employee::getId();
+        cout << "Name: " << this->getName() << endl;
+        cout << "Student ID: " << id_stu << endl;
+        cout << "Employee ID: " << id_emp << endl;
+        cout << "Hours: " << this->hours << endl;
+    }
+};
+
+int main() {
+    const TeachingAssistant ta(
+        "Alice", 1001, 2001, 20
+    );
+
+    ta.show();
+}
+```
