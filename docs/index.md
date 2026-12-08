@@ -86,6 +86,10 @@ rainbow: true
     </div>
     <div class="home-log-list">
       <div class="home-log">
+        <span class="home-log__date">2026.12.08</span>
+        <span>ADS 新增<a href="study/ads/local-search/">Lec 12 局部搜索</a>和<a href="study/ads/randomized-algorithms/">Lec 13 随机算法</a>，涵盖最大割、秘书问题和随机快排。</span>
+      </div>
+      <div class="home-log">
         <span class="home-log__date">2026.12.01</span>
         <span>学习栏目新增<a href="study/ads/approximation/">ADS Lec 11 近似算法笔记</a>，包含经典算法、近似比对照和复习清单。</span>
       </div>
