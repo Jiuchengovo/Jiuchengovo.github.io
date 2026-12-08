@@ -138,6 +138,8 @@ nav:
       - 高级数据结构与算法分析:
           - ADS 目录: study/ads/index.md
           - Lec 11 近似算法: study/ads/approximation.md
+          - Lec 12 局部搜索: study/ads/local-search.md
+          - Lec 13 随机算法: study/ads/randomized-algorithms.md
   - 工具:
       - 工具: tools/index.md
       - ADS 算法可视化: tools/ads-visualization.md
