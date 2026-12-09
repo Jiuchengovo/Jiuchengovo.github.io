@@ -1,0 +1,6126 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="久诚的 CTF 学习笔记">
+      
+      
+        <meta name="author" content="Jiucheng">
+      
+      
+        <link rel="canonical" href="https://jiuchengovo.github.io/study/computer-systems/processor/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../../tools/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../theme/assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Lec 4 处理器 - Jiucheng's CTF Note</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../theme/css/variables.css?v=9f9b41943f15">
+    
+      <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
+    
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=f1d71a5d009d">
+    
+      <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <link rel="preload" as="style" href="/theme/css/github.min.css">
+  <link rel="preload" as="style" href="/theme/css/github-dark.min.css">
+  <script>
+    (function () {
+      try {
+        var saved = (typeof __md_get === "function") ? __md_get("__palette") : null;
+        var scheme;
+        if (saved && saved.color && saved.color.scheme) {
+          // 尊重用户已保存的选择
+          scheme = saved.color.scheme;
+        } else {
+          // 站点默认深色
+          scheme = "slate";
+        }
+        document.documentElement.setAttribute("data-md-color-scheme", scheme);
+        var hljsTheme = document.createElement("link");
+        hljsTheme.id = "hljs-theme";
+        hljsTheme.rel = "stylesheet";
+        hljsTheme.href = scheme === "slate"
+          ? "/theme/css/github-dark.min.css"
+          : "/theme/css/github.min.css";
+        document.head.appendChild(hljsTheme);
+        var attach = function () {
+          document.body.setAttribute("data-md-color-scheme", scheme);
+          new MutationObserver(function () {
+            var s = document.body.getAttribute("data-md-color-scheme");
+            if (s) document.documentElement.setAttribute("data-md-color-scheme", s);
+          }).observe(document.body, {
+            attributes: true,
+            attributeFilter: ["data-md-color-scheme"],
+          });
+        };
+        if (document.body) {
+          attach();
+        } else {
+          new MutationObserver(function (_, obs) {
+            if (document.body) {
+              attach();
+              obs.disconnect();
+            }
+          }).observe(document.documentElement, { childList: true });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lec-4-the-processor处理器" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+      <!-- Jiucheng 字体图标 Logo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
+  <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
+</svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lec 4 处理器
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Jiuchengovo.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  工具
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../diaries/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  随笔
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+      <!-- Jiucheng 字体图标 Logo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
+  <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
+</svg>
+    </a>
+    Jiucheng's CTF Note
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Jiuchengovo.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ctf/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CTF 夺旗赛
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CTF 夺旗赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%200/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Lab%201%EF%BC%9AWeb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Web_Lab1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Pwn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pwn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Lab%201%20Misc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/rev%20lab%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Misc%20Lab%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%203/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Misc%20Lab%203/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../oop/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 面向对象程序设计
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ 面向对象程序设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oop/classes-and-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 1 类与对象
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oop/object-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 2 对象生命周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oop/inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 3 继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../oop/polymorphism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 4 多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ads/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高级数据结构与算法分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    高级数据结构与算法分析
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ads/approximation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 11 近似算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ads/local-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 12 局部搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ads/randomized-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 13 随机算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机系统原理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机系统原理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 4 处理器
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 4 处理器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#处理器基础与逻辑设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        处理器基础与逻辑设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="处理器基础与逻辑设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cpu-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CPU Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instruction-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruction Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiplexer-与-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplexer 与 Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multiplexer 与 Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiplexermux-多路选择器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplexer(MUX, 多路选择器)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-unit控制器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Unit(控制器)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic-design-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic Design Basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logic Design Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#组合逻辑与时序逻辑" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        组合逻辑与时序逻辑
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sequential-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequential Elements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clocking-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clocking Methodology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clocking Methodology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#四种时序参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四种时序参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#单周期数据通路与控制器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单周期数据通路与控制器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="单周期数据通路与控制器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instruction-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruction Fetch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不同指令的-datapath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不同指令的 Datapath
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="不同指令的 Datapath">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#r-format-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R-Format Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loadstore-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load/Store Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-memory数据存储器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Memory（数据存储器）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#完整的单周期数据通路" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整的单周期数据通路
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="完整的单周期数据通路">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#三个重要的-mux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三个重要的 MUX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alu-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ALU Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main-control-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Control Unit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Control Unit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alu-相关的开关负责算术逻辑运算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ALU 相关的开关（负责算术逻辑运算）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#寄存器相关的开关regwrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        寄存器相关的开关（RegWrite）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#内存相关的开关memread-memwrite-memtoreg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内存相关的开关（MemRead, MemWrite, MemtoReg）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#跳转相关的开关branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        跳转相关的开关（Branch）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#r-type-instruction-sub-x5-x6-x7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R-Type Instruction sub x5, x6, x7
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-instruction-ld-x5-16x6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Instruction ld x5, 16(x6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-on-equal-instructionp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch-on-Equal Instruction（P32）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#流水线原理数据通路与控制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流水线原理，数据通路与控制
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="流水线原理，数据通路与控制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#risc-v-五级流水线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RISC-V 五级流水线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RISC-V 五级流水线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latency-与-throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latency 与 Throughput
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-hazards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Hazards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline Hazards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#structural-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structural Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forwarding--bypassing--load-use-data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forwarding / Bypassing / Load-Use Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipelined-datapath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelined Datapath
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipelined-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelined Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#数据冒险与解决机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据冒险与解决机制
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据冒险与解决机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependencies-and-forwarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies and Forwarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detecting-the-need-to-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting the Need to Forward
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detecting the Need to Forward">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detecting-data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#转发条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转发条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forwarding-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forwarding Unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#double-data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Double Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-use-hazard-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load-Use Hazard Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Load-Use Hazard Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#load-use-检测条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load-Use 检测条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-stall-the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to Stall the Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stalls-and-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stalls and Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#控制冒险与分支预测" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        控制冒险与分支预测
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="控制冒险与分支预测">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#branch-hazards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Hazards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reducing-branch-delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reducing Branch Delay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reducing Branch Delay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#提前判断分支" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提前判断分支
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-branch-taken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Branch Taken
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-hazards-for-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Hazards for Branches
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Hazards for Branches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-data-hazards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Data Hazards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#different-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Different Cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Prediction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Branch Prediction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#delayed-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delayed Branch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-branch-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic Branch Prediction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-bit-predictor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1/2-Bit Predictor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1/2-Bit Predictor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-bit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-bit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-target-bufferbtb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Target Buffer(BTB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpi-and-branch-taken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CPI and Branch Taken
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#异常与中断" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        异常与中断
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="异常与中断">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exceptions-and-interrupts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions and Interrupts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handling-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        handling Exceptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="handling Exceptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sepc-scause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SEPC, SCAUSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceptions-in-a-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions in a Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precise-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precise Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#指令级并行与现代处理器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指令级并行与现代处理器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="指令级并行与现代处理器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instruction-level-parallelism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruction-Level Parallelism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instruction-Level Parallelism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#两种多发射机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两种多发射机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Speculation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#static-multiple-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Multiple Issue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduling-static-multiple-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling Static Multiple Issue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scheduling Static Multiple Issue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scheduling-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loop-unrolling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loop Unrolling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-pipeline-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic Pipeline Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#register-renaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register Renaming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-dynamic-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Dynamic Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/ads-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS 算法可视化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/sports-check-in/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科技打卡
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../diaries/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随笔
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    随笔
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../diaries/nansanhuan-east-road/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    《南三环东路》
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#处理器基础与逻辑设计" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        处理器基础与逻辑设计
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="处理器基础与逻辑设计">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cpu-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CPU Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instruction-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruction Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiplexer-与-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplexer 与 Control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multiplexer 与 Control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#multiplexermux-多路选择器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiplexer(MUX, 多路选择器)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-unit控制器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Unit(控制器)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic-design-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic Design Basics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Logic Design Basics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#组合逻辑与时序逻辑" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        组合逻辑与时序逻辑
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sequential-elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequential Elements
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clocking-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clocking Methodology
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clocking Methodology">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#四种时序参数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四种时序参数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#单周期数据通路与控制器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单周期数据通路与控制器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="单周期数据通路与控制器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instruction-fetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruction Fetch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#不同指令的-datapath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不同指令的 Datapath
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="不同指令的 Datapath">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#r-format-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R-Format Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loadstore-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load/Store Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-memory数据存储器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Memory（数据存储器）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-instructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Instructions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#完整的单周期数据通路" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整的单周期数据通路
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="完整的单周期数据通路">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#三个重要的-mux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三个重要的 MUX
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alu-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ALU Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main-control-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Control Unit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Main Control Unit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alu-相关的开关负责算术逻辑运算" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ALU 相关的开关（负责算术逻辑运算）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#寄存器相关的开关regwrite" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        寄存器相关的开关（RegWrite）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#内存相关的开关memread-memwrite-memtoreg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内存相关的开关（MemRead, MemWrite, MemtoReg）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#跳转相关的开关branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        跳转相关的开关（Branch）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Examples">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#r-type-instruction-sub-x5-x6-x7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        R-Type Instruction sub x5, x6, x7
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-instruction-ld-x5-16x6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Instruction ld x5, 16(x6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-on-equal-instructionp32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch-on-Equal Instruction（P32）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#performance-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#流水线原理数据通路与控制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流水线原理，数据通路与控制
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="流水线原理，数据通路与控制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#risc-v-五级流水线" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RISC-V 五级流水线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RISC-V 五级流水线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latency-与-throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latency 与 Throughput
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-hazards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Hazards
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pipeline Hazards">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#structural-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structural Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forwarding--bypassing--load-use-data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forwarding / Bypassing / Load-Use Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#code-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Code Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#control-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipelined-datapath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelined Datapath
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipelined-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipelined Control
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#数据冒险与解决机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据冒险与解决机制
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据冒险与解决机制">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependencies-and-forwarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies and Forwarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detecting-the-need-to-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting the Need to Forward
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Detecting the Need to Forward">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detecting-data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detecting Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#转发条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转发条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forwarding-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forwarding Unit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#double-data-hazard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Double Data Hazard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#load-use-hazard-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load-Use Hazard Detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Load-Use Hazard Detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#load-use-检测条件" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load-Use 检测条件
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-to-stall-the-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to Stall the Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stalls-and-performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stalls and Performance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#控制冒险与分支预测" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        控制冒险与分支预测
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="控制冒险与分支预测">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#branch-hazards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Hazards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reducing-branch-delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reducing Branch Delay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Reducing Branch Delay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#提前判断分支" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提前判断分支
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-branch-taken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example: Branch Taken
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-hazards-for-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data Hazards for Branches
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Hazards for Branches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#new-data-hazards" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New Data Hazards
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#different-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Different Cases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#examples_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Examples
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Prediction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Branch Prediction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#delayed-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delayed Branch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-branch-prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic Branch Prediction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-bit-predictor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1/2-Bit Predictor
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1/2-Bit Predictor">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1-bit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-bit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2-bit
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#branch-target-bufferbtb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branch Target Buffer(BTB)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpi-and-branch-taken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CPI and Branch Taken
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#异常与中断" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        异常与中断
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="异常与中断">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#exceptions-and-interrupts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions and Interrupts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handling-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        handling Exceptions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="handling Exceptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sepc-scause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SEPC, SCAUSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handler
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceptions-in-a-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions in a Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#multiple-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Multiple Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#precise-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Precise Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#指令级并行与现代处理器" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        指令级并行与现代处理器
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="指令级并行与现代处理器">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instruction-level-parallelism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instruction-Level Parallelism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instruction-Level Parallelism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#两种多发射机制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两种多发射机制
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#speculation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Speculation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#static-multiple-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Multiple Issue
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scheduling-static-multiple-issue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling Static Multiple Issue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scheduling Static Multiple Issue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scheduling-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduling Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loop-unrolling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loop Unrolling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-pipeline-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic Pipeline Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#register-renaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register Renaming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-dynamic-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Dynamic Scheduling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+    <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io/edit/master/docs/study/computer-systems/processor.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+
+
+
+<h1 id="lec-4-the-processor处理器">Lec 4 The Processor(处理器)<a class="headerlink" href="#lec-4-the-processor处理器" title="Permanent link">&para;</a></h1>
+<h2 id="处理器基础与逻辑设计">处理器基础与逻辑设计<a class="headerlink" href="#处理器基础与逻辑设计" title="Permanent link">&para;</a></h2>
+<p>要解决两个问题：CPU 如何执行指令，以及 CPU 内部的硬件如何在时钟控制下协同工作</p>
+<h3 id="cpu-performance">CPU Performance<a class="headerlink" href="#cpu-performance" title="Permanent link">&para;</a></h3>
+<div class="arithmatex">\[
+\boxed{T_{\rm CPU}=IC\times CPI\times T_{\rm cycle}}
+\]</div>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>主要决定因素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IC</td>
+<td>Instruction Count，指令数量</td>
+<td>ISA、编译器</td>
+</tr>
+<tr>
+<td>CPI</td>
+<td>Cycles Per Instruction，平均每条指令的时钟周期数</td>
+<td>CPU 硬件</td>
+</tr>
+<tr>
+<td>Cycle Time</td>
+<td>时钟周期</td>
+<td>CPU 硬件</td>
+</tr>
+</tbody>
+</table>
+<p>本章主要通过改进 CPU 的硬件设计，提高处理器性能，研究两种处理器：</p>
+<ul>
+<li>Single-Cycle Processor：单周期处理器。</li>
+<li>Pipelined Processor：流水线处理器。</li>
+</ul>
+<p>为了简化硬件设计，PPT 选取了以下 RISC-V 指令作为研究对象：</p>
+<table>
+<thead>
+<tr>
+<th>指令类型</th>
+<th>指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory Reference（访存）</strong></td>
+<td><code>ld、sd</code></td>
+</tr>
+<tr>
+<td><strong>Arithmetic/Logical（算术逻辑）</strong></td>
+<td><code>add、sub、and、or</code></td>
+</tr>
+<tr>
+<td><strong>Control Transfer（控制转移）</strong></td>
+<td><code>beq</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="instruction-execution">Instruction Execution<a class="headerlink" href="#instruction-execution" title="Permanent link">&para;</a></h3>
+<p>指令执行的基本过程👇</p>
+<p><img alt="alt text" src="../image.png" /></p>
+<ul>
+<li><code>ld x1,8(x2)</code>读取 x2 → 计算地址 x2+8 → 读取内存 → 写入 x1</li>
+<li><code>beq x1,x2,labei</code>比较 x1、x2 → 根据结果选择下一条指令地址</li>
+</ul>
+<h3 id="multiplexer-与-control">Multiplexer 与 Control<a class="headerlink" href="#multiplexer-与-control" title="Permanent link">&para;</a></h3>
+<h4 id="multiplexermux-多路选择器">Multiplexer(MUX, 多路选择器)<a class="headerlink" href="#multiplexermux-多路选择器" title="Permanent link">&para;</a></h4>
+<p>CPU 中经常出现一个部件存在多个可能输入的情况。</p>
+<p>例如，ALU 的第二个操作数可能来自：</p>
+<ul>
+<li>寄存器：<code>add x1,x2,x3</code></li>
+<li>立即数：<code>ld x1,8(x2)</code></li>
+</ul>
+<p>不能直接将两根输出导线连接在一起，因此需要使用 MUX 进行选择。在 ALU 的第二操作数，寄存器写回数据，下一条指令的PC等情况都需要用到它</p>
+<h4 id="control-unit控制器">Control Unit(控制器)<a class="headerlink" href="#control-unit控制器" title="Permanent link">&para;</a></h4>
+<p>控制器负责对指令进行译码，产生相应的控制信号，从而控制数据通路的行为。</p>
+<table>
+<thead>
+<tr>
+<th>控制信号</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RegWrite</td>
+<td>是否写入寄存器</td>
+</tr>
+<tr>
+<td>MemRead</td>
+<td>是否读取数据存储器</td>
+</tr>
+<tr>
+<td>MemWrite</td>
+<td>是否写入数据存储器</td>
+</tr>
+<tr>
+<td>ALU operation</td>
+<td>ALU 执行哪种运算</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>是否为分支指令</td>
+</tr>
+</tbody>
+</table>
+<h3 id="logic-design-basics">Logic Design Basics<a class="headerlink" href="#logic-design-basics" title="Permanent link">&para;</a></h3>
+<p>CPU 中的信息以二进制形式编码：</p>
+<ul>
+<li>Low Voltage（低电平）表示 0。</li>
+<li>High Voltage（高电平）表示 1。</li>
+<li>一根导线传输一位二进制信息。</li>
+<li>多位数据通过多根导线构成的 Bus（总线）传输。</li>
+</ul>
+<p>部件之间既可以通过总线连接，也可以分散连接</p>
+<p>DataPath 由操作部件和存储部件通过总线方式或分散方式连接而成，进行数据存储，处理和传送，“负责干活”，而 Control Unit 决定怎么干活</p>
+<h4 id="组合逻辑与时序逻辑">组合逻辑与时序逻辑<a class="headerlink" href="#组合逻辑与时序逻辑" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Combinational Logic</th>
+<th>Sequential Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>功能</td>
+<td>处理数据</td>
+<td>保存状态等</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>取决于当前输入</td>
+<td>可以依赖之前保存的状态</td>
+</tr>
+<tr>
+<td>存储能力</td>
+<td>无</td>
+<td>有</td>
+</tr>
+<tr>
+<td>典型部件</td>
+<td>ALU、MUX、Adder</td>
+<td>Register</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sequential-elements">Sequential Elements<a class="headerlink" href="#sequential-elements" title="Permanent link">&para;</a></h3>
+<p>寄存器具有三个基本端口：</p>
+<table>
+<thead>
+<tr>
+<th>端口</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>输入数据</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>输出数据，即保存的数据</td>
+</tr>
+<tr>
+<td>Clk</td>
+<td>时钟信号</td>
+</tr>
+</tbody>
+</table>
+<p>PPT 采用的是 Edge-triggered（边沿触发） 的设计，更具体地说是上升沿触发。上升沿指的是 <span class="arithmatex">\(Clk:0\rightarrow1\)</span></p>
+<p>寄存器在上升沿采样输入 D，然后经过一定的传播延迟更新 Q。</p>
+<p>在两次上升沿之间，输入 D 即使发生变化，寄存器已经保存的内容也不会因此立即改变。</p>
+<p>我们同样有 Register with Write Control（带写控制的寄存器）在 <code>Write = 1</code>的时候才允许更新寄存器。这也是后面<code>RegWrite</code> <code>PCWrite</code>等控制信号能够发挥作用的基础</p>
+<h3 id="clocking-methodology">Clocking Methodology<a class="headerlink" href="#clocking-methodology" title="Permanent link">&para;</a></h3>
+<p>CPU在一个时钟周期内：</p>
+<ul>
+<li>第一个时钟上升沿到来，寄存器 1 开始输出新的数据。</li>
+<li>数据经过组合逻辑进行计算。</li>
+<li>计算结果到达寄存器 2，并在下一个上升沿到来前稳定。</li>
+<li>下一个时钟上升沿到来，寄存器 2 保存计算结果。</li>
+</ul>
+<p><img alt="" src="../image-1.png" /></p>
+<p><strong>时钟周期必须足够长，保证所有相关计算能够在两个时钟边沿之间正确完成</strong></p>
+<p>组合逻辑显然也可以连接回同一个状态部件</p>
+<h4 id="四种时序参数">四种时序参数<a class="headerlink" href="#四种时序参数" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Setup Time（建立时间）</strong></li>
+</ol>
+<p>时钟上升沿到来之前，输入数据 D 必须保持稳定的最短时间。</p>
+<p>不能在上升沿到来的一瞬间才将数据送到寄存器。</p>
+<ol start="2">
+<li><strong>Hold Time（保持时间）</strong></li>
+</ol>
+<p>时钟上升沿到来之后，输入数据 D 仍需要保持稳定的最短时间。</p>
+<p>因此，数据必须在上升沿前后的一小段时间内保持稳定。</p>
+<ol start="3">
+<li><strong>Latch Propagation Time（锁存传播时间）</strong></li>
+</ol>
+<p>从时钟上升沿到来，到寄存器输出 Q 变为有效值所需要的时间。也就是常说的 Clock-to-Q Delay。</p>
+<p>寄存器的输出不是瞬间更新的。</p>
+<ol start="4">
+<li><strong>Clock Skew（时钟偏斜）</strong></li>
+</ol>
+<p>由于时钟信号传播路径不同，同一个时钟边沿可能在不同时间到达不同的寄存器。</p>
+<div class="arithmatex">\[
+\boxed{
+\begin{aligned}
+T_{\rm cycle}={}&amp;T_{\rm latch\ prop}\\
+&amp;+T_{\rm longest\ delay}\\
+&amp;+T_{\rm setup}\\
+&amp;+T_{\rm skew}
+\end{aligned}}
+\]</div>
+<p>即时钟周期 = 锁存传播时间 + 最长组合逻辑路径延迟 + 建立时间 + 时钟偏斜裕量、</p>
+<h2 id="单周期数据通路与控制器">单周期数据通路与控制器<a class="headerlink" href="#单周期数据通路与控制器" title="Permanent link">&para;</a></h2>
+<p><img alt="" src="../image-2.png" /></p>
+<h3 id="instruction-fetch">Instruction Fetch<a class="headerlink" href="#instruction-fetch" title="Permanent link">&para;</a></h3>
+<p>Datapath 由 CPU 中处理数据和地址的部件构成，包括 Registers、ALU、MUX、Memory、Adder 等。课程中采用逐步构建的方式，先实现不同类型指令的数据通路，再将其组合成完整的数据通路。同时所有指令都需要经过取指操作。</p>
+<h3 id="不同指令的-datapath">不同指令的 Datapath<a class="headerlink" href="#不同指令的-datapath" title="Permanent link">&para;</a></h3>
+<h4 id="r-format-instructions">R-Format Instructions<a class="headerlink" href="#r-format-instructions" title="Permanent link">&para;</a></h4>
+<p>以 <code>add x5, x6, x7</code> 为例，执行过程为由 x6 和 x7 相加得到 x5，需要 Register File(寄存器组) 和 ALU 两个硬件部件</p>
+<p><img alt="" src="../image-3.png" /></p>
+<p>这里采用的是 RV64，因此寄存器的数据宽度为 64 bit。</p>
+<p>寄存器组可以同时读取两个寄存器，并在写控制和时钟边沿满足条件时写入一个寄存器。</p>
+<p>ALU 接收两个操作数，根据 4 bit 的 ALU operation 控制信号执行运算，产生 ALU Result 和 Zero 信号。</p>
+<p>R 型指令不需要访问 Data Memory。</p>
+<h4 id="loadstore-instructions">Load/Store Instructions<a class="headerlink" href="#loadstore-instructions" title="Permanent link">&para;</a></h4>
+<p>访存指令的核心是计算内存地址，以下面的两条指令为例，它们都需要计算 Effective Address（有效地址）：<span class="arithmatex">\(Address=R[rs1]+\operatorname{SignExt}(imm)\)</span>，但后续行为不同。</p>
+<pre class="highlight"><code class="language-asm">ld x5, 16(x6)
+sd x5, 16(x6)</code></pre>
+<p><img alt="" src="../image-4.png" /></p>
+<h4 id="data-memory数据存储器">Data Memory（数据存储器）<a class="headerlink" href="#data-memory数据存储器" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>端口</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Address</td>
+<td>ALU 计算出的内存地址</td>
+</tr>
+<tr>
+<td>Write data</td>
+<td>要写入内存的数据</td>
+</tr>
+<tr>
+<td>Read data</td>
+<td>从内存读取的数据</td>
+</tr>
+<tr>
+<td>MemRead</td>
+<td>是否读取内存</td>
+</tr>
+<tr>
+<td>MemWrite</td>
+<td>是否写入内存</td>
+</tr>
+</tbody>
+</table>
+<h4 id="branch-instructions">Branch Instructions<a class="headerlink" href="#branch-instructions" title="Permanent link">&para;</a></h4>
+<p>以 <code>beq</code> 为例，CPU 需要完成两件事：判断是否跳转和计算跳转目标地址，这两件事可以并行完成。</p>
+<p><img alt="" src="../image-5.png" /></p>
+<p>其中判断跳转条件由 ALU 完成，它通过减法判断两个寄存器的值是否相等。</p>
+<p>计算分支目标地址公式如下，需要注意分支指令所编码的位移以 HalfWord 为单位，需要乘以 2 再转化成字节地址偏移量。注意题干里面给的是不是字节偏移量。</p>
+<div class="arithmatex">\[
+\boxed{Target=PC+(\operatorname{SignExt}(imm)\ll1)}
+\]</div>
+<h2 id="完整的单周期数据通路">完整的单周期数据通路<a class="headerlink" href="#完整的单周期数据通路" title="Permanent link">&para;</a></h2>
+<p>Single-Cycle Processor（单周期处理器）：每条指令在一个时钟周期内完成执行。</p>
+<p>有两个硬件设计要求：</p>
+<ul>
+<li>同一个数据通路部件在同一时刻只能承担一种操作，因此这里需要独立的 Instruction Memory 和 Data Memory。</li>
+<li>不同指令需要选择不同的数据来源，因此使用 MUX。</li>
+</ul>
+<p>例如 ld 在一个周期内既要取指，又要读取数据。如果只有一个单端口存储器，就会产生资源冲突。</p>
+<h3 id="三个重要的-mux">三个重要的 MUX<a class="headerlink" href="#三个重要的-mux" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>控制信号</th>
+<th>0 时选择</th>
+<th>1 时选择</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALUSrc</td>
+<td>Read data 2</td>
+<td>符号扩展后的立即数</td>
+</tr>
+<tr>
+<td>MemtoReg</td>
+<td>ALU Result</td>
+<td>Memory Read Data</td>
+</tr>
+<tr>
+<td>PCSrc</td>
+<td>PC+4</td>
+<td>Branch Target</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../image-6.png" /></p>
+<p><img alt="" src="../image-7.png" /></p>
+<p><img alt="" src="../image-8.png" /></p>
+<p><img alt="" src="../image-9.png" /></p>
+<p><img alt="" src="../image-10.png" /></p>
+<h3 id="alu-control">ALU Control<a class="headerlink" href="#alu-control" title="Permanent link">&para;</a></h3>
+<p>CPU 这么怎么知道 ALU 应该执行加法、减法还是逻辑运算？</p>
+<table>
+<thead>
+<tr>
+<th>4-bit ALU Control</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0000</td>
+<td>AND</td>
+</tr>
+<tr>
+<td>0001</td>
+<td>OR</td>
+</tr>
+<tr>
+<td>0010</td>
+<td>ADD</td>
+</tr>
+<tr>
+<td>0110</td>
+<td>SUBTRACT</td>
+</tr>
+</tbody>
+</table>
+<p>Main Control 根据 opcode 生成 2 bit ALUOp，ALU Control 再根据 ALUOp 和 funct 字段生成最终的 4 bit ALU 控制码。分级控制可以减少主控制单元的规模，降低控制单元的延迟。</p>
+<table>
+<thead>
+<tr>
+<th>ALUOp</th>
+<th>指令类型</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00</td>
+<td>ld、sd</td>
+<td>直接执行 ADD</td>
+</tr>
+<tr>
+<td>01</td>
+<td>beq</td>
+<td>直接执行 SUB</td>
+</tr>
+<tr>
+<td>10</td>
+<td>R-type</td>
+<td>根据 funct 字段确定add,sub,and,or</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../image-11.png" /></p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>ALUOp</th>
+<th>funct7</th>
+<th>funct3</th>
+<th>ALU Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ld</td>
+<td>00</td>
+<td>XXXXXXX</td>
+<td>XXX</td>
+<td>0010</td>
+</tr>
+<tr>
+<td>sd</td>
+<td>00</td>
+<td>XXXXXXX</td>
+<td>XXX</td>
+<td>0010</td>
+</tr>
+<tr>
+<td>beq</td>
+<td>01</td>
+<td>XXXXXXX</td>
+<td>XXX</td>
+<td>0110</td>
+</tr>
+<tr>
+<td>add</td>
+<td>10</td>
+<td>0000000</td>
+<td>000</td>
+<td>0010</td>
+</tr>
+<tr>
+<td>sub</td>
+<td>10</td>
+<td>0100000</td>
+<td>000</td>
+<td>0110</td>
+</tr>
+<tr>
+<td>and</td>
+<td>10</td>
+<td>0000000</td>
+<td>111</td>
+<td>0000</td>
+</tr>
+<tr>
+<td>or</td>
+<td>10</td>
+<td>0000000</td>
+<td>110</td>
+<td>0001</td>
+</tr>
+</tbody>
+</table>
+<h3 id="main-control-unit">Main Control Unit<a class="headerlink" href="#main-control-unit" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>控制信号</th>
+<th>Signal = 0</th>
+<th>Signal = 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RegWrite</td>
+<td>不写寄存器</td>
+<td>写寄存器</td>
+</tr>
+<tr>
+<td>ALUSrc</td>
+<td>第二操作数来自寄存器</td>
+<td>第二操作数来自立即数</td>
+</tr>
+<tr>
+<td>PCSrc</td>
+<td>下一条 PC 为 PC+4</td>
+<td>下一条 PC 为分支目标</td>
+</tr>
+<tr>
+<td>MemRead</td>
+<td>不读取内存</td>
+<td>读取内存</td>
+</tr>
+<tr>
+<td>MemWrite</td>
+<td>不写入内存</td>
+<td>写入内存</td>
+</tr>
+<tr>
+<td>MemtoReg</td>
+<td>ALU 结果用于写回</td>
+<td>内存数据用于写回</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../image-12.png" /></p>
+<h4 id="alu-相关的开关负责算术逻辑运算">ALU 相关的开关（负责算术逻辑运算）<a class="headerlink" href="#alu-相关的开关负责算术逻辑运算" title="Permanent link">&para;</a></h4>
+<p><strong>ALUSrc（ALU 的第二个输入源）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>第二个输入来自寄存器（用于 R-type 和 beq，两个数都在寄存器里）。</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>第二个输入来自立即数（指令里带的常数，比如 ld 和 sd 需要计算内存地址：基址寄存器 + 偏移量）。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ALUOp1 和 ALUOp0（ALU 操作码）：</strong></p>
+<p>这两个组合起来告诉 ALU 做什么运算。</p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td>ld/sd，ALU 做加法（计算内存地址）。</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>beq，ALU 做减法（比较两个数是否相等，减完如果是 0 就相等）。</td>
+</tr>
+<tr>
+<td><code>10（即 ALUOp1=1, ALUOp0=0）</code></td>
+<td>R-type，ALU 会根据指令本身的 func 字段决定（比如做加法）。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="寄存器相关的开关regwrite">寄存器相关的开关（RegWrite）<a class="headerlink" href="#寄存器相关的开关regwrite" title="Permanent link">&para;</a></h4>
+<p><strong>RegWrite（写寄存器）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>允许写入寄存器（R-type 要把结果写回去；ld 要把读到的内存数据写回去）。</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>不写（sd 不需要把数据写进寄存器；beq 只是比较，也不需要写）。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="内存相关的开关memread-memwrite-memtoreg">内存相关的开关（MemRead, MemWrite, MemtoReg）<a class="headerlink" href="#内存相关的开关memread-memwrite-memtoreg" title="Permanent link">&para;</a></h4>
+<p>MemRead（读内存）：只有 ld 指令需要从内存拿数据，所以只有 ld 是 1。</p>
+<p>MemWrite（写内存）：只有 sd 指令需要把数据存入内存，所以只有 sd 是 1。</p>
+<p><strong>MemtoReg（写回寄存器的数据来源）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>取值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>来自 ALU 的计算结果（R-type 是这样的）。</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>来自内存读出的数据（ld 是这样的）。</td>
+</tr>
+<tr>
+<td><code>X</code></td>
+<td>对于 sd 和 beq，因为它们根本不需要写寄存器（RegWrite 已经是 0 了），所以数据来自哪里都无所谓，这就是 “无关项 X” 的由来。</td>
+</tr>
+</tbody>
+</table>
+<h4 id="跳转相关的开关branch">跳转相关的开关（Branch）<a class="headerlink" href="#跳转相关的开关branch" title="Permanent link">&para;</a></h4>
+<p>Branch（是否分支）：只有 beq 指令需要判断并跳转，所以它是 1。</p>
+<h3 id="examples">Examples<a class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
+<h4 id="r-type-instruction-sub-x5-x6-x7">R-Type Instruction <code>sub x5, x6, x7</code><a class="headerlink" href="#r-type-instruction-sub-x5-x6-x7" title="Permanent link">&para;</a></h4>
+<p>假设 x6 = 30，x7 = 12。</p>
+<table>
+<thead>
+<tr>
+<th>执行步骤</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取指</td>
+<td>Instruction = sub</td>
+</tr>
+<tr>
+<td>读取寄存器</td>
+<td>30、12</td>
+</tr>
+<tr>
+<td>ALUSrc</td>
+<td>0，选择寄存器</td>
+</tr>
+<tr>
+<td>ALUOp</td>
+<td>10</td>
+</tr>
+<tr>
+<td>ALU Control</td>
+<td>0110，执行减法</td>
+</tr>
+<tr>
+<td>ALU Result</td>
+<td>18</td>
+</tr>
+<tr>
+<td>MemtoReg</td>
+<td>0，选择 ALU 结果</td>
+</tr>
+<tr>
+<td>RegWrite</td>
+<td>1，将 18 写入 x5</td>
+</tr>
+<tr>
+<td>PCSrc</td>
+<td>0，PC+4</td>
+</tr>
+</tbody>
+</table>
+<h4 id="load-instruction-ld-x5-16x6">Load Instruction <code>ld x5, 16(x6)</code><a class="headerlink" href="#load-instruction-ld-x5-16x6" title="Permanent link">&para;</a></h4>
+<p>假设 x6 = 1000，Memory[1016] = 99。</p>
+<table>
+<thead>
+<tr>
+<th>执行步骤</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取指</td>
+<td>Instruction = ld</td>
+</tr>
+<tr>
+<td>读取寄存器</td>
+<td>x6 = 1000</td>
+</tr>
+<tr>
+<td>ImmGen</td>
+<td>16</td>
+</tr>
+<tr>
+<td>ALUSrc</td>
+<td>1，选择立即数</td>
+</tr>
+<tr>
+<td>ALUOp</td>
+<td>00</td>
+</tr>
+<tr>
+<td>ALU Control</td>
+<td>0010，执行加法</td>
+</tr>
+<tr>
+<td>ALU Result</td>
+<td>1016</td>
+</tr>
+<tr>
+<td>MemRead</td>
+<td>1，读取 Memory[1016]</td>
+</tr>
+<tr>
+<td>MemtoReg</td>
+<td>1，选择内存数据</td>
+</tr>
+<tr>
+<td>RegWrite</td>
+<td>1，将 99 写入 x5</td>
+</tr>
+<tr>
+<td>PCSrc</td>
+<td>0，PC+4</td>
+</tr>
+</tbody>
+</table>
+<h4 id="branch-on-equal-instructionp32">Branch-on-Equal Instruction（P32）<a class="headerlink" href="#branch-on-equal-instructionp32" title="Permanent link">&para;</a></h4>
+<p>假设当前 PC = 100，x6 = 20，x7 = 20，编码中的半字位移为 10。</p>
+<table>
+<thead>
+<tr>
+<th>执行步骤</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取寄存器</td>
+<td>20、20</td>
+</tr>
+<tr>
+<td>ALUSrc</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ALUOp</td>
+<td>01</td>
+</tr>
+<tr>
+<td>ALU Control</td>
+<td>0110</td>
+</tr>
+<tr>
+<td>ALU Result</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Zero</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Branch Target</td>
+<td>100+10×2=120</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>1</td>
+</tr>
+<tr>
+<td>PCSrc</td>
+<td>1</td>
+</tr>
+<tr>
+<td>RegWrite</td>
+<td>0</td>
+</tr>
+<tr>
+<td>PC</td>
+<td>更新为 120</td>
+</tr>
+</tbody>
+</table>
+<p>如果两个寄存器不相等，PCSrc 就会变为 0，PC 更新为 104。</p>
+<h3 id="performance-issues">Performance Issues<a class="headerlink" href="#performance-issues" title="Permanent link">&para;</a></h3>
+<p>所有指令的时钟周期必须由执行时间最长的指令决定。</p>
+<p>这个最长延迟路径称为 Critical Path（关键路径）。</p>
+<p>在 PPT 的单周期处理器中，关键路径为 Load 指令的数据通路，因为它经历了Instruction Fetch, Register Read, ALU Operation, Memory Access, Register Write 这五个步骤，虽然别的指令没有这么长，但是单周期处理器也必须让它占用这些时间。下一节引入Pipelining解决这一问题。</p>
+<h2 id="流水线原理数据通路与控制">流水线原理，数据通路与控制<a class="headerlink" href="#流水线原理数据通路与控制" title="Permanent link">&para;</a></h2>
+<h3 id="risc-v-五级流水线">RISC-V 五级流水线<a class="headerlink" href="#risc-v-五级流水线" title="Permanent link">&para;</a></h3>
+<p><img alt="" src="../image-13.png" /></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>英文全称</th>
+<th>主要功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IF</td>
+<td>Instruction Fetch</td>
+<td>从指令存储器取指</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>Instruction Decode</td>
+<td>指令译码、读寄存器</td>
+</tr>
+<tr>
+<td>EX</td>
+<td>Execute</td>
+<td>ALU 运算、地址计算</td>
+</tr>
+<tr>
+<td>MEM</td>
+<td>Memory Access</td>
+<td>访问数据存储器</td>
+</tr>
+<tr>
+<td>WB</td>
+<td>Write Back</td>
+<td>将结果写回寄存器</td>
+</tr>
+</tbody>
+</table>
+<p>RISC-V 的指令格式比较规则，因此可以在 ID 阶段同时进行指令译码和寄存器读取。即使某条指令不需要某个阶段的实际操作，在本章的经典五级流水线模型中，它仍然要经过该阶段的时钟位置。例如 <code>add</code> 不需要访问数据存储器，但仍然经过 MEM 阶段。</p>
+<h4 id="pipeline-performance">Pipeline Performance<a class="headerlink" href="#pipeline-performance" title="Permanent link">&para;</a></h4>
+<p>单周期处理器的时钟周期由最长指令路径决定，而流水线处理器的时钟周期由最慢的流水线阶段决定（忽略流水线寄存器的额外时序开销）</p>
+<p>对于 <span class="arithmatex">\(k\)</span> 级流水线，执行 <span class="arithmatex">\(n\)</span> 条指令，在无冒险、无阻塞且每周期发射一条指令的理想情况下：</p>
+<div class="arithmatex">\[
+\boxed{Cycles=n+k-1}
+\]</div>
+<p>经典五级流水线：</p>
+<div class="arithmatex">\[
+\boxed{Cycles=n+4}
+\]</div>
+<p>因为第一条指令需要 5 个周期完成，之后每个周期完成一条新指令。</p>
+<div class="arithmatex">\[
+T_{\rm total}=(n+k-1)T_{\rm cycle}
+\]</div>
+<p>如果存在额外阻塞：</p>
+<div class="arithmatex">\[
+Cycles=n+k-1+StallCycles
+\]</div>
+<h4 id="examples_1">Examples<a class="headerlink" href="#examples_1" title="Permanent link">&para;</a></h4>
+<p>假设执行 <span class="arithmatex">\(n\)</span> 条指令(采用800ps, 200,100,200,200,100ps这一组数据)：</p>
+<div class="arithmatex">\[
+T_{\rm single}=800n
+\]</div>
+<div class="arithmatex">\[
+T_{\rm pipeline}=200(n+4)
+\]</div>
+<div class="arithmatex">\[
+\boxed{Speedup=\frac{4n}{n+4}}
+\]</div>
+<h4 id="latency-与-throughput">Latency 与 Throughput<a class="headerlink" href="#latency-与-throughput" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>Latency（延迟）</th>
+<th>Throughput（吞吐量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>含义</td>
+<td>完成单条指令所需时间</td>
+<td>单位时间完成的指令数</td>
+</tr>
+<tr>
+<td>单周期模型</td>
+<td>800 ps</td>
+<td>每 800 ps 完成一条</td>
+</tr>
+<tr>
+<td>流水线模型</td>
+<td>1000 ps</td>
+<td>稳定后每 200 ps 完成一条</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pipeline-hazards">Pipeline Hazards<a class="headerlink" href="#pipeline-hazards" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>中文</th>
+<th>产生原因</th>
+<th>典型解决方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structural Hazard</td>
+<td>结构冒险</td>
+<td>多条指令竞争同一硬件资源</td>
+<td>增加硬件资源</td>
+</tr>
+<tr>
+<td>Data Hazard</td>
+<td>数据冒险</td>
+<td>后续指令依赖前面指令的结果</td>
+<td>Forwarding、Stall</td>
+</tr>
+<tr>
+<td>Control Hazard</td>
+<td>控制冒险</td>
+<td>下一条指令地址尚未确定</td>
+<td>Stall、Branch Prediction</td>
+</tr>
+</tbody>
+</table>
+<h4 id="structural-hazard">Structural Hazard<a class="headerlink" href="#structural-hazard" title="Permanent link">&para;</a></h4>
+<p>假设 CPU 只有一个单端口 Memory，同时存储指令和数据。</p>
+<p>当第一条 Load 指令进入 MEM 阶段时，第四条指令恰好需要进行 IF。</p>
+<p>如果 Memory 同时只能处理一个访问请求，就会产生结构冒险，导致 IF 暂停并产生 Bubble（气泡）。</p>
+<p>解决方法是使用独立的 Instruction Memory 和 Data Memory，或者独立的 Instruction Cache 和 Data Cache。</p>
+<h4 id="data-hazard">Data Hazard<a class="headerlink" href="#data-hazard" title="Permanent link">&para;</a></h4>
+<p>考虑 PPT 中的两条指令：</p>
+<pre class="highlight"><code class="language-asm">add x19, x0, x1
+sub x2, x19, x3</code></pre>
+<p>第二条指令需要第一条指令生成的 x19。</p>
+<p>但第一条指令直到 WB 阶段才正式写回寄存器，而第二条指令在 ID 阶段就需要读取 x19。这就产生了数据冒险。在没有转发机制、采用同周期先写后读寄存器组的情况下，第二条指令需要等待第一条指令的数据可用才能继续执行。</p>
+<p><img alt="" src="../image-14.png" /></p>
+<h4 id="forwarding--bypassing--load-use-data-hazard">Forwarding / Bypassing / Load-Use Data Hazard<a class="headerlink" href="#forwarding--bypassing--load-use-data-hazard" title="Permanent link">&para;</a></h4>
+<p>对于 <code>add</code>，其结果在 EX 阶段结束时就已经计算出来了，只是还没有正式写回寄存器。</p>
+<p>我们可以直接将这个计算结果传递给后面指令的 ALU。这就是<strong>Forwarding（转发）</strong>，在结果刚刚计算完成时就直接使用，而不是等待它写回寄存器。而在 Load-Use 情况下，需要插入额外的一个 Stall</p>
+<p><img alt="" src="../image-15.png" /></p>
+<p><img alt="" src="../image-16.png" /></p>
+<h4 id="code-scheduling">Code Scheduling<a class="headerlink" href="#code-scheduling" title="Permanent link">&para;</a></h4>
+<p>除了硬件解决方案，还可以通过编译器重新排列指令来避免阻塞。</p>
+<p><img alt="" src="../image-17.png" /></p>
+<h4 id="control-hazard">Control Hazard<a class="headerlink" href="#control-hazard" title="Permanent link">&para;</a></h4>
+<p>如果 <code>beq</code> 尚未判断分支是否成立，CPU 就不能确定下一条应该取出的指令。这就是 Control Hazard。有三种处理思路（Static 与 Dynamic Branch Prediction）</p>
+<ol>
+<li><strong>提前判断分支</strong></li>
+</ol>
+<p>将分支目标地址计算及寄存器比较尽可能提前，例如增加硬件，在 ID 阶段完成分支判断。</p>
+<ol start="2">
+<li><strong>Stall on Branch（等待分支）</strong></li>
+</ol>
+<p>遇到分支指令时暂停取指，直到确定分支结果。这种方式简单，但会浪费流水线周期。</p>
+<ol start="3">
+<li><strong>Branch Prediction（分支预测）</strong></li>
+</ol>
+<p>提前预测分支结果，按照预测的方向继续取指。如果预测错误，则丢弃错误路径的指令，重新取指。</p>
+<h3 id="pipelined-datapath">Pipelined Datapath<a class="headerlink" href="#pipelined-datapath" title="Permanent link">&para;</a></h3>
+<p><img alt="" src="../image-18.png" /></p>
+<p>假设第一条指令在 ID 阶段读取了两个操作数，准备在下一个周期进入 EX。与此同时，第二条指令也即将进入 ID，读取新的操作数。如果没有专门的存储部件保存第一条指令的数据，就可能发生数据覆盖。因此，需要在相邻流水线阶段之间增加 Pipeline Registers（流水线寄存器）。它们与 RISC-V 的 x0～x31 不同，不属于程序员直接操作的通用寄存器，而是 CPU 内部用于保存阶段间信息的硬件部件，在时钟边沿更新。</p>
+<p>流水线中不仅要传递数据，还必须传递该数据对应的指令信息！</p>
+<h3 id="pipelined-control">Pipelined Control<a class="headerlink" href="#pipelined-control" title="Permanent link">&para;</a></h3>
+<p>假设某个周期：</p>
+<ul>
+<li>WB 阶段是一条 ld，需要 RegWrite = 1。</li>
+<li>MEM 阶段是一条 sd，需要 MemWrite = 1。</li>
+<li>ID 阶段是一条 beq，主控制器正在生成 beq 对应的控制信号。</li>
+</ul>
+<p>如果 WB 直接使用当前主控制器产生的 RegWrite，得到的就是 beq 的 RegWrite = 0。</p>
+<p>这会导致前面的 Load 指令无法正常写回。</p>
+<p>因此不能用当前 ID 阶段的控制信号直接控制其他阶段。所以<strong>每条指令的控制信号必须随着该指令在流水线中向后传递</strong></p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>控制信号</th>
+<th>位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IF</td>
+<td>无需设置本表中的主控制信号</td>
+<td>0</td>
+</tr>
+<tr>
+<td>ID</td>
+<td>无需设置本表中的主控制信号</td>
+<td>0</td>
+</tr>
+<tr>
+<td>EX</td>
+<td>ALUOp、ALUSrc</td>
+<td>3</td>
+</tr>
+<tr>
+<td>MEM</td>
+<td>Branch、MemRead、MemWrite</td>
+<td>3</td>
+</tr>
+<tr>
+<td>WB</td>
+<td>MemtoReg、RegWrite</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../image-19.png" /></p>
+<h2 id="数据冒险与解决机制">数据冒险与解决机制<a class="headerlink" href="#数据冒险与解决机制" title="Permanent link">&para;</a></h2>
+<p>CPU 怎么知道哪两条指令存在依赖？怎么知道应该从哪里转发数据？什么时候必须暂停流水线？暂停流水线时，具体哪些硬件部件停止工作？本节就是从硬件实现的角度回答这些问题。</p>
+<h3 id="dependencies-and-forwarding">Dependencies and Forwarding<a class="headerlink" href="#dependencies-and-forwarding" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-asm">sub x2, x1, x3       # I1
+and x12, x2, x5      # I2
+or  x13, x6, x2      # I3
+add x14, x2, x2      # I4
+sd  x15, 100(x2)     # I5</code></pre>
+<p>第一条指令产生新的 x2，后面四条指令都需要使用这个 x2。这种依赖称为 RAW（Read After Write，写后读），即后续指令需要读取前面指令产生的结果。</p>
+<p>显然，这五条指令可以通过合理的 Forwarding 和寄存器组的时序设计做到 0 Stall</p>
+<h3 id="detecting-the-need-to-forward">Detecting the Need to Forward<a class="headerlink" href="#detecting-the-need-to-forward" title="Permanent link">&para;</a></h3>
+<h4 id="detecting-data-hazard">Detecting Data Hazard<a class="headerlink" href="#detecting-data-hazard" title="Permanent link">&para;</a></h4>
+<p>之前我们知道流水线寄存器需要保存 rd。为了判断数据依赖，现在还需要传递源寄存器的编号 rs1、rs2。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ID/EX.RegisterRs1</code></td>
+<td>当前 EX 阶段指令的第一个源寄存器编号</td>
+</tr>
+<tr>
+<td><code>ID/EX.RegisterRs2</code></td>
+<td>当前 EX 阶段指令的第二个源寄存器编号</td>
+</tr>
+<tr>
+<td><code>EX/MEM.RegisterRd</code></td>
+<td>当前 MEM 阶段指令的目标寄存器编号</td>
+</tr>
+<tr>
+<td><code>MEM/WB.RegisterRd</code></td>
+<td>当前 WB 阶段指令的目标寄存器编号</td>
+</tr>
+</tbody>
+</table>
+<p>注意，这里保存的是 Register Number（寄存器编号），不是寄存器中的数据。</p>
+<h4 id="转发条件">转发条件<a class="headerlink" href="#转发条件" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>匹配条件</th>
+<th>转发来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1a</td>
+<td><code>EX/MEM.Rd = ID/EX.Rs1</code></td>
+<td>EX/MEM → ALU A</td>
+</tr>
+<tr>
+<td>1b</td>
+<td><code>EX/MEM.Rd = ID/EX.Rs2</code></td>
+<td>EX/MEM → ALU B</td>
+</tr>
+<tr>
+<td>2a</td>
+<td><code>MEM/WB.Rd = ID/EX.Rs1</code></td>
+<td>MEM/WB → ALU A</td>
+</tr>
+<tr>
+<td>2b</td>
+<td><code>MEM/WB.Rd = ID/EX.Rs2</code></td>
+<td>MEM/WB → ALU B</td>
+</tr>
+</tbody>
+</table>
+<p>除此之外，还需确认<code>RegWrite = 1</code>和<code>Rd ≠ 0</code>，因为 RISC-V 的 x0 永远等于 0</p>
+<h4 id="forwarding-unit">Forwarding Unit<a class="headerlink" href="#forwarding-unit" title="Permanent link">&para;</a></h4>
+<p>转发电路的硬件实现如下，在 ALU 两个输入端前分别增加了一个三路 MUX，并增加了 Forwarding Unit（转发单元）。</p>
+<p><img alt="" src="../image-20.png" /></p>
+<p>Forwarding Unit 根据寄存器编号及 RegWrite 等信号，生成控制信号
+ForwardA 和 ForwardB。它们的控制信号表如下</p>
+<table>
+<thead>
+<tr>
+<th>MUX 控制码</th>
+<th>数据来源</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td><code>ID/EX</code></td>
+<td>使用原本从寄存器组读取的数据</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td><code>EX/MEM</code></td>
+<td>使用较近的 ALU 运算结果</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td><code>MEM/WB</code></td>
+<td>使用内存读取结果或较早的 ALU 结果</td>
+</tr>
+</tbody>
+</table>
+<h4 id="double-data-hazard">Double Data Hazard<a class="headerlink" href="#double-data-hazard" title="Permanent link">&para;</a></h4>
+<p>当转发条件同时成立时，EX Hazard 的优先级高于 MEM Hazard，这是因为在计算中必须使用最新的结果。用数学逻辑表示：</p>
+<div class="arithmatex">\[
+ForwardA=
+\begin{cases}
+10,&amp;EXHazard_A\\
+01,&amp;MEMHazard_A\land\neg EXHazard_A\\
+00,&amp;\text{otherwise}
+\end{cases}
+\]</div>
+<h3 id="load-use-hazard-detection">Load-Use Hazard Detection<a class="headerlink" href="#load-use-hazard-detection" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-asm">ld  x2, 20(x1)
+and x4, x2, x5
+or  x8, x2, x6
+add x9, x4, x2
+sub x1, x6, x7</code></pre>
+<p>第一条 <code>ld</code> 与第二条 <code>and</code> 存在紧邻的 Load-Use Hazard。与普通 ALU 指令相比，Load 指令的数据产生时间不同，因此，不能直接将 ld 的 EX/MEM.ALUResult 作为加载结果转发，否则转发过去的将是地址，而不是数据。</p>
+<h4 id="load-use-检测条件">Load-Use 检测条件<a class="headerlink" href="#load-use-检测条件" title="Permanent link">&para;</a></h4>
+<div class="arithmatex">\[
+\boxed{
+\begin{aligned}
+ID/EX.MemRead\land (&amp;ID/EX.Rd=IF/ID.Rs1
+\lor ID/EX.Rd=IF/ID.Rs2)
+\end{aligned}
+}
+\]</div>
+<p>这三个条件表达的是，上一条指令是 Load 且下一条指令需要读取它即将写入的寄存器；因此必须插入一个 Stall。</p>
+<h3 id="how-to-stall-the-pipeline">How to Stall the Pipeline<a class="headerlink" href="#how-to-stall-the-pipeline" title="Permanent link">&para;</a></h3>
+<p>当 Hazard Detection Unit 检测到存在 Load-Use Hazard 的时候，需要执行三个操作：</p>
+<ol>
+<li>冻结PC <code>PCWrite = 0</code></li>
+<li>冻结 IF/ID 流水线寄存器</li>
+<li>将写入 ID/EX 的控制信号全部置零(使下一周期 EX 阶段执行一个 Bubble，即无效操作)</li>
+</ol>
+<p><img alt="" src="../image-21.png" /></p>
+<p><img alt="" src="../image-22.png" /></p>
+<h3 id="stalls-and-performance">Stalls and Performance<a class="headerlink" href="#stalls-and-performance" title="Permanent link">&para;</a></h3>
+<p>Stall 会降低性能，但它是保证程序正确执行所必需的。</p>
+<p>根据前面学过的公式：</p>
+<div class="arithmatex">\[
+Cycles=n+4+StallCycles
+\]</div>
+<div class="arithmatex">\[
+CPI=\frac{n+4+StallCycles}{n}
+\]</div>
+<p>如果忽略流水线填充和排空的开销，长期平均 CPI 可以近似表示为：</p>
+<div class="arithmatex">\[
+\boxed{CPI\approx1+\frac{StallCycles}{IC}}
+\]</div>
+<p>编译器可以根据具体的流水线结构重新安排指令，减少不必要的 Stall。</p>
+<h2 id="控制冒险与分支预测">控制冒险与分支预测<a class="headerlink" href="#控制冒险与分支预测" title="Permanent link">&para;</a></h2>
+<h3 id="branch-hazards">Branch Hazards<a class="headerlink" href="#branch-hazards" title="Permanent link">&para;</a></h3>
+<p>我们在之前已经学习过完整流水线数据通路，即IF, ID, EX, MEM, WB。在原始流水线设计中，直到 MEM 阶段才能最终确定是否跳转。假设采用<code>Predict Not Taken(最终不跳转)</code>，但分支最终成立，则需要<code>flush</code>掉三条已经进入流水线的错误指令（注意这里branch采用半字唯一表示方式）</p>
+<pre class="highlight"><code class="language-asm">40: beq x1, x0, 16
+44: and x12, x2, x5
+48: or  x13, x6, x2
+52: add x14, x2, x2
+...
+72: ld  x4, 100(x7)</code></pre>
+<p><code>flush</code>: 清除已经进入流水线，但不应该执行的指令。它采用的方法是将错误指令的控制信号置零。</p>
+<h3 id="reducing-branch-delay">Reducing Branch Delay<a class="headerlink" href="#reducing-branch-delay" title="Permanent link">&para;</a></h3>
+<h4 id="提前判断分支">提前判断分支<a class="headerlink" href="#提前判断分支" title="Permanent link">&para;</a></h4>
+<p>一个很显然的思路是提前判断进入哪条分支。我们将分支判断提前到 ID 阶段，为此需要完成两个操作：</p>
+<ul>
+<li>Computing the branch target address(计算分支目标地址)</li>
+<li>Evaluating the branch decision(判断分支是否成立)</li>
+</ul>
+<p>需要新增两个硬件来负责做这两件事：Target Address Adder 和 Register Comparator.</p>
+<p>其中，Register Comparator 对两个操作数的对应位进行 XOR，再将所有结果进行 OR，如果结果为 0，就证明所有对应位都相等。这种比较电路使 beq 不再需要等待 EX 阶段的 ALU。分支提前后的性能如下：</p>
+<p><img alt="" src="../image-24.png" /></p>
+<h4 id="example-branch-taken">Example: Branch Taken<a class="headerlink" href="#example-branch-taken" title="Permanent link">&para;</a></h4>
+<pre class="highlight"><code class="language-asm">36: sub x10, x4, x8
+40: beq x1, x3, 16
+44: and x12, x2, x5
+48: or  x13, x2, x6
+52: add x14, x4, x2
+56: sub x15, x6, x7
+...
+72: ld  x4, 50(x7)</code></pre>
+<p>假设分支成立，则结果如下</p>
+<p><img alt="" src="../image-25.png" /></p>
+<h3 id="data-hazards-for-branches">Data Hazards for Branches<a class="headerlink" href="#data-hazards-for-branches" title="Permanent link">&para;</a></h3>
+<h4 id="new-data-hazards">New Data Hazards<a class="headerlink" href="#new-data-hazards" title="Permanent link">&para;</a></h4>
+<p>普通 ALU 指令操作数是在 EX 阶段使用的，beq 提前到 ID 阶段比较，就意味着它必须提前一个周期获得正确的操作数。因此，需要增加：</p>
+<ul>
+<li>向 ID 阶段比较器进行转发的线路。</li>
+<li>针对分支指令的 Forwarding Logic。</li>
+<li>针对分支指令的 Hazard Detection Logic。</li>
+</ul>
+<p>原来的 Forwarding Unit 只负责 EX 阶段的操作数选择，不能直接满足这个需求。</p>
+<h4 id="different-cases">Different Cases<a class="headerlink" href="#different-cases" title="Permanent link">&para;</a></h4>
+<p><strong>1. ALU -&gt; 相邻 Branch</strong></p>
+<pre class="highlight"><code class="language-asm">add x5, x6, x7
+beq x5, x0, target</code></pre>
+<p><img alt="" src="../image-26.png" /></p>
+<p>第3周期中，add 正在 EX 阶段计算，而 beq 已经在 ID 阶段需要使用 x5。但是 x5 要到第3周期结束时才计算完成。因此需要暂停一个周期，让 beq 在第4周期获得结果。</p>
+<div class="arithmatex">\[
+\boxed{Stall=1}
+\]</div>
+<p><strong>2. Load -&gt; 相邻 Branch</strong></p>
+<pre class="highlight"><code class="language-asm">ld    x5, 0(x6)
+beq   x5, x0, target</code></pre>
+<p><img alt="" src="../image-27.png" /></p>
+<p>ld 直到第4周期的 MEM 阶段结束才获得实际数据。因此 beq 必须等待到第5周期才能在 ID 阶段使用 x5。</p>
+<div class="arithmatex">\[
+\boxed{Stall=2}
+\]</div>
+<h4 id="examples_2">Examples<a class="headerlink" href="#examples_2" title="Permanent link">&para;</a></h4>
+<pre class="highlight"><code class="language-asm">ld  x5, addr
+add x8, x9, x10
+beq x5, x8, target</code></pre>
+<p>虽然 beq 同时存在两种需要等待的数据依赖，但是它们可以同时等待，所以总共需要 1 个 Stall 就可以了。</p>
+<table>
+<thead>
+<tr>
+<th>相邻指令依赖</th>
+<th>使用数据的阶段</th>
+<th>Stall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALU → ALU</td>
+<td>EX</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Load → ALU</td>
+<td>EX</td>
+<td>1</td>
+</tr>
+<tr>
+<td>ALU → Branch</td>
+<td>ID</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Load → Branch</td>
+<td>ID</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="branch-prediction">Branch Prediction<a class="headerlink" href="#branch-prediction" title="Permanent link">&para;</a></h3>
+<p>对于更深的流水线以及 Superscalar（超标量）处理器，一次分支预测错误可能浪费大量周期，并清除多条已经取入的指令。</p>
+<p>因此，现代处理器不能每遇到分支就停下来等待结果，而需要提前预测。</p>
+<h4 id="delayed-branch">Delayed Branch<a class="headerlink" href="#delayed-branch" title="Permanent link">&para;</a></h4>
+<p>Delayed Branch 的基本思想是由编译器将分支前面的一条无关指令调整到分支指令之后的 Delay Slot（延迟槽）中执行。
+在采用延迟分支的 ISA 中，延迟槽中的指令无论分支是否成立都需要执行,
+这样可以将原本浪费的周期用于执行有效指令。</p>
+<h4 id="dynamic-branch-prediction">Dynamic Branch Prediction<a class="headerlink" href="#dynamic-branch-prediction" title="Permanent link">&para;</a></h4>
+<p>动态预测通过硬件记录分支指令过去的执行结果，预测它未来的行为。
+PPT 引入了 Branch Prediction Buffer 和 Branch History Table（BHT，分支历史表）</p>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Index</td>
+<td>根据分支指令地址索引</td>
+</tr>
+<tr>
+<td>Entry</td>
+<td>保存分支预测状态</td>
+</tr>
+<tr>
+<td>Taken（T）</td>
+<td>预测发生跳转</td>
+</tr>
+<tr>
+<td>Not Taken（N）</td>
+<td>预测不发生跳转</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-bit-predictor">1/2-Bit Predictor<a class="headerlink" href="#12-bit-predictor" title="Permanent link">&para;</a></h3>
+<h4 id="1-bit">1-bit<a class="headerlink" href="#1-bit" title="Permanent link">&para;</a></h4>
+<p>使用一个二进制位记录上一次分支执行的结果。0 对应 Predict Not Taken，1 反之。它的规则是下一次分支预测结果等于上一次实际分支结果。</p>
+<p>它有一定的缺陷，例如在嵌套循环中，1-bit Predictor 往往会对每轮内层循环产生两次预测错误。在上述稳定重复模式下，每10次预测会错2次，Accuracy = 80%，所以我们需要更稳定的操作器。</p>
+<h4 id="2-bit">2-bit<a class="headerlink" href="#2-bit" title="Permanent link">&para;</a></h4>
+<p>1-bit Predictor 的问题在于，它只要预测错误一次就会改变预测方向。</p>
+<p>因此使用两个 bit 表示预测方向以及置信程度。</p>
+<table>
+<thead>
+<tr>
+<th>二进制状态</th>
+<th>名称</th>
+<th>预测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00</code></td>
+<td>Strongly Not Taken（SNT）</td>
+<td>N</td>
+</tr>
+<tr>
+<td><code>01</code></td>
+<td>Weakly Not Taken（WNT）</td>
+<td>N</td>
+</tr>
+<tr>
+<td><code>10</code></td>
+<td>Weakly Taken（WT）</td>
+<td>T</td>
+</tr>
+<tr>
+<td><code>11</code></td>
+<td>Strongly Taken（ST）</td>
+<td>T</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../image-28.png" /></p>
+<p>面对嵌套循环问题时，显然在同上的稳定重复模式中，10 次只会出现预测错误 1 次。</p>
+<h3 id="branch-target-bufferbtb">Branch Target Buffer(BTB)<a class="headerlink" href="#branch-target-bufferbtb" title="Permanent link">&para;</a></h3>
+<p>BTB 是一个缓存分支目标地址的硬件结构。在 IF 阶段，根据当前 PC 查询 BTB。如果命中，且预测分支为 Taken，就可以立即获得预测的目标地址。</p>
+<p><img alt="" src="../image-29.png" /></p>
+<h3 id="cpi-and-branch-taken">CPI and Branch Taken<a class="headerlink" href="#cpi-and-branch-taken" title="Permanent link">&para;</a></h3>
+<p>假设：</p>
+<div class="arithmatex">\[
+CPI_{\rm ideal}=1
+\]</div>
+<p>分支指令比例为 <span class="arithmatex">\(f_b\)</span>，预测错误率为 <span class="arithmatex">\(p_m\)</span>，每次预测错误的损失为 <span class="arithmatex">\(P\)</span> 个周期。</p>
+<p>忽略流水线填充、排空及其他冒险：</p>
+<div class="arithmatex">\[
+\boxed{CPI=1+f_b\times p_m\times P}
+\]</div>
+<p>例如：</p>
+<ul>
+<li>20% 的指令是分支指令。</li>
+<li>分支预测准确率为90%。</li>
+<li>每次预测错误损失3个周期。</li>
+</ul>
+<p>则：</p>
+<div class="arithmatex">\[
+CPI=1+0.2\times0.1\times3
+=\boxed{1.06}
+\]</div>
+<h2 id="异常与中断">异常与中断<a class="headerlink" href="#异常与中断" title="Permanent link">&para;</a></h2>
+<p>解决控制冒险时，程序的执行顺序因为分支指令而发生改变。但有时候，即使没有分支指令，CPU 也必须突然改变程序的执行流程，
+例如遇到非法指令、硬件异常或外部设备发来的中断请求。</p>
+<p>本节研究 CPU 如何正确处理这些事件。</p>
+<h3 id="exceptions-and-interrupts">Exceptions and Interrupts<a class="headerlink" href="#exceptions-and-interrupts" title="Permanent link">&para;</a></h3>
+<p>Exception 和 Interrupt 都属于需要改变正常程序控制流的事件。</p>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Exception</th>
+<th>Interrupt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中文</td>
+<td>异常</td>
+<td>中断</td>
+</tr>
+<tr>
+<td>来源</td>
+<td>CPU 内部</td>
+<td>外部 I/O 控制器</td>
+</tr>
+<tr>
+<td>时间关系</td>
+<td>通常与当前指令有关</td>
+<td>通常与当前指令无关</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>非法指令、溢出、系统调用</td>
+<td>键盘、外部设备请求</td>
+</tr>
+<tr>
+<td>特点</td>
+<td>通常是同步的</td>
+<td>通常是异步的</td>
+</tr>
+</tbody>
+</table>
+<p>解决异常的基本思想如下👇</p>
+<p><img alt="" src="../image-30.png" /></p>
+<h3 id="handling-exceptions">handling Exceptions<a class="headerlink" href="#handling-exceptions" title="Permanent link">&para;</a></h3>
+<h4 id="sepc-scause">SEPC, SCAUSE<a class="headerlink" href="#sepc-scause" title="Permanent link">&para;</a></h4>
+<p>发生异常后，CPU 必须知道在哪里发生异常 &amp; 发生了什么异常？因此 RISC-V 引入了两个特殊寄存器。</p>
+<table>
+<thead>
+<tr>
+<th>寄存器</th>
+<th>英文全称</th>
+<th>保存内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEPC</td>
+<td>Supervisor Exception Program Counter</td>
+<td>异常或被中断指令的地址</td>
+</tr>
+<tr>
+<td>SCAUSE</td>
+<td>Supervisor Exception Cause Register</td>
+<td>异常或中断的原因</td>
+</tr>
+</tbody>
+</table>
+<p>SEPC 保存的是 PC，而不是指令本身。SCAUSE 在 RV64 中为 64 bit，PPT 指出其中很多位未被使用。</p>
+<p>P102 给出的原因编码示例：</p>
+<table>
+<thead>
+<tr>
+<th>Exception Cause</th>
+<th>PPT 示例编码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undefined Opcode</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Hardware Malfunction</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<h4 id="handler">Handler<a class="headerlink" href="#handler" title="Permanent link">&para;</a></h4>
+<p>保存必要信息之后，CPU 跳转至异常处理程序。Handler 就能够根据 SEPC 确定异常发生的位置，根据 SCAUSE 确定异常类型。</p>
+<p>除了使用统一的 Handler 入口地址，还可以根据异常或中断的类型直接进入不同的处理程序。这种机制称为 Vectored Interrupts（向量中断）。按照 PPT 介绍的通用机制：</p>
+<div class="arithmatex">\[
+HandlerAddress=VectorBase+VectorOffset
+\]</div>
+<p>其中 VectorBase 表示向量表基地址，VectorOffset 表示根据事件原因确定的偏移量。</p>
+<p>最终，异常处理程序首先读取异常原因，再确定需要采取的操作。如果异常可以恢复，则采取纠正措施，再根据 SEPC 返回原程序。如果异常无法恢复，则终止程序，并利用 SEPC、SCAUSE 等信息报告错误。</p>
+<h3 id="exceptions-in-a-pipeline">Exceptions in a Pipeline<a class="headerlink" href="#exceptions-in-a-pipeline" title="Permanent link">&para;</a></h3>
+<p>在流水线处理器中，可能同时有五条指令正在执行。如果其中一条发生异常，其他指令应该怎么办？</p>
+<p>假设<code>add x1, x2, x1</code>在 EX 阶段发生硬件异常。</p>
+<p>CPU 必须完成以下操作：</p>
+<ol>
+<li>防止发生异常的 add 错误修改 x1。</li>
+<li>允许该指令之前的指令正常完成。</li>
+<li>Flush 发生异常的指令及其之后的指令。</li>
+<li>保存 SEPC 和 SCAUSE。</li>
+<li>将 PC 更新为 Handler 的入口地址。</li>
+</ol>
+<p>这需要我们加入一些硬件：</p>
+<table>
+<thead>
+<tr>
+<th>新增或扩展部件</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IF.Flush</td>
+<td>清除错误的取指结果</td>
+</tr>
+<tr>
+<td>ID.Flush</td>
+<td>使 ID 阶段指令失效</td>
+</tr>
+<tr>
+<td>EX.Flush</td>
+<td>阻止 EX 阶段异常指令产生有效的后续操作</td>
+</tr>
+<tr>
+<td>SEPC</td>
+<td>保存异常指令地址</td>
+</tr>
+<tr>
+<td>SCAUSE</td>
+<td>保存异常原因</td>
+</tr>
+<tr>
+<td>PC MUX 新输入</td>
+<td>选择 Handler 入口地址</td>
+</tr>
+<tr>
+<td>Control MUX</td>
+<td>将相关控制信号清零</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="" src="../image-31.png" /></p>
+<h3 id="multiple-exceptions">Multiple Exceptions<a class="headerlink" href="#multiple-exceptions" title="Permanent link">&para;</a></h3>
+<p>由于流水线同时执行多条指令，可能在同一个时钟周期内检测到多个异常。这时我们需要 Deal with the exception from the earliest instruction. 这里的 earliest 是指程序顺序最早的指令，而不是最先被硬件检测到异常的指令。</p>
+<h3 id="precise-exceptions">Precise Exceptions<a class="headerlink" href="#precise-exceptions" title="Permanent link">&para;</a></h3>
+<p><strong>Precise Exceptions</strong>：精确异常。是指发生异常时，处理器能够提供与程序顺序一致的可见状态。对于本节讨论的可重启异常，需要保证异常指令之前的指令完成，异常指令及后续指令没有产生不应有的可见状态修改，并且能够准确确定异常位置。</p>
+<p>现代 CPU 更难实现精确异常，有以下的两个原因</p>
+<ul>
+<li>Multiple Issue（多发射）：每个周期可以发射多条指令。</li>
+<li>Out-of-Order Completion（乱序完成）：后面的指令可能比前面的指令更早完成。</li>
+</ul>
+<p><strong>Imprecise Exceptions</strong>：不强制要求精确异常。处理的基本思想是，CPU 直接停止流水线，保存当前状态和异常原因，然后让 Handler 自己判断哪些指令发生异常、哪些指令需要完成、哪些指令需要清除，甚至可能需要软件手动完成部分指令的操作。</p>
+<h2 id="指令级并行与现代处理器">指令级并行与现代处理器<a class="headerlink" href="#指令级并行与现代处理器" title="Permanent link">&para;</a></h2>
+<h3 id="instruction-level-parallelism">Instruction-Level Parallelism<a class="headerlink" href="#instruction-level-parallelism" title="Permanent link">&para;</a></h3>
+<p>Instruction-Level Parallelism（指令级并行）指的是在一个指令流中并行执行多条指令，之前学过的 Pipelining 就是一种 ILP 技术。</p>
+<p>进一步提高 ILP 的方法还有 Deeper Pipeline 和 Multiple Issue</p>
+<p><img alt="" src="../image-32.png" /></p>
+<p><strong>IPC（Instructions Per Cycle）</strong>：平均每个时钟周期完成的指令数量。</p>
+<div class="arithmatex">\[
+\boxed{IPC=\frac{IC}{Cycles}}
+\]</div>
+<div class="arithmatex">\[
+\boxed{CPI=\frac1{IPC}}
+\]</div>
+<p><strong>Examples</strong>：一个 4 GHz、4-way Multiple-Issue 处理器。</p>
+<div class="arithmatex">\[
+IPC_{\rm peak}=4
+\]</div>
+<div class="arithmatex">\[
+CPI_{\rm peak}=\frac14=0.25
+\]</div>
+<div class="arithmatex">\[
+Performance=4\times4\times10^9
+\]</div>
+<div class="arithmatex">\[
+=\boxed{16\ BIPS}
+\]</div>
+<p><strong>BIPS</strong>：Billion Instructions Per Second，每秒十亿条指令。</p>
+<h4 id="两种多发射机制">两种多发射机制<a class="headerlink" href="#两种多发射机制" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>对比</th>
+<th>Static Multiple Issue</th>
+<th>Dynamic Multiple Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中文</td>
+<td>静态多发射</td>
+<td>动态多发射</td>
+</tr>
+<tr>
+<td>调度者</td>
+<td>Compiler</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>调度时间</td>
+<td>编译时</td>
+<td>运行时</td>
+</tr>
+<tr>
+<td>指令组织</td>
+<td>编译器提前分配 Issue Slots</td>
+<td>CPU 动态选择指令</td>
+</tr>
+<tr>
+<td>冒险处理</td>
+<td>编译器检测并规避</td>
+<td>硬件动态处理</td>
+</tr>
+<tr>
+<td>硬件复杂度</td>
+<td>相对较低</td>
+<td>相对较高</td>
+</tr>
+</tbody>
+</table>
+<h3 id="speculation">Speculation<a class="headerlink" href="#speculation" title="Permanent link">&para;</a></h3>
+<p><strong>Speculation（推测执行）</strong>：在尚未确定某项操作是否应该执行时，提前作出预测并开始执行，之后再验证预测是否正确。静态多发射和动态多发射都可以采用推测技术，下面是两个例子：</p>
+<p><strong>Branch Speculation（分支推测）</strong>： 我们上一节学习的分支预测就是典型的推测执行。沿预测路径执行，预测错误则回滚。</p>
+<p><strong>Load Speculation（加载推测）</strong>： 提前执行 Load，如果发现相关内存位置被此前的 Store 修改，导致读取结果不正确，则进行回滚或重新执行。这是因为提前执行 load 包含了一个不存在影响正确结果的内存依赖的推测。</p>
+<p>如果是 Compiler Speculation，即编译器重排指令，那么执行 Fix-up Instructions 纠正。如果是 Hardware Speculation，即硬件向前查看并提前执行，那么暂存结果，预测错误时清除缓冲区。</p>
+<p>如果被提前执行的指令产生异常：</p>
+<table>
+<thead>
+<tr>
+<th>推测方式</th>
+<th>异常处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static Speculation</td>
+<td>ISA 可以提供延迟异常报告的支持</td>
+</tr>
+<tr>
+<td>Dynamic Speculation</td>
+<td>暂存异常信息，等待确认该指令确实应该执行</td>
+</tr>
+</tbody>
+</table>
+<h3 id="static-multiple-issue">Static Multiple Issue<a class="headerlink" href="#static-multiple-issue" title="Permanent link">&para;</a></h3>
+<p>静态多发射中，编译器将能够在同一个周期发射的指令组织成一个 Issue Packet（发射包）。一个发射包指定多个并行操作，可以将其看作一条很长的指令。这就是 VLIW（Very Long Instruction Word，超长指令字）的基本思想。编译器根据处理器拥有的执行资源来安排每个发射包。</p>
+<p>假设一种静态双发射的 RISC-V 模型（RISC-V with Static Dual Issue），每个发射包包含两个 Issue Slots (ALU/Branch + Load/Store, 64 bits in total)。为了实现每周期两条指令，硬件需要支持每周期取两条指令、最多读取四个寄存器操作数、写回两个结果，并提供独立的算术运算与访存地址计算路径。之所以需要两个 ALU，是因为算术指令和访存指令可能同时进入 EX 阶段。</p>
+<p><img alt="" src="../image-33.png" /></p>
+<p><img alt="" src="../image-34.png" /></p>
+<p><strong>Hazards in Dual Issue</strong>：单发射流水线中可以通过 Forwarding 消除的相邻 ALU 依赖，在双发射的同一个包内却不能直接解决。Load-Use Hazard 依然需要一个发射周期的间隔，但由于每个周期存在两个发射位置，一个等待周期可能浪费两个指令槽。因此双发射需要更加积极的指令排程（Aggressive Scheduling）。</p>
+<h3 id="scheduling-static-multiple-issue">Scheduling Static Multiple Issue<a class="headerlink" href="#scheduling-static-multiple-issue" title="Permanent link">&para;</a></h3>
+<h4 id="scheduling-example">Scheduling Example<a class="headerlink" href="#scheduling-example" title="Permanent link">&para;</a></h4>
+<pre class="highlight"><code class="language-asm">Loop:
+    ld   x31, 0(x20)
+    add  x31, x31, x21
+    sd   x31, 0(x20)
+    addi x20, x20, -8
+    blt  x22, x20, Loop</code></pre>
+<p>ld → add → sd 是真正的数据依赖，顺序不能改变。addi 更新指针，blt 需要使用更新后的指针。但是，我们可以提前执行 addi，只要保证后续 Store 仍然访问原来的地址即可，标准排程如下👇</p>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>ALU / Branch</th>
+<th>Load / Store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>nop</code></td>
+<td><code>ld x31,0(x20)</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>addi x20,x20,-8</code></td>
+<td><code>nop</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>add x31,x31,x21</code></td>
+<td><code>nop</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>blt x22,x20,Loop</code></td>
+<td><code>sd x31,8(x20)</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="loop-unrolling">Loop Unrolling<a class="headerlink" href="#loop-unrolling" title="Permanent link">&para;</a></h4>
+<p>我们还可以通过 Loop Unrolling（循环展开）减少 nop ，它可以将循环体复制多次，使每轮循环处理更多数据，从而暴露更多独立指令。但是，如果每次循环展开仍然使用同一个寄存器 x31，就会产生新的寄存器依赖问题。这是 Name Dependence(名字依赖) ，解决方法是使用不同的寄存器：</p>
+<pre class="highlight"><code class="language-asm">sd x31, 0(x20)
+ld x30, -8(x20)</code></pre>
+<table>
+<thead>
+<tr>
+<th>Cycle</th>
+<th>ALU / Branch</th>
+<th>Load / Store</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>addi x20,x20,-32</code></td>
+<td><code>ld x28,0(x20)</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>nop</code></td>
+<td><code>ld x29,24(x20)</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>add x28,x28,x21</code></td>
+<td><code>ld x30,16(x20)</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>add x29,x29,x21</code></td>
+<td><code>ld x31,8(x20)</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>add x30,x30,x21</code></td>
+<td><code>sd x28,32(x20)</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>add x31,x31,x21</code></td>
+<td><code>sd x29,24(x20)</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>nop</code></td>
+<td><code>sd x30,16(x20)</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>blt x22,x20,Loop</code></td>
+<td><code>sd x31,8(x20)</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>英文</th>
+<th>含义</th>
+<th>重命名能否消除</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAW</td>
+<td>Read After Write</td>
+<td>读取之前产生的结果</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>WAR</td>
+<td>Write After Read</td>
+<td>后续指令覆盖前面需要读取的寄存器</td>
+<td>能</td>
+</tr>
+<tr>
+<td>WAW</td>
+<td>Write After Write</td>
+<td>两条指令写入同名寄存器</td>
+<td>能</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dynamic-pipeline-scheduling">Dynamic Pipeline Scheduling<a class="headerlink" href="#dynamic-pipeline-scheduling" title="Permanent link">&para;</a></h3>
+<p>动态多发射处理器，也称为 Superscalar Processor，与静态多发射不同，它是由 CPU 自己决定每个周期发射0条、1条、2条或更多指令，并在运行时处理结构冒险与数据冒险。编译器不需要提前生成固定的发射包，程序语义的正确性由 CPU 保证。</p>
+<p>动态流水线调度(Dynamic Pipeline Scheduling)允许处理器通过 Out-of-Order Execution（乱序执行） 减少等待，下面的例子模拟 l2 依赖 l1，l4 依赖 l3，但它们彼此之间独立的情况。</p>
+<p><img alt="" src="../image-35.png" /></p>
+<p>但这里存在一个问题：如果后面的指令先完成，之前的指令后来发生异常怎么办？解决原则如下 <code>Out-of-Order Execution, In-Order Commit</code> -- 乱序执行，顺序提交，也就是允许后面的指令提前计算，但不能随意提前修改程序可见状态。</p>
+<p><img alt="" src="../image-36.png" /></p>
+<p><strong>Reservation Station（RS，保留站）</strong>作用是保存已经发射但尚未准备好执行的指令及其操作数，如果某个操作数尚未产生，就等待对应的执行单元提供结果。一旦所需操作数全部准备好，并且执行单元可用，就可以开始执行，不必等待之前的其他无关指令。</p>
+<p><strong>Functional Unit（FU，功能单元）</strong>是 CPU 中实际进行运算的硬件。Integer Units、Floating-Point Units、Load/Store Units 等都是执行单元。</p>
+<p><strong>Reorder Buffer（ROB，重排序缓冲区）</strong>暂存尚未正式提交的指令及其结果，并保持原程序的指令顺序。</p>
+<h3 id="register-renaming">Register Renaming<a class="headerlink" href="#register-renaming" title="Permanent link">&para;</a></h3>
+<p>P124 的循环展开中，寄存器重命名由编译器完成。而现代乱序处理器可以通过硬件动态实现 Register Renaming。比如利用 Reservation Stations 和 Reorder Buffer 实现等效寄存器重命名。当指令进入 Reservation Station 时，有两种情况。</p>
+<table>
+<thead>
+<tr>
+<th>操作数状态</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已经在 Register File 或 ROB 中准备好</td>
+<td>直接将数据复制到 RS</td>
+</tr>
+<tr>
+<td>尚未准备好</td>
+<td>保存依赖信息，等待 Functional Unit 提供结果</td>
+</tr>
+</tbody>
+</table>
+<p>如果旧操作数已经被复制到 RS 中，那么后面就可以覆盖原寄存器，而不影响这条指令的执行。如果结果还未产生，执行单元以后可以直接将结果发送给等待它的保留站，甚至不需要先更新寄存器组。</p>
+<p>动态调度处理器可以利用两类推测进一步提高性能。Branch Speculation，预测分支方向，继续发射预测路径上的指令。Load Speculation，包括Predict Effective Address，Predict Loaded Value，Load Before Store，Store-to-Load Forwarding</p>
+<h3 id="why-dynamic-scheduling">Why Dynamic Scheduling<a class="headerlink" href="#why-dynamic-scheduling" title="Permanent link">&para;</a></h3>
+<p>为什么不能完全依赖编译器？</p>
+<table>
+<thead>
+<tr>
+<th>原因</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unpredictable Stalls</td>
+<td>编译时难以预测 Cache Miss 等运行时事件</td>
+</tr>
+<tr>
+<td>Dynamic Branch Outcome</td>
+<td>分支结果通常只有运行时才能确定</td>
+</tr>
+<tr>
+<td>Different Implementations</td>
+<td>相同 ISA 的不同 CPU 可能具有不同延迟和冒险特征</td>
+</tr>
+</tbody>
+</table>
+<p>例如，同一条 Load 指令有时命中 Cache，很快得到结果；有时发生 Cache Miss，需要等待更长时间。编译器无法准确知道每一次运行时的访问延迟，而动态调度可以根据实际情况，选择当前已经准备好的独立指令执行。</p>
+<p>多发射确实能够提高性能，但实际效果通常低于理论峰值，这是因为</p>
+<ul>
+<li>True Data Dependence：真正的数据依赖限制并行度。</li>
+<li>Pointer Aliasing：指针别名问题使内存依赖难以判断。</li>
+<li>Limited Instruction Window：处理器能够同时观察和调度的指令数量有限。</li>
+<li>Memory Delay and Bandwidth：内存访问延迟和带宽不足，导致流水线难以保持满载。</li>
+<li>Speculation：正确的推测能够提高性能，错误推测则产生恢复开销。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="site-comments" aria-labelledby="site-comments-title">
+  <h2 id="site-comments-title">评论</h2>
+  <div class="giscus"
+       data-repo="Jiuchengovo/Jiuchengovo.github.io"
+       data-repo-id="R_kgDOSUBROw"
+       data-light-theme="https://jiuchengovo.github.io/theme/css/giscus-light.css?v=78fef8b51e30"
+       data-category="Announcements"
+       data-category-id="DIC_kwDOSUBRO84DIxJc"></div>
+  <p class="site-comments__status" role="status" hidden></p>
+  <noscript>启用 JavaScript 后即可加载评论，也可以前往 <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io/discussions">GitHub Discussions</a>。</noscript>
+</section>
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="上一页: 计算机系统原理目录">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                计算机系统原理目录
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../tools/" class="md-footer__link md-footer__link--next" aria-label="下一页: 工具">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                工具
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Jiucheng
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "content.action.edit", "content.code.annotate", "content.code.copy", "content.code.select", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../theme/js/theme-sync.js?v=c24e4e6b78f0"></script>
+      
+        <script src="../../../theme/js/mathjax.js?v=0bc1c4b67faf"></script>
+      
+        <script src="../../../theme/js/hljs/highlight.min.js?v=837a6fa5b0c7"></script>
+      
+        <script src="../../../theme/js/hljs/x86asm.min.js?v=73c8d6a92761"></script>
+      
+        <script src="../../../theme/js/hljs/cmake.min.js?v=e107ee6d92a7"></script>
+      
+        <script src="../../../theme/js/hljs/http.min.js?v=fc86f0ebfcf9"></script>
+      
+        <script src="../../../theme/js/highlight.js?v=c8074d04b453"></script>
+      
+        <script src="../../../theme/js/site.js?v=3812fb26df9f"></script>
+      
+        <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
+      
+        <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
+      
+        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
+      
+        <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
+      
+        <script src="../../../theme/js/site-github.js?v=9e513e7475b7"></script>
+      
+        <script src="../../../theme/js/site-comments.js?v=79721cc3f863"></script>
+      
+    
+  </body>
+</html>
