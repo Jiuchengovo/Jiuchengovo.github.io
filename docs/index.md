@@ -86,6 +86,10 @@ rainbow: true
     </div>
     <div class="home-log-list">
       <div class="home-log">
+        <span class="home-log__date">2026.12.09</span>
+        <span>ADS 新增<a href="study/ads/parallel-algorithms/">Lec 14 并行算法</a>，涵盖 PRAM 模型、并行前缀和、归并和最大值查找。</span>
+      </div>
+      <div class="home-log">
         <span class="home-log__date">2026.12.08</span>
         <span>ADS 新增<a href="study/ads/local-search/">Lec 12 局部搜索</a>和<a href="study/ads/randomized-algorithms/">Lec 13 随机算法</a>，涵盖最大割、秘书问题和随机快排。</span>
       </div>

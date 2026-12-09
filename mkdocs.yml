@@ -140,6 +140,7 @@ nav:
           - Lec 11 近似算法: study/ads/approximation.md
           - Lec 12 局部搜索: study/ads/local-search.md
           - Lec 13 随机算法: study/ads/randomized-algorithms.md
+          - Lec 14 并行算法: study/ads/parallel-algorithms.md
       - 计算机系统原理:
           - 计算机系统原理目录: study/computer-systems/index.md
           - Lec 4 处理器: study/computer-systems/processor.md
