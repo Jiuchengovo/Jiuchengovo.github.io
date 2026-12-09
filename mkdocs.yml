@@ -140,6 +140,7 @@ nav:
           - Lec 11 近似算法: study/ads/approximation.md
           - Lec 12 局部搜索: study/ads/local-search.md
           - Lec 13 随机算法: study/ads/randomized-algorithms.md
+          - Lec 14 并行算法: study/ads/parallel-algorithms.md
   - 工具:
       - 工具: tools/index.md
       - ADS 算法可视化: tools/ads-visualization.md
