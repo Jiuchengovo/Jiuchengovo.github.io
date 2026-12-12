@@ -1,10 +1,10 @@
 # Crypto Lab 3
 
-## Task 1 SEKAI Oneline Crypto(PPT Q2)
+## Task 1 SEKAI Oneline Crypto(PPT Q2) {.no-number}
 
 > ?! 67 !?
 
-### 1.1 前置：运算符优先级
+### 前置：运算符优先级 {#11-前置运算符优先级}
 
 Python 运算符优先级：`**` > 一元 `~` > 二元 `+`
 
@@ -20,7 +20,7 @@ Python 运算符优先级：`**` > 一元 `~` > 二元 `+`
 
 模数 $M = 2^{67} - 1$，是一个 **Mersenne 数**。
 
-### 1.2 数学关系
+### 数学关系 {#12-数学关系}
 
 由 $M = 2^{67} - 1$ 知 $2^{67} \equiv 1 \pmod{M}$。因此：
 
@@ -32,7 +32,7 @@ $$\{256^i \bmod M\}_{i=0}^{66} = \{2^0, 2^1, \ldots, 2^{66}\}$$
 
 **67 个字节位置与 67 个二进制位之间存在双射 (bijection)**，即把目标值写成二进制时，每一位决定对应位置的字符是 `'6'` 还是 `'7'`
 
-### 1.3 构造过程
+### 构造过程 {#13-构造过程}
 
 Flag 结构（74 字节，big-endian 权重从高到低）：
 
@@ -63,7 +63,7 @@ $$\sum_{i=0}^{66} b_i \cdot 2^{q_i} \equiv T \pmod{M}, \quad q_i = 8(66-i) \bmod
 
 $$b_i = t_{q_i} \quad \text{即：位置 } i \text{ 是 '7' } \iff T \text{ 的第 } 8(66-i)\bmod 67 \text{ 位 } = 1$$
 
-### 1.4 解题代码
+### 解题代码 {#14-解题代码}
 
 ```python
 import re
@@ -92,7 +92,7 @@ assert int.from_bytes(flag.encode(), 'big') % M == 0
 print(f"Flag: {flag}")
 ```
 
-### 1.5 运行结果
+### 运行结果 {#15-运行结果}
 
 ```
 Target T = 75516266994668058244
@@ -105,9 +105,9 @@ Regex: ✓   Modulo: ✓
 
 ---
 
-## Task 2 My Question
+## Task 2 My Question {.no-number}
 
-### 2.1 题目：Self-Referential Modulus
+### 题目：Self-Referential Modulus {#21-题目self-referential-modulus}
 
 ```python
 import re
@@ -126,7 +126,7 @@ assert n % int.from_bytes(b'CTF{', 'big') == 0
 - **自指**：`b'CTF{'` 作为前缀和模数的双重身份，让题目天然携带 flag 格式约束。换一个前缀（比如 `FLAG{`）就能生成一道全新的题，复用性很强。
 - **难度较低**：模数 $P = \mathtt{int.from\_bytes(b'CTF\{', 'big')} \approx 2^{30}$ 只有约 30 bits，而 20 个大写字母的搜索空间约 $2^{94}$，暴力枚举完全可行
 
-### 2.2 解题分析
+### 解题分析 {#22-解题分析}
 
 **步骤 1：建立方程**
 
@@ -152,7 +152,7 @@ $P \approx 2^{30}$，而 20 个大写字母提供 $26^{20} \approx 2^{94}$ 种�
 
 **构造技巧**：固定前 16 个字母（随机），用后 4 个字母吸收模约束。4 字节可表示 $[0, 256^4) \approx 2^{32}$ 远大于 $P \approx 2^{30}$，每个固定前缀对应约 4 个候选后缀；每个候选需 4 字节均为大写字母（概率 $\approx (26/256)^4 \approx 10^{-4}$），预期约 2500 次随机尝试即可找到解。
 
-### 2.3 解题代码
+### 解题代码 {#23-解题代码}
 
 ```python
 import re
@@ -193,7 +193,7 @@ for attempt in range(50000):
         print(f"  trying... attempt {attempt}")
 ```
 
-### 2.4 运行结果
+### 运行结果 {#24-运行结果}
 
 ```
 Modulus P = 1129596539 (~31 bits)

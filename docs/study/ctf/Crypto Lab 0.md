@@ -2,7 +2,7 @@
 
 ## Prerequisite
 
-### 1.1 Linux 基础命令
+### Linux 基础命令 {#11-linux-基础命令}
 
 - **`pwd`**: 打印当前所在的绝对路径，确认当前所处位置
 
@@ -40,7 +40,7 @@
 
 ![](form-image-6.png)
 
-### 1.2 代码解读 & PWN 初探
+### 代码解读 & PWN 初探 {#12-代码解读--pwn-初探}
 
 - **任务1：代码解读**
     - 先读取 `input` 输入的字符串并输出其长度
@@ -82,7 +82,7 @@ print(p.recvall().decode())
 
 ## Web Lab 0
 
-### Challenge 1
+### Challenge 1 {.no-number}
 
 #### 我的尝试
 
@@ -123,7 +123,7 @@ function getflag() {
 
 ![](image-19.png)
 
-### Challenge 2
+### Challenge 2 {.no-number}
 
 #### 前置知识：SQL
 
@@ -547,7 +547,7 @@ print(x, y)
 
 > 很大程度地参考了wiki上关于RSA加密算法的解释 https://zh.wikipedia.org/wiki/RSA%E5%8A%A0%E5%AF%86%E6%BC%94%E7%AE%97%E6%B3%95
 
-#### 1. 公钥与私钥的产生
+#### 公钥与私钥的产生 {#1-公钥与私钥的产生}
 
 假设 Alice 想要通过不可靠的媒体接收 Bob 的私人消息。她可以用以下的方式来产生一个**公钥**和一个**私钥**：
 
@@ -567,7 +567,7 @@ print(x, y)
 
 最终，**(N, e) 是公钥**，**(N, d) 是私钥**。Alice 将她的公钥 $(N, e)$ 传给 Bob，而将她的私钥 $(N, d)$ 藏起来。
 
-#### 2. 加密消息
+#### 加密消息 {#2-加密消息}
 
 假设 Bob 想给 Alice 送消息 $m$，他知道 Alice 产生的 $N$ 和 $e$。
 
@@ -579,7 +579,7 @@ print(x, y)
 
 这里的 $c$ 可以用**模幂算法**快速求出来。Bob 算出 $c$ 后就可以把它传递给 Alice。
 
-#### 3. 解密消息
+#### 解密消息 {#3-解密消息}
 
 Alice 得到 Bob 的消息 $c$ 后就可以利用她的密钥 $d$ 来解码：
 
@@ -587,7 +587,7 @@ $$n = c^d \pmod N$$
 
 与 Bob 计算 $c$ 类似，这里的 $n$ 也可以用**模幂算法**快速求出。得到 $n$ 后，她可以将原来的信息 $m$ 重新复原。
 
-#### 4. 解码原理与证明
+#### 解码原理与证明 {#4-解码原理与证明}
 
 解码的原理是基于以下同余等式：
 
@@ -707,13 +707,13 @@ print(int.to_bytes(m, (m.bit_length() + 7) // 8, 'big'))
 
 > **空间代价**：因为 3 字节变成了 4 字节，所以 Base64 编码后，**文件体积会膨胀约 33%**。
 
-#### Challenge 1 解题
+#### Challenge 1 解题 {.no-number}
 
 ![](form-image-10.png)
 
 ### LSB 隐写 & 文件附加隐写
 
-#### Challenge 2 解题
+#### Challenge 2 解题 {.no-number}
 
 ![](form-image-12.png)
 

@@ -64,6 +64,11 @@
   margin-right: 0.6em;
 }
 
+/* 自带题号的标题仍参与计数，子标题沿用章节层级。 */
+.md-content__inner :is(h2, h3, h4).no-number::before {
+  content: none;
+}
+
 /* permalink 保留生成器的 HTML 结构，由 CSS 移到标题左侧；SVG 作为背景图绘制，
    因而不会与标题编号的 ::before 伪元素发生冲突。 */
 .md-typeset :is(h1, h2, h3, h4, h5, h6) > .headerlink {

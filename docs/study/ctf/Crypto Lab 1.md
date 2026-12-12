@@ -1,6 +1,6 @@
 # Crypto Lab 1
 
-## Task 1
+## Task 1 {.no-number}
 
 ### 图片处理
 
@@ -42,7 +42,7 @@
 
 ---
 
-## Task 2 vigenere-encrypt
+## Task 2 vigenere-encrypt {.no-number}
 
 !!! note "说明"
     本 task 的脚本编写绝大部分借助了 AI，能力实在有限 orz。其实感觉这篇报告更多的是在解释 AI 为什么这么写……
@@ -116,7 +116,7 @@
 
 ---
 
-## Task 3 OneLineRSA
+## Task 3 OneLineRSA {.no-number}
 
 ### 题目理解
 
@@ -161,7 +161,7 @@
 !!! note "说明"
     我们利用一个例子能够很好的讲清楚……
 
-#### 1. 利用 GCD 恢复模数
+#### 利用 GCD 恢复模数 {#1-利用-gcd-恢复模数}
 
 原理：对任意两个指数 $e_i, e_j$，有
 
@@ -185,7 +185,7 @@ $$c_i^{e_j} = (m^{e_i})^{e_j} = m^{e_i e_j} = (m^{e_j})^{e_i} = c_j^{e_i} \pmod 
 
 本题中指数 `[65, 65, 65, 240, 159, 152, 141]`。程序将 65 作为基指数，分别与其余指数交叉，对差值取 GCD 再剔除小质因子即得 $n$。
 
-#### 2. 共模攻击
+#### 共模攻击 {#2-共模攻击}
 
 原理：如果两个加密指数 $e_a, e_b$ 互质，那么通过扩展欧几里得算法能够找到 $a \cdot e_a + b \cdot e_b = 1$，能够得出如下等式：
 
@@ -211,7 +211,7 @@ $$r = m \bmod n = c_{65}^{-22} \cdot c_{159}^{\,9} \bmod n$$
 
 程序中选取 $\gcd(65, 159)=1$，计算出 $r = m \bmod n$，并用其余指数（240, 152, 141）逐一验证通过。
 
-#### 3. 从 $r$ 和 $n$ 恢复完整的 $m$
+#### 从 $r$ 和 $n$ 恢复完整的 $m$ {#3-从-r-和-n-恢复完整的-m}
 
 通过 $n = \text{nextprime}(m \gg 150)$ 来还原 flag 即可。
 
@@ -228,7 +228,7 @@ $$k \in \left[ \left\lceil \frac{h \cdot 2^{150} - r}{n} \right\rceil,\;
 
 ---
 
-## Task 4 零知识证明
+## Task 4 零知识证明 {.no-number}
 
 !!! info "参考"
     Wikipedia：<https://zh.wikipedia.org/wiki/%E9%9B%B6%E7%9F%A5%E8%AF%86%E8%AF%81%E6%98%8E>

@@ -1,6 +1,6 @@
 # Misc Lab 1
 
-## Task 1 — Calculator
+## Task 1 — Calculator {.no-number}
 
 1. 文件分析
     - (.lua是一种轻量级，嵌入式的脚本语言)
@@ -17,7 +17,7 @@
 
     ![](misc-image-17.png)
 
-## Task 2 — Fixpoint
+## Task 2 — Fixpoint {.no-number}
 
 > Base64 编码原理应该不用再写了吧…… lab0写过了qwq
 
@@ -35,7 +35,7 @@
 
     ![](misc-image-18.png)
 
-## Task 3 — Slow Login
+## Task 3 — Slow Login {.no-number}
 
 1. 自动化攻击脚本（从端口依次递增判断）
 
@@ -71,9 +71,9 @@
 
 ![](misc-image-23.png)
 
-## Task 4 — Live and Let Die
+## Task 4 — Live and Let Die {.no-number}
 
-### 4.1 前置知识
+### 前置知识 {#41-前置知识}
 
 1. **ICMP（Internet Control Message Protocol，互联网控制报文协议）**
     - TCP/IP 协议栈中的网络层协议，主要用于网络设备之间传递诊断和控制信息
@@ -90,7 +90,7 @@
     - IPv4 报头中的 8 位字段，位于第 9 个字节，最大值 255，推荐值 64
     - 每经过一个路由器 TTL 减 1，减到 0 时路由器丢弃数据包并发送 ICMP 超时消息
 
-### 4.2 解题流程
+### 解题流程 {#42-解题流程}
 
 1. 将 pcap 文件放进 Wireshark，发现全都是 ICMP，打开 Internet Control Message Protocol 首选项
 

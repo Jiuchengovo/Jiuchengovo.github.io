@@ -2,16 +2,16 @@
 
 > 相当于从 0 学汇编……
 
-## Task1
+## Task1 {.no-number}
 
-### 1.1 nocrash
+### nocrash {#11-nocrash}
 
 通过直接分析源码`nocrash.c`即可，这里用到的是除0错误
 只要将第二个input设置为0即可
 
 ![](image-44.png)
 
-### 1.2 login_me
+### login_me {#12-login_me}
 
 首先按照要求用一下gdb
 
@@ -36,7 +36,7 @@
 ![](image-17.png)
 
 
-### 1.3 inject_me
+### inject_me {#13-inject_me}
 
 #### 一些知识（没学过汇编qwq）
 
@@ -88,7 +88,7 @@ codes = [
 
 ![](image-27.png)
 
-### 1.4 bypass_me
+### bypass_me {#14-bypass_me}
 
 1. 前置知识
     - 沙箱：限制程序行为的安全机制（常见seccomp沙箱过滤`syscall`来限制程序能力，可以禁止`execve`直接getshell）
@@ -110,7 +110,7 @@ codes = [
 
 ![](image-29.png)
 
-## Task 2 Alpha
+## Task 2 Alpha {.no-number}
 
 > 这道题是我 Lab0 + Lab 1 做的时间最长的一道题……
 
@@ -205,7 +205,7 @@ codes = [
 <!-- 原图未随仓库提交；补齐正确截图后再恢复：image-47.png 至 image-52.png。 -->
 
 
-## Task 3 sbofsc
+## Task 3 sbofsc {.no-number}
 
 1. 代码分析
     - `mmap(local_20,(long)local_c,7,0x32,-1,0);` - 在地址 0x20000 分配一页内存，这页内存可以读、写、执行，而且地址绝对不变。
@@ -231,7 +231,7 @@ codes = [
 ![](image-35.png)
 
 
-## Task 4 sbuf
+## Task 4 sbuf {.no-number}
 
 > 这道题的核心是利用计算器表达式求值过程中 pop/push 不匹配造成的栈下溢，实现对栈上数据的任意写入，最终劫持控制流到 `execve("/bin/sh")` 拿到 shell。
 
