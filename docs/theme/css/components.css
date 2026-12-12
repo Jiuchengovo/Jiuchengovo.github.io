@@ -1793,3 +1793,49 @@ body.rainbow-active .md-sidebar__inner {
 }
 .site-comments > h2 { margin-top: 0; }
 .site-comments__status { color: var(--md-default-fg-color--light); }
+
+/* Course directory */
+.md-typeset .course-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+.md-typeset a.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1rem;
+  border: 1px solid var(--home-border);
+  border-radius: var(--radius-lg);
+  background: var(--home-panel);
+  color: var(--md-default-fg-color--light);
+  font-size: .73rem;
+  text-decoration: none;
+}
+.course-card .course-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: .4rem;
+  font: 600 .68rem var(--md-code-font-family, monospace);
+  color: var(--md-typeset-a-color);
+}
+.course-meta span {
+  font: 400 .68rem var(--md-text-font-family, sans-serif);
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .course-card strong {
+  color: var(--md-default-fg-color);
+  font-size: .9rem;
+}
+.md-typeset a.course-card:is(:hover, :focus-visible) {
+  border-color: var(--md-typeset-a-color);
+  box-shadow: var(--shadow-sm);
+}
+.md-typeset a.course-card:focus-visible {
+  outline: 2px solid var(--md-typeset-a-color);
+  outline-offset: 3px;
+}
+@media (max-width: 44.984375em) {
+  .md-typeset .course-grid { grid-template-columns: 1fr; }
+}

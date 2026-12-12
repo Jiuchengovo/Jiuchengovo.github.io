@@ -1,5 +1,5 @@
-site_name: Jiucheng's CTF Note
-site_description: 久诚的 CTF 学习笔记
+site_name: Jiucheng's Site
+site_description: 久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。
 site_url: https://jiuchengovo.github.io/
 repo_url: https://github.com/Jiuchengovo/Jiuchengovo.github.io
 repo_name: Jiuchengovo.github.io
@@ -62,7 +62,6 @@ extra_javascript:
   - theme/js/site.js
   - theme/js/site-home.js
   - theme/js/site-terminal.js
-  - theme/js/site-images.js
   - theme/js/site-friends.js
   - theme/js/site-github.js
   - theme/js/site-comments.js
@@ -102,6 +101,7 @@ markdown_extensions:
 
 hooks:
   - .github/scripts/asset_versions.py
+  - .github/scripts/content.py
 
 plugins:
   - search

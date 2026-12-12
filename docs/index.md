@@ -86,12 +86,24 @@ rainbow: true
     </div>
     <div class="home-log-list">
       <div class="home-log">
+        <span class="home-log__date">2026.12.12</span>
+        <span>更新<a href="study/">学习首页</a>，按课程展示笔记数量。修复 CTF 报告标题重复编号，长文图片按需加载。</span>
+      </div>
+      <div class="home-log">
         <span class="home-log__date">2026.12.09</span>
         <span>ADS 新增<a href="study/ads/parallel-algorithms/">Lec 14 并行算法</a>，涵盖 PRAM 模型、并行前缀和、归并和最大值查找。</span>
       </div>
       <div class="home-log">
+        <span class="home-log__date">2026.12.09</span>
+        <span>计算机系统原理新增<a href="study/computer-systems/processor/">Lec 4 处理器</a>，从单周期数据通路讲到流水线、数据冒险与分支预测。</span>
+      </div>
+      <div class="home-log">
         <span class="home-log__date">2026.12.08</span>
         <span>ADS 新增<a href="study/ads/local-search/">Lec 12 局部搜索</a>和<a href="study/ads/randomized-algorithms/">Lec 13 随机算法</a>，涵盖最大割、秘书问题和随机快排。</span>
+      </div>
+      <div class="home-log">
+        <span class="home-log__date">2026.12.08</span>
+        <span>C++ 面向对象程序设计新增<a href="study/oop/polymorphism/">Lec 4 多态</a>，整理虚函数、动态绑定、抽象类与对象切片。</span>
       </div>
       <div class="home-log">
         <span class="home-log__date">2026.12.01</span>
@@ -157,7 +169,7 @@ rainbow: true
       <h2 id="home-friends-title" class="home-section__title">Links</h2>
     </div>
     <div class="home-link-grid">
-      <a class="home-friend" href="https://github.com/Jiuchengovo" data-id="Jiuchengovo" data-description="CTF 笔记源码">
+      <a class="home-friend" href="https://github.com/Jiuchengovo" data-id="Jiuchengovo" data-description="GitHub 主页">
         <strong>GitHub</strong>
       </a>
       <a class="home-friend" href="https://jiuchengovo.me" data-description="个人博客">
