@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="久诚的 CTF 学习笔记">
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
       
       
         <meta name="author" content="Jiucheng">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Lec 3 继承 - Jiucheng's CTF Note</title>
+        <title>Lec 3 继承 - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -2555,7 +2555,7 @@
 <h3 id="基本概念">基本概念<a class="headerlink" href="#基本概念" title="Permanent link">&para;</a></h3>
 <p>假设我们需要设计 Student 和 Teacher 两个类。</p>
 <p>它们都有姓名、年龄等信息，但又各自拥有独特的属性。</p>
-<p><img alt="Student 和 Teacher 从 Person 继承共有属性" src="../images/image-3.png" /></p>
+<p><img alt="Student 和 Teacher 从 Person 继承共有属性" decoding="async" loading="lazy" src="../images/image-3.png" /></p>
 <pre class="highlight"><code class="language-cpp">// Person 是父类 (Base Class)
 class Person {
 protected:
@@ -2767,7 +2767,7 @@ public:
 <p>总之 <strong>父类 → 按声明顺序初始化成员 → 子类构造函数体</strong> 实际初始化顺序不会因为列表的声明顺序改变！</p>
 <h2 id="父子类的构造与析构顺序">父子类的构造与析构顺序<a class="headerlink" href="#父子类的构造与析构顺序" title="Permanent link">&para;</a></h2>
 <h3 id="最基础的构造--析构">最基础的构造 + 析构<a class="headerlink" href="#最基础的构造--析构" title="Permanent link">&para;</a></h3>
-<p><img alt="构造时先父类后子类，析构时先子类后父类" src="../images/image-4.png" /></p>
+<p><img alt="构造时先父类后子类，析构时先子类后父类" decoding="async" loading="lazy" src="../images/image-4.png" /></p>
 <h3 id="如果还有成员对象呢">如果还有成员对象呢？<a class="headerlink" href="#如果还有成员对象呢" title="Permanent link">&para;</a></h3>
 <pre class="highlight"><code class="language-cpp">class A {
 public:
@@ -2820,7 +2820,7 @@ int main() {
 <pre class="highlight"><code class="language-cpp">class A { /* ... */ };
 class B : public A { /* ... */ };
 class C : public B { /* ... */ };</code></pre>
-<p><img alt="多层继承中 A、B、C 的构造与析构顺序" src="../images/image-5.png" /></p>
+<p><img alt="多层继承中 A、B、C 的构造与析构顺序" decoding="async" loading="lazy" src="../images/image-5.png" /></p>
 <h2 id="名字隐藏函数重载与继承">名字隐藏、函数重载与继承<a class="headerlink" href="#名字隐藏函数重载与继承" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2875,7 +2875,7 @@ Derived d;
 d.f(10); // 输出 Derived double</code></pre>
 <p>为什么呢？</p>
 <p>因为子类定义了名为 f 的函数，隐藏了父类中同名的函数，即使它们的参数类型不同。C++ 编译器处理函数调用时，会先进行名字查找，再进行重载决议。父类的<code>f(int)</code>在第一阶段就被隐藏了，根本没有机会参与第二阶段</p>
-<p><img alt="名字查找先找到 Derived::f，Base::f 被隐藏" src="../images/image-6.png" /></p>
+<p><img alt="名字查找先找到 Derived::f，Base::f 被隐藏" decoding="async" loading="lazy" src="../images/image-6.png" /></p>
 <h3 id="如何访问被隐藏的父类函数">如何访问被隐藏的父类函数？<a class="headerlink" href="#如何访问被隐藏的父类函数" title="Permanent link">&para;</a></h3>
 <p>方法一：使用作用域限定符 ::</p>
 <pre class="highlight"><code class="language-cpp">Derived d;
@@ -3251,8 +3251,6 @@ int main() {
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       

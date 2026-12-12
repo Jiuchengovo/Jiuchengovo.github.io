@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="久诚的 CTF 学习笔记">
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
       
       
         <meta name="author" content="Jiucheng">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Crypto - Jiucheng's CTF Note</title>
+        <title>Crypto - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -2825,7 +2825,7 @@
 <ol>
 <li>使用外部工具（from CTF wiki）</li>
 </ol>
-<p><img alt="频率分析工具截图" src="../crypto-lab1-freq.png" /></p>
+<p><img alt="频率分析工具截图" decoding="async" loading="lazy" src="../crypto-lab1-freq.png" /></p>
 <ol start="2">
 <li>
 <p>算法原理：</p>
@@ -3002,7 +3002,7 @@ def random_key():
 <div class="arithmatex">\[k \in \left[ \left\lceil \frac{h \cdot 2^{150} - r}{n} \right\rceil,\;
             \left\lfloor \frac{(h+1) \cdot 2^{150} - r - 1}{n} \right\rfloor \right]\]</div>
 <p>由于 <span class="arithmatex">\(n\)</span> 约 177 bytes <span class="arithmatex">\(&gt; 150\)</span>，<span class="arithmatex">\(2^{150}/n &lt; 1\)</span>，每个 <span class="arithmatex">\(h\)</span> 至多对应一个 <span class="arithmatex">\(k\)</span>。遍历素数间隙（本例约 180 个值），对每个候选 <span class="arithmatex">\(m\)</span> 检查是否为可打印 ASCII，即可锁定 flag。</p>
-<p><img alt="RSA 解题结果" src="../crypto-lab1-rsa.png" /></p>
+<p><img alt="RSA 解题结果" decoding="async" loading="lazy" src="../crypto-lab1-rsa.png" /></p>
 <hr />
 <h2 class="no-number" id="task-4-零知识证明">Task 4 零知识证明<a class="headerlink" href="#task-4-零知识证明" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
@@ -3312,8 +3312,6 @@ y^2 \equiv (r \cdot s^c)^2 \equiv r^2 \cdot s^{2c} \equiv x \cdot v^c \pmod n
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       

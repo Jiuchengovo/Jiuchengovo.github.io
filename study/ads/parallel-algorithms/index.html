@@ -29,7 +29,7 @@
     
     
       
-        <title>Lec 14 并行算法 - Jiucheng's CTF Note</title>
+        <title>Lec 14 并行算法 - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -2616,7 +2616,7 @@
 </tbody>
 </table>
 <p>前三个属于 Machine Parallelism（机器并行），而 ADS 课程中主要研究最后一个。例如，计算数组中 8 个数的和，普通算法需要依次执行 7 次加法，而并行算法可以把互不依赖的加法安排在同一时间执行。这就引出了本章最重要的两个指标：Work 和 Depth。</p>
-<p><img alt="串行求和与并行求和" src="../images/parallel-summation.png" /></p>
+<p><img alt="串行求和与并行求和" decoding="async" loading="lazy" src="../images/parallel-summation.png" /></p>
 <h3 id="pram-model">PRAM Model<a class="headerlink" href="#pram-model" title="Permanent link">&para;</a></h3>
 <p>PRAM：Parallel Random Access Machine，并行随机访问机器。它是我们分析并行算法时使用的理想化计算模型。它假设多个处理器共享同一块内存，读、写及基本计算操作都可以在单位时间内完成，忽略现实中的通信开销等问题。</p>
 <p>但如果两个处理器想同时访问同一个内存地址怎么办？我们有以下的解决办法（其中 Exclusive 意为独占，Concurrent 意为并发，计算能力从弱到强）：</p>
@@ -2711,7 +2711,7 @@ C(h,i)=\sum_{k=1}^{i2^h}A(k)
 <li>B：当前结点覆盖的区间和。</li>
 <li>C：从数组开头到当前结点最右端的前缀和。</li>
 </ul>
-<p><img alt="平衡二叉树中的区间和与前缀和" src="../images/parallel-prefix-sums.png" /></p>
+<p><img alt="平衡二叉树中的区间和与前缀和" decoding="async" loading="lazy" src="../images/parallel-prefix-sums.png" /></p>
 <p>如何利用已经计算出的 B，求出 C 呢？
 分三种情况。</p>
 <p><strong>情况一：</strong> <span class="arithmatex">\(i=1\)</span>，位于最左侧。</p>
@@ -2796,7 +2796,7 @@ RANK(3,B)=2
 \]</div>
 <p>PPT 的伪代码使用了两个比所有实际元素都大的哨兵 <span class="arithmatex">\(A(n+1)\)</span> 和 <span class="arithmatex">\(B(n+1)\)</span>，简化边界处理。</p>
 <h3 id="partitioning-paradigm">Partitioning Paradigm<a class="headerlink" href="#partitioning-paradigm" title="Permanent link">&para;</a></h3>
-<p><img alt="并行归并的划分范式" src="../images/parallel-ranking-partitioning.png" /></p>
+<p><img alt="并行归并的划分范式" decoding="async" loading="lazy" src="../images/parallel-ranking-partitioning.png" /></p>
 <h4 id="1-partitioning">1. Partitioning<a class="headerlink" href="#1-partitioning" title="Permanent link">&para;</a></h4>
 <p>设：</p>
 <div class="arithmatex">\[
@@ -2809,7 +2809,7 @@ A_{\text{Select}}(i)=A(1+(i-1)\log n)
 <p>B 同理。</p>
 <p>使用 PPT 中的例子，<span class="arithmatex">\(n=16,\log_2 n=4\)</span>。</p>
 <p>所以每隔 4 项选取一个分界元素，共选择 8 个元素。</p>
-<p><img alt="从两个有序数组选取分界元素" src="../images/parallel-ranking-splitters.png" /></p>
+<p><img alt="从两个有序数组选取分界元素" decoding="async" loading="lazy" src="../images/parallel-ranking-splitters.png" /></p>
 <p>注意：只对这些分界元素使用二分查找求 Rank，而不是对所有元素进行二分查找。</p>
 <p>分界元素数量：</p>
 <div class="arithmatex">\[
@@ -2826,7 +2826,7 @@ W_1&amp;=O\left(\frac{n}{\log n}\cdot\log n\right)\\
 \]</div>
 <h4 id="2-actual-ranking">2. Actual Ranking<a class="headerlink" href="#2-actual-ranking" title="Permanent link">&para;</a></h4>
 <p>根据第一阶段找到的分界元素，将整个归并任务拆成至多 <span class="arithmatex">\(2p\)</span> 个小问题。</p>
-<p><img alt="按分界元素拆分 Rank 计算" src="../images/parallel-ranking-subproblems.png" /></p>
+<p><img alt="按分界元素拆分 Rank 计算" decoding="async" loading="lazy" src="../images/parallel-ranking-subproblems.png" /></p>
 <p>每个子问题的规模都是 <span class="arithmatex">\(O(\log n)\)</span>，内部使用普通串行归并。</p>
 <p>由于所有小任务并行执行，所以总时间取决于最大的子任务，而不是把所有子任务的时间相加。</p>
 <div class="arithmatex">\[
@@ -2846,7 +2846,7 @@ W(n)&amp;=O(n)
 \]</div>
 <p>这就是 PPT 中 Parallel Ranking 的完整思想。</p>
 <h2 id="maximum-finding">Maximum Finding<a class="headerlink" href="#maximum-finding" title="Permanent link">&para;</a></h2>
-<p><img alt="并行最大值查找" src="../images/parallel-maximum-finding.png" /></p>
+<p><img alt="并行最大值查找" decoding="async" loading="lazy" src="../images/parallel-maximum-finding.png" /></p>
 <h3 id="balanced-binary-tree">Balanced Binary Tree<a class="headerlink" href="#balanced-binary-tree" title="Permanent link">&para;</a></h3>
 <p>就是第一节学习的并行求和，把加法换成 max 即可。每层同时比较，层与层之间依次执行，使用 EREW 模型即可。</p>
 <div class="arithmatex">\[
@@ -2871,7 +2871,7 @@ T=O(1)
 <h3 id="doubly-logarithmic-paradigm">Doubly-logarithmic Paradigm<a class="headerlink" href="#doubly-logarithmic-paradigm" title="Permanent link">&para;</a></h3>
 <p><strong>双对数范式</strong>。二叉树算法的 Depth 是 <span class="arithmatex">\(O(\log n)\)</span>，而两两比较的 Work 却又是 <span class="arithmatex">\(O(n^2)\)</span>，都比较极端。所以我们现在尝试结合两者：不再每次将问题规模减半，而是每次将问题规模开平方。</p>
 <p>假设 <span class="arithmatex">\(n=65536\)</span>。只需要 4 次开平方，规模就从 65536 降到了 2。而普通二叉树需要约 16 个计算阶段。</p>
-<p><img alt="双对数范式的规模变化" src="../images/parallel-doubly-logarithmic.png" /></p>
+<p><img alt="双对数范式的规模变化" decoding="async" loading="lazy" src="../images/parallel-doubly-logarithmic.png" /></p>
 <p><strong>算法过程</strong></p>
 <p>将 <span class="arithmatex">\(n\)</span> 个元素分为 <span class="arithmatex">\(\sqrt n\)</span> 组，每组有 <span class="arithmatex">\(\sqrt n\)</span> 个元素。</p>
 <p>每组递归寻找最大值，得到：</p>
@@ -2920,7 +2920,7 @@ O((\sqrt n)^2)=O(n)
 </details>
 <h3 id="accelerating-cascades">Accelerating Cascades<a class="headerlink" href="#accelerating-cascades" title="Permanent link">&para;</a></h3>
 <p>加速级联范式。它和上一节的并行归并有些类似：先用串行小任务减少问题规模，再使用快速并行算法。</p>
-<p><img alt="加速级联求最大值" src="../images/parallel-accelerating-cascades.png" /></p>
+<p><img alt="加速级联求最大值" decoding="async" loading="lazy" src="../images/parallel-accelerating-cascades.png" /></p>
 <p>令 <span class="arithmatex">\(h=\lceil\log_2\log_2 n\rceil\)</span>，将输入分成若干组，每组至多 <span class="arithmatex">\(h\)</span> 项。
 第一阶段，每组内部串行寻找最大值：</p>
 <div class="arithmatex">\[
@@ -2954,7 +2954,7 @@ n^{7/8}
 <p>抽样的目的不是直接找到全局最大值，而是找到一个足够大的值 M，从而淘汰绝大多数元素。</p>
 <h4 id="2-求样本最大值">2. 求样本最大值<a class="headerlink" href="#2-求样本最大值" title="Permanent link">&para;</a></h4>
 <p>如果直接对 <span class="arithmatex">\(n^{7/8}\)</span> 个元素进行两两比较，工作量仍然太大。因此对数据再进行三轮淘汰。这样每一轮的工作量都是 <span class="arithmatex">\(O(n)\)</span>，且每轮使用两两比较，只需要常数时间，最终实现上面的目标</p>
-<p><img alt="随机采样中求样本最大值的三轮两两比较" src="../images/parallel-random-sampling.png" /></p>
+<p><img alt="随机采样中求样本最大值的三轮两两比较" decoding="async" loading="lazy" src="../images/parallel-random-sampling.png" /></p>
 <h4 id="3-更新候选最大值">3. 更新候选最大值<a class="headerlink" href="#3-更新候选最大值" title="Permanent link">&para;</a></h4>
 <p>现在得到的 M 只是样本的最大值，不一定是全局最大值。</p>
 <p>先将长度为 <span class="arithmatex">\(n^{7/8}\)</span> 的数组 <span class="arithmatex">\(B\)</span> 初始化为 <span class="arithmatex">\(M\)</span>。原数组中所有大于 <span class="arithmatex">\(M\)</span> 的元素各自均匀随机选择一个位置写入，再用 <span class="arithmatex">\(B\)</span> 的最大值更新 <span class="arithmatex">\(M\)</span>。</p>
@@ -3191,8 +3191,6 @@ O(1/n^c),\quad c&gt;0
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       

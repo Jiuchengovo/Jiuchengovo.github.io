@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="久诚的 CTF 学习笔记">
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
       
       
         <meta name="author" content="Jiucheng">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Reverse - Jiucheng's CTF Note</title>
+        <title>Reverse - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -2304,7 +2304,7 @@ Task 1.1 就是把源代码逐步"翻译"成 CPU 能直接执行的机器指令�
 <p>这里待填充的是非模板的声明，比如说初始化函数之类的较为底层的代码。像 <code>std::cout</code>、<code>upper_bound</code> 这种都是直接在预处理的时候粘贴进来的。</p>
 </div>
 </div>
-<p><img alt="" src="../rev-image-27.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-27.png" /></p>
 <table>
 <thead>
 <tr>
@@ -2341,17 +2341,17 @@ Task 1.1 就是把源代码逐步"翻译"成 CPU 能直接执行的机器指令�
 clang:  C++ → LLVM IR → 汇编 → 机器码 → 可执行文件
                  ↑
              多出来这一层：跨平台优化和分析</code></pre>
-<p><img alt="" src="../rev-image-28.png" /></p>
-<p><img alt="" src="../rev-image-29.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-28.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-29.png" /></p>
 <hr />
 <h2 class="no-number" id="task-12--汇编与调试分析">Task 1.2 — 汇编与调试分析<a class="headerlink" href="#task-12--汇编与调试分析" title="Permanent link">&para;</a></h2>
 <p>逆推 flag 很简单，就按照 C++ 代码一步步逆回去就可以了。</p>
-<p><img alt="" src="../rev-image-30.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-30.png" /></p>
 <blockquote>
 <p>没学过汇编我是真的看不懂一点……大部分借助了 AI 来分析。</p>
 </blockquote>
-<p><img alt="" src="../rev-image-31.png" /> <em>gcc main</em></p>
-<p><img alt="" src="../rev-image-32.png" /> <em>clang main</em></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-31.png" /> <em>gcc main</em></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-32.png" /> <em>clang main</em></p>
 <h4 class="no-number" id="gcc-的-lambda-实现">GCC 的 Lambda 实现<a class="headerlink" href="#gcc-的-lambda-实现" title="Permanent link">&para;</a></h4>
 <p>Lambda 被编译为独立的匿名类，并保留了源码中的变量名作为符号名。在 Ghidra 的 Symbol Tree 中搜索 <code>cmp</code> 就可以找到 <code>cmp::operator()</code> 函数，图片上就是这个函数。</p>
 <pre class="highlight"><code class="language-asm">LEA  RDI, [cmp]              ; 加载 lambda 对象地址
@@ -2367,8 +2367,8 @@ CALL cmp::{lambda}#1::operator()&lt;unsigned char&gt;</code></pre>
 LEA  R8, [RBP-0x61]          ; ok 引用（第4个参数）
 CALL $_0::operator()&lt;unsigned char&gt;</code></pre>
 <p>部分参数通过栈传递（<code>ok</code> 引用），这与上面的 GCC 的策略是不同的。</p>
-<p><img alt="" src="../rev-image-33.png" /> <em>gcc lambda</em></p>
-<p><img alt="" src="../rev-image-34.png" /> <em>clang lambda</em></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-33.png" /> <em>gcc lambda</em></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-34.png" /> <em>clang lambda</em></p>
 <h4 class="no-number" id="gcc-汇编实现地址-0x10233f">GCC 汇编实现（地址 <code>0x10233f</code>）<a class="headerlink" href="#gcc-汇编实现地址-0x10233f" title="Permanent link">&para;</a></h4>
 <pre class="highlight"><code class="language-asm">LEA  RAX, [RBP-0x7c]
 MOV  RDI, RAX
@@ -2457,20 +2457,20 @@ CALL iota_view::_Iterator::operator++       ; i++</code></pre>
 <p class="admonition-title">我的理解</p>
 <p>GCC 在编译期将解释并丢弃掉约束信息，生成的符号名会更简洁。Clang 将这些约束信息保留在符号名中，即使编译完成后也可以通过符号名反推源码。此外 Clang 也多了一层 <code>_Iota</code> 函数作为 <code>iota_view</code> 的检查。</p>
 </div>
-<p><img alt="" src="../rev-image-35.png" /> <em>gcc iota</em></p>
-<p><img alt="" src="../rev-image-36.png" /> <em>clang iota 1</em></p>
-<p><img alt="" src="../rev-image-37.png" /> <em>clang iota 2</em></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-35.png" /> <em>gcc iota</em></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-36.png" /> <em>clang iota 1</em></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-37.png" /> <em>clang iota 2</em></p>
 <h4 class="no-number" id="基础操作">基础操作<a class="headerlink" href="#基础操作" title="Permanent link">&para;</a></h4>
 <p>加载程序、查看源码、设置断点：</p>
-<p><img alt="" src="../rev-image-38.png" /></p>
-<p><img alt="" src="../rev-image-39.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-38.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-39.png" /></p>
 <p>运行、单步执行：</p>
-<p><img alt="" src="../rev-image-40.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-40.png" /></p>
 <h4 class="no-number" id="lambda-函数动态分析">Lambda 函数动态分析<a class="headerlink" href="#lambda-函数动态分析" title="Permanent link">&para;</a></h4>
 <p>步入 lambda，查看参数：</p>
-<p><img alt="" src="../rev-image-41.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-41.png" /></p>
 <p>跟踪 <code>c</code> 值的变化：</p>
-<p><img alt="" src="../rev-image-42.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-42.png" /></p>
 <h4 class="no-number" id="常用命令速查">常用命令速查<a class="headerlink" href="#常用命令速查" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -2534,19 +2534,19 @@ CALL iota_view::_Iterator::operator++       ; i++</code></pre>
 <h2 class="no-number" id="task-2--rev_morego-程序逆向">Task 2 — rev_more（Go 程序逆向）<a class="headerlink" href="#task-2--rev_morego-程序逆向" title="Permanent link">&para;</a></h2>
 <p>该文件<strong>未剥离符号（not stripped）</strong>，Ghidra 能够直接显示出所有 Go 函数的原始名称。</p>
 <p>程序读取了 <code>flag.txt</code> 这个文件：</p>
-<p><img alt="" src="../rev-image-43.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-43.png" /></p>
 <p><strong>长度校验</strong>——长度必须能被 8 整除：</p>
 <ul>
 <li><code>extraout_RBX == 0</code> → 文件为空 → panic</li>
 <li><code>extraout_RBX &amp; 7</code> → 按位与 7，等价于 <code>% 8</code>。不为 0 就是不能被 8 整除 → panic</li>
 </ul>
-<p><img alt="" src="../rev-image-44.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-44.png" /></p>
 <p><strong>密钥长度</strong>——十六字节：</p>
 <ul>
 <li><code>crypto/rand.Read(local_e4, 0x10, 0x10)</code></li>
 <li>第二个参数就是要读取的字节数</li>
 </ul>
-<p><img alt="" src="../rev-image-45.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-45.png" /></p>
 <p>下面是关键的加密环节（结合 AI 辅助分析）：</p>
 <pre class="highlight"><code class="language-c">for (iVar6 = 0; iVar6 &lt; 0x6f; iVar6 = iVar6 + 1) {
   //                 ^^^^^^
@@ -2623,9 +2623,9 @@ CALL iota_view::_Iterator::operator++       ; i++</code></pre>
 <li>再用 <code>v0</code> 右移 5 位异或左移 4 位加 <code>v0</code> 自身，去异或 <code>sum + key[(sum&gt;&gt;11) &amp; 3]</code>，加到 <code>v1</code> 上</li>
 </ol>
 <p>111 轮后输出的 <code>v0</code>、<code>v1</code> 就是密文。</p>
-<p><img alt="" src="../rev-image-46.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-46.png" /></p>
 <p>解密的时候把这个过程逆回去就可以（脚本使用了 AI 协助进行编写 qwq）。</p>
-<p><img alt="" src="../rev-image-47.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-47.png" /></p>
 <hr />
 <h2 class="no-number" id="task-3--rev_again">Task 3 — rev_again<a class="headerlink" href="#task-3--rev_again" title="Permanent link">&para;</a></h2>
 <p>将文件放 Ghidra 里，看 Program Trees，发现 <code>UPX0</code>、<code>UPX1</code>。</p>
@@ -2636,7 +2636,7 @@ CALL iota_view::_Iterator::operator++       ; i++</code></pre>
 <p><strong>脱壳方法</strong>：用 UPX 工具直接解压：
 <pre class="highlight"><code class="language-bash">upx -d input.exe -o output.exe</code></pre></p>
 </div>
-<p><img alt="" src="../rev-image-48.png" />  <img alt="" src="../rev-image-49.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-48.png" />  <img alt="" decoding="async" loading="lazy" src="../rev-image-49.png" /></p>
 <p>脱壳后可以看到文件的大体内容。一个 Windows <code>.exe</code> 文件主要包含以下几个关键部分：</p>
 <table>
 <thead>
@@ -2673,23 +2673,23 @@ CALL iota_view::_Iterator::operator++       ; i++</code></pre>
 <li><strong>输出端</strong>：密文</li>
 <li><strong>运算</strong>：RC4 流加密（XOR）</li>
 </ul>
-<p><img alt="" src="../rev-image-50.png" /></p>
-<p><img alt="" src="../rev-image-51.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-50.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-51.png" /></p>
 <ul>
 <li>
 <p><strong>密钥</strong>：用 String 搜索 <code>kEy3rd</code> 确定位置，然后 Search String 定位。</p>
-<p><img alt="" src="../rev-image-52.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-52.png" /></p>
 </li>
 <li>
 <p><strong>密文</strong>：Ghidra Listing 窗口 <code>0x1400060e0</code> 处显示的数据（注意顶部 XREF 表明 <code>WindowProc</code> 函数两处引用了该地址），该地址到 <code>0x140006110</code> 之间即为加密后的 flag 密文。</p>
-<p><img alt="" src="../rev-image-53.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-53.png" /></p>
 </li>
 </ul>
 <p>执行脚本后得到 flag。</p>
 <blockquote>
 <p>偷偷补一个 <code>}</code> 应该没关系吧……我也不知道为什么不对。这道题基本从头到尾都是 AI 协助完成的，我改写不出来 orz。</p>
 </blockquote>
-<p><img alt="" src="../rev-image-54.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../rev-image-54.png" /></p>
 
 
 
@@ -2830,8 +2830,6 @@ CALL iota_view::_Iterator::operator++       ; i++</code></pre>
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       

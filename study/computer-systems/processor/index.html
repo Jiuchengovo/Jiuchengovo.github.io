@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="久诚的 CTF 学习笔记">
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
       
       
         <meta name="author" content="Jiucheng">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Lec 4 处理器 - Jiucheng's CTF Note</title>
+        <title>Lec 4 处理器 - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -4327,7 +4327,7 @@
 </table>
 <h3 id="instruction-execution">Instruction Execution<a class="headerlink" href="#instruction-execution" title="Permanent link">&para;</a></h3>
 <p>指令执行的基本过程👇</p>
-<p><img alt="alt text" src="../image.png" /></p>
+<p><img alt="alt text" decoding="async" loading="lazy" src="../image.png" /></p>
 <ul>
 <li><code>ld x1,8(x2)</code>读取 x2 → 计算地址 x2+8 → 读取内存 → 写入 x1</li>
 <li><code>beq x1,x2,labei</code>比较 x1、x2 → 根据结果选择下一条指令地址</li>
@@ -4451,7 +4451,7 @@
 <li>计算结果到达寄存器 2，并在下一个上升沿到来前稳定。</li>
 <li>下一个时钟上升沿到来，寄存器 2 保存计算结果。</li>
 </ul>
-<p><img alt="" src="../image-1.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-1.png" /></p>
 <p><strong>时钟周期必须足够长，保证所有相关计算能够在两个时钟边沿之间正确完成</strong></p>
 <p>组合逻辑显然也可以连接回同一个状态部件</p>
 <h4 id="四种时序参数">四种时序参数<a class="headerlink" href="#四种时序参数" title="Permanent link">&para;</a></h4>
@@ -4485,13 +4485,13 @@ T_{\rm cycle}={}&amp;T_{\rm latch\ prop}\\
 \]</div>
 <p>即时钟周期 = 锁存传播时间 + 最长组合逻辑路径延迟 + 建立时间 + 时钟偏斜裕量、</p>
 <h2 id="单周期数据通路与控制器">单周期数据通路与控制器<a class="headerlink" href="#单周期数据通路与控制器" title="Permanent link">&para;</a></h2>
-<p><img alt="" src="../image-2.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-2.png" /></p>
 <h3 id="instruction-fetch">Instruction Fetch<a class="headerlink" href="#instruction-fetch" title="Permanent link">&para;</a></h3>
 <p>Datapath 由 CPU 中处理数据和地址的部件构成，包括 Registers、ALU、MUX、Memory、Adder 等。课程中采用逐步构建的方式，先实现不同类型指令的数据通路，再将其组合成完整的数据通路。同时所有指令都需要经过取指操作。</p>
 <h3 id="不同指令的-datapath">不同指令的 Datapath<a class="headerlink" href="#不同指令的-datapath" title="Permanent link">&para;</a></h3>
 <h4 id="r-format-instructions">R-Format Instructions<a class="headerlink" href="#r-format-instructions" title="Permanent link">&para;</a></h4>
 <p>以 <code>add x5, x6, x7</code> 为例，执行过程为由 x6 和 x7 相加得到 x5，需要 Register File(寄存器组) 和 ALU 两个硬件部件</p>
-<p><img alt="" src="../image-3.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-3.png" /></p>
 <p>这里采用的是 RV64，因此寄存器的数据宽度为 64 bit。</p>
 <p>寄存器组可以同时读取两个寄存器，并在写控制和时钟边沿满足条件时写入一个寄存器。</p>
 <p>ALU 接收两个操作数，根据 4 bit 的 ALU operation 控制信号执行运算，产生 ALU Result 和 Zero 信号。</p>
@@ -4500,7 +4500,7 @@ T_{\rm cycle}={}&amp;T_{\rm latch\ prop}\\
 <p>访存指令的核心是计算内存地址，以下面的两条指令为例，它们都需要计算 Effective Address（有效地址）：<span class="arithmatex">\(Address=R[rs1]+\operatorname{SignExt}(imm)\)</span>，但后续行为不同。</p>
 <pre class="highlight"><code class="language-asm">ld x5, 16(x6)
 sd x5, 16(x6)</code></pre>
-<p><img alt="" src="../image-4.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-4.png" /></p>
 <h4 id="data-memory数据存储器">Data Memory（数据存储器）<a class="headerlink" href="#data-memory数据存储器" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
@@ -4534,7 +4534,7 @@ sd x5, 16(x6)</code></pre>
 </table>
 <h4 id="branch-instructions">Branch Instructions<a class="headerlink" href="#branch-instructions" title="Permanent link">&para;</a></h4>
 <p>以 <code>beq</code> 为例，CPU 需要完成两件事：判断是否跳转和计算跳转目标地址，这两件事可以并行完成。</p>
-<p><img alt="" src="../image-5.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-5.png" /></p>
 <p>其中判断跳转条件由 ALU 完成，它通过减法判断两个寄存器的值是否相等。</p>
 <p>计算分支目标地址公式如下，需要注意分支指令所编码的位移以 HalfWord 为单位，需要乘以 2 再转化成字节地址偏移量。注意题干里面给的是不是字节偏移量。</p>
 <div class="arithmatex">\[
@@ -4575,11 +4575,11 @@ sd x5, 16(x6)</code></pre>
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="../image-6.png" /></p>
-<p><img alt="" src="../image-7.png" /></p>
-<p><img alt="" src="../image-8.png" /></p>
-<p><img alt="" src="../image-9.png" /></p>
-<p><img alt="" src="../image-10.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-6.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-7.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-8.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-9.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-10.png" /></p>
 <h3 id="alu-control">ALU Control<a class="headerlink" href="#alu-control" title="Permanent link">&para;</a></h3>
 <p>CPU 这么怎么知道 ALU 应该执行加法、减法还是逻辑运算？</p>
 <table>
@@ -4635,7 +4635,7 @@ sd x5, 16(x6)</code></pre>
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="../image-11.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-11.png" /></p>
 <table>
 <thead>
 <tr>
@@ -4740,7 +4740,7 @@ sd x5, 16(x6)</code></pre>
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="../image-12.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-12.png" /></p>
 <h4 id="alu-相关的开关负责算术逻辑运算">ALU 相关的开关（负责算术逻辑运算）<a class="headerlink" href="#alu-相关的开关负责算术逻辑运算" title="Permanent link">&para;</a></h4>
 <p><strong>ALUSrc（ALU 的第二个输入源）：</strong></p>
 <table>
@@ -5001,7 +5001,7 @@ sd x5, 16(x6)</code></pre>
 <p>在 PPT 的单周期处理器中，关键路径为 Load 指令的数据通路，因为它经历了Instruction Fetch, Register Read, ALU Operation, Memory Access, Register Write 这五个步骤，虽然别的指令没有这么长，但是单周期处理器也必须让它占用这些时间。下一节引入Pipelining解决这一问题。</p>
 <h2 id="流水线原理数据通路与控制">流水线原理，数据通路与控制<a class="headerlink" href="#流水线原理数据通路与控制" title="Permanent link">&para;</a></h2>
 <h3 id="risc-v-五级流水线">RISC-V 五级流水线<a class="headerlink" href="#risc-v-五级流水线" title="Permanent link">&para;</a></h3>
-<p><img alt="" src="../image-13.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-13.png" /></p>
 <table>
 <thead>
 <tr>
@@ -5137,15 +5137,15 @@ T_{\rm pipeline}=200(n+4)
 sub x2, x19, x3</code></pre>
 <p>第二条指令需要第一条指令生成的 x19。</p>
 <p>但第一条指令直到 WB 阶段才正式写回寄存器，而第二条指令在 ID 阶段就需要读取 x19。这就产生了数据冒险。在没有转发机制、采用同周期先写后读寄存器组的情况下，第二条指令需要等待第一条指令的数据可用才能继续执行。</p>
-<p><img alt="" src="../image-14.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-14.png" /></p>
 <h4 id="forwarding--bypassing--load-use-data-hazard">Forwarding / Bypassing / Load-Use Data Hazard<a class="headerlink" href="#forwarding--bypassing--load-use-data-hazard" title="Permanent link">&para;</a></h4>
 <p>对于 <code>add</code>，其结果在 EX 阶段结束时就已经计算出来了，只是还没有正式写回寄存器。</p>
 <p>我们可以直接将这个计算结果传递给后面指令的 ALU。这就是<strong>Forwarding（转发）</strong>，在结果刚刚计算完成时就直接使用，而不是等待它写回寄存器。而在 Load-Use 情况下，需要插入额外的一个 Stall</p>
-<p><img alt="" src="../image-15.png" /></p>
-<p><img alt="" src="../image-16.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-15.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-16.png" /></p>
 <h4 id="code-scheduling">Code Scheduling<a class="headerlink" href="#code-scheduling" title="Permanent link">&para;</a></h4>
 <p>除了硬件解决方案，还可以通过编译器重新排列指令来避免阻塞。</p>
-<p><img alt="" src="../image-17.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-17.png" /></p>
 <h4 id="control-hazard">Control Hazard<a class="headerlink" href="#control-hazard" title="Permanent link">&para;</a></h4>
 <p>如果 <code>beq</code> 尚未判断分支是否成立，CPU 就不能确定下一条应该取出的指令。这就是 Control Hazard。有三种处理思路（Static 与 Dynamic Branch Prediction）</p>
 <ol>
@@ -5161,7 +5161,7 @@ sub x2, x19, x3</code></pre>
 </ol>
 <p>提前预测分支结果，按照预测的方向继续取指。如果预测错误，则丢弃错误路径的指令，重新取指。</p>
 <h3 id="pipelined-datapath">Pipelined Datapath<a class="headerlink" href="#pipelined-datapath" title="Permanent link">&para;</a></h3>
-<p><img alt="" src="../image-18.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-18.png" /></p>
 <p>假设第一条指令在 ID 阶段读取了两个操作数，准备在下一个周期进入 EX。与此同时，第二条指令也即将进入 ID，读取新的操作数。如果没有专门的存储部件保存第一条指令的数据，就可能发生数据覆盖。因此，需要在相邻流水线阶段之间增加 Pipeline Registers（流水线寄存器）。它们与 RISC-V 的 x0～x31 不同，不属于程序员直接操作的通用寄存器，而是 CPU 内部用于保存阶段间信息的硬件部件，在时钟边沿更新。</p>
 <p>流水线中不仅要传递数据，还必须传递该数据对应的指令信息！</p>
 <h3 id="pipelined-control">Pipelined Control<a class="headerlink" href="#pipelined-control" title="Permanent link">&para;</a></h3>
@@ -5210,7 +5210,7 @@ sub x2, x19, x3</code></pre>
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="../image-19.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-19.png" /></p>
 <h2 id="数据冒险与解决机制">数据冒险与解决机制<a class="headerlink" href="#数据冒险与解决机制" title="Permanent link">&para;</a></h2>
 <p>CPU 怎么知道哪两条指令存在依赖？怎么知道应该从哪里转发数据？什么时候必须暂停流水线？暂停流水线时，具体哪些硬件部件停止工作？本节就是从硬件实现的角度回答这些问题。</p>
 <h3 id="dependencies-and-forwarding">Dependencies and Forwarding<a class="headerlink" href="#dependencies-and-forwarding" title="Permanent link">&para;</a></h3>
@@ -5286,7 +5286,7 @@ sd  x15, 100(x2)     # I5</code></pre>
 <p>除此之外，还需确认<code>RegWrite = 1</code>和<code>Rd ≠ 0</code>，因为 RISC-V 的 x0 永远等于 0</p>
 <h4 id="forwarding-unit">Forwarding Unit<a class="headerlink" href="#forwarding-unit" title="Permanent link">&para;</a></h4>
 <p>转发电路的硬件实现如下，在 ALU 两个输入端前分别增加了一个三路 MUX，并增加了 Forwarding Unit（转发单元）。</p>
-<p><img alt="" src="../image-20.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-20.png" /></p>
 <p>Forwarding Unit 根据寄存器编号及 RegWrite 等信号，生成控制信号
 ForwardA 和 ForwardB。它们的控制信号表如下</p>
 <table>
@@ -5349,8 +5349,8 @@ ID/EX.MemRead\land (&amp;ID/EX.Rd=IF/ID.Rs1
 <li>冻结 IF/ID 流水线寄存器</li>
 <li>将写入 ID/EX 的控制信号全部置零(使下一周期 EX 阶段执行一个 Bubble，即无效操作)</li>
 </ol>
-<p><img alt="" src="../image-21.png" /></p>
-<p><img alt="" src="../image-22.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-21.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-22.png" /></p>
 <h3 id="stalls-and-performance">Stalls and Performance<a class="headerlink" href="#stalls-and-performance" title="Permanent link">&para;</a></h3>
 <p>Stall 会降低性能，但它是保证程序正确执行所必需的。</p>
 <p>根据前面学过的公式：</p>
@@ -5384,7 +5384,7 @@ CPI=\frac{n+4+StallCycles}{n}
 </ul>
 <p>需要新增两个硬件来负责做这两件事：Target Address Adder 和 Register Comparator.</p>
 <p>其中，Register Comparator 对两个操作数的对应位进行 XOR，再将所有结果进行 OR，如果结果为 0，就证明所有对应位都相等。这种比较电路使 beq 不再需要等待 EX 阶段的 ALU。分支提前后的性能如下：</p>
-<p><img alt="" src="../image-24.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-24.png" /></p>
 <h4 id="example-branch-taken">Example: Branch Taken<a class="headerlink" href="#example-branch-taken" title="Permanent link">&para;</a></h4>
 <pre class="highlight"><code class="language-asm">36: sub x10, x4, x8
 40: beq x1, x3, 16
@@ -5395,7 +5395,7 @@ CPI=\frac{n+4+StallCycles}{n}
 ...
 72: ld  x4, 50(x7)</code></pre>
 <p>假设分支成立，则结果如下</p>
-<p><img alt="" src="../image-25.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-25.png" /></p>
 <h3 id="data-hazards-for-branches">Data Hazards for Branches<a class="headerlink" href="#data-hazards-for-branches" title="Permanent link">&para;</a></h3>
 <h4 id="new-data-hazards">New Data Hazards<a class="headerlink" href="#new-data-hazards" title="Permanent link">&para;</a></h4>
 <p>普通 ALU 指令操作数是在 EX 阶段使用的，beq 提前到 ID 阶段比较，就意味着它必须提前一个周期获得正确的操作数。因此，需要增加：</p>
@@ -5409,7 +5409,7 @@ CPI=\frac{n+4+StallCycles}{n}
 <p><strong>1. ALU -&gt; 相邻 Branch</strong></p>
 <pre class="highlight"><code class="language-asm">add x5, x6, x7
 beq x5, x0, target</code></pre>
-<p><img alt="" src="../image-26.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-26.png" /></p>
 <p>第3周期中，add 正在 EX 阶段计算，而 beq 已经在 ID 阶段需要使用 x5。但是 x5 要到第3周期结束时才计算完成。因此需要暂停一个周期，让 beq 在第4周期获得结果。</p>
 <div class="arithmatex">\[
 \boxed{Stall=1}
@@ -5417,7 +5417,7 @@ beq x5, x0, target</code></pre>
 <p><strong>2. Load -&gt; 相邻 Branch</strong></p>
 <pre class="highlight"><code class="language-asm">ld    x5, 0(x6)
 beq   x5, x0, target</code></pre>
-<p><img alt="" src="../image-27.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-27.png" /></p>
 <p>ld 直到第4周期的 MEM 阶段结束才获得实际数据。因此 beq 必须等待到第5周期才能在 ID 阶段使用 x5。</p>
 <div class="arithmatex">\[
 \boxed{Stall=2}
@@ -5532,11 +5532,11 @@ PPT 引入了 Branch Prediction Buffer 和 Branch History Table（BHT，分支�
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="../image-28.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-28.png" /></p>
 <p>面对嵌套循环问题时，显然在同上的稳定重复模式中，10 次只会出现预测错误 1 次。</p>
 <h3 id="branch-target-bufferbtb">Branch Target Buffer(BTB)<a class="headerlink" href="#branch-target-bufferbtb" title="Permanent link">&para;</a></h3>
 <p>BTB 是一个缓存分支目标地址的硬件结构。在 IF 阶段，根据当前 PC 查询 BTB。如果命中，且预测分支为 Taken，就可以立即获得预测的目标地址。</p>
-<p><img alt="" src="../image-29.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-29.png" /></p>
 <h3 id="cpi-and-branch-taken">CPI and Branch Taken<a class="headerlink" href="#cpi-and-branch-taken" title="Permanent link">&para;</a></h3>
 <p>假设：</p>
 <div class="arithmatex">\[
@@ -5601,7 +5601,7 @@ CPI=1+0.2\times0.1\times3
 </tbody>
 </table>
 <p>解决异常的基本思想如下👇</p>
-<p><img alt="" src="../image-30.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-30.png" /></p>
 <h3 id="handling-exceptions">handling Exceptions<a class="headerlink" href="#handling-exceptions" title="Permanent link">&para;</a></h3>
 <h4 id="sepc-scause">SEPC, SCAUSE<a class="headerlink" href="#sepc-scause" title="Permanent link">&para;</a></h4>
 <p>发生异常后，CPU 必须知道在哪里发生异常 &amp; 发生了什么异常？因此 RISC-V 引入了两个特殊寄存器。</p>
@@ -5704,7 +5704,7 @@ HandlerAddress=VectorBase+VectorOffset
 </tr>
 </tbody>
 </table>
-<p><img alt="" src="../image-31.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-31.png" /></p>
 <h3 id="multiple-exceptions">Multiple Exceptions<a class="headerlink" href="#multiple-exceptions" title="Permanent link">&para;</a></h3>
 <p>由于流水线同时执行多条指令，可能在同一个时钟周期内检测到多个异常。这时我们需要 Deal with the exception from the earliest instruction. 这里的 earliest 是指程序顺序最早的指令，而不是最先被硬件检测到异常的指令。</p>
 <h3 id="precise-exceptions">Precise Exceptions<a class="headerlink" href="#precise-exceptions" title="Permanent link">&para;</a></h3>
@@ -5719,7 +5719,7 @@ HandlerAddress=VectorBase+VectorOffset
 <h3 id="instruction-level-parallelism">Instruction-Level Parallelism<a class="headerlink" href="#instruction-level-parallelism" title="Permanent link">&para;</a></h3>
 <p>Instruction-Level Parallelism（指令级并行）指的是在一个指令流中并行执行多条指令，之前学过的 Pipelining 就是一种 ILP 技术。</p>
 <p>进一步提高 ILP 的方法还有 Deeper Pipeline 和 Multiple Issue</p>
-<p><img alt="" src="../image-32.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-32.png" /></p>
 <p><strong>IPC（Instructions Per Cycle）</strong>：平均每个时钟周期完成的指令数量。</p>
 <div class="arithmatex">\[
 \boxed{IPC=\frac{IC}{Cycles}}
@@ -5810,8 +5810,8 @@ Performance=4\times4\times10^9
 <h3 id="static-multiple-issue">Static Multiple Issue<a class="headerlink" href="#static-multiple-issue" title="Permanent link">&para;</a></h3>
 <p>静态多发射中，编译器将能够在同一个周期发射的指令组织成一个 Issue Packet（发射包）。一个发射包指定多个并行操作，可以将其看作一条很长的指令。这就是 VLIW（Very Long Instruction Word，超长指令字）的基本思想。编译器根据处理器拥有的执行资源来安排每个发射包。</p>
 <p>假设一种静态双发射的 RISC-V 模型（RISC-V with Static Dual Issue），每个发射包包含两个 Issue Slots (ALU/Branch + Load/Store, 64 bits in total)。为了实现每周期两条指令，硬件需要支持每周期取两条指令、最多读取四个寄存器操作数、写回两个结果，并提供独立的算术运算与访存地址计算路径。之所以需要两个 ALU，是因为算术指令和访存指令可能同时进入 EX 阶段。</p>
-<p><img alt="" src="../image-33.png" /></p>
-<p><img alt="" src="../image-34.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-33.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-34.png" /></p>
 <p><strong>Hazards in Dual Issue</strong>：单发射流水线中可以通过 Forwarding 消除的相邻 ALU 依赖，在双发射的同一个包内却不能直接解决。Load-Use Hazard 依然需要一个发射周期的间隔，但由于每个周期存在两个发射位置，一个等待周期可能浪费两个指令槽。因此双发射需要更加积极的指令排程（Aggressive Scheduling）。</p>
 <h3 id="scheduling-static-multiple-issue">Scheduling Static Multiple Issue<a class="headerlink" href="#scheduling-static-multiple-issue" title="Permanent link">&para;</a></h3>
 <h4 id="scheduling-example">Scheduling Example<a class="headerlink" href="#scheduling-example" title="Permanent link">&para;</a></h4>
@@ -5941,9 +5941,9 @@ ld x30, -8(x20)</code></pre>
 <h3 id="dynamic-pipeline-scheduling">Dynamic Pipeline Scheduling<a class="headerlink" href="#dynamic-pipeline-scheduling" title="Permanent link">&para;</a></h3>
 <p>动态多发射处理器，也称为 Superscalar Processor，与静态多发射不同，它是由 CPU 自己决定每个周期发射0条、1条、2条或更多指令，并在运行时处理结构冒险与数据冒险。编译器不需要提前生成固定的发射包，程序语义的正确性由 CPU 保证。</p>
 <p>动态流水线调度(Dynamic Pipeline Scheduling)允许处理器通过 Out-of-Order Execution（乱序执行） 减少等待，下面的例子模拟 l2 依赖 l1，l4 依赖 l3，但它们彼此之间独立的情况。</p>
-<p><img alt="" src="../image-35.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-35.png" /></p>
 <p>但这里存在一个问题：如果后面的指令先完成，之前的指令后来发生异常怎么办？解决原则如下 <code>Out-of-Order Execution, In-Order Commit</code> -- 乱序执行，顺序提交，也就是允许后面的指令提前计算，但不能随意提前修改程序可见状态。</p>
-<p><img alt="" src="../image-36.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-36.png" /></p>
 <p><strong>Reservation Station（RS，保留站）</strong>作用是保存已经发射但尚未准备好执行的指令及其操作数，如果某个操作数尚未产生，就等待对应的执行单元提供结果。一旦所需操作数全部准备好，并且执行单元可用，就可以开始执行，不必等待之前的其他无关指令。</p>
 <p><strong>Functional Unit（FU，功能单元）</strong>是 CPU 中实际进行运算的硬件。Integer Units、Floating-Point Units、Load/Store Units 等都是执行单元。</p>
 <p><strong>Reorder Buffer（ROB，重排序缓冲区）</strong>暂存尚未正式提交的指令及其结果，并保持原程序的指令顺序。</p>
@@ -6142,8 +6142,6 @@ ld x30, -8(x20)</code></pre>
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       

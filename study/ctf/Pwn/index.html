@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="久诚的 CTF 学习笔记">
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
       
       
         <meta name="author" content="Jiucheng">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Pwn - Jiucheng's CTF Note</title>
+        <title>Pwn - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -2216,13 +2216,13 @@
 <h3 id="11-nocrash">nocrash<a class="headerlink" href="#11-nocrash" title="Permanent link">&para;</a></h3>
 <p>通过直接分析源码<code>nocrash.c</code>即可，这里用到的是除0错误
 只要将第二个input设置为0即可</p>
-<p><img alt="" src="../image-44.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-44.png" /></p>
 <h3 id="12-login_me">login_me<a class="headerlink" href="#12-login_me" title="Permanent link">&para;</a></h3>
 <p>首先按照要求用一下gdb</p>
 <blockquote>
 <p>其实不一定要用。因为凭借我贫瘠的C语言知识也知道在main里面开数组是存在栈上的，就是顺序这里可能看的清晰一点</p>
 </blockquote>
-<p><img alt="" src="../image-16.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-16.png" /></p>
 <blockquote>
 <p>这张截图告诉了我们什么？</p>
 </blockquote>
@@ -2239,8 +2239,8 @@
 <strong>这就是栈泄露！！</strong></li>
 <li><code>admin</code>也就只多了一步：<code>user</code>会直接打印出flag，而<code>admin</code>会给你shell权限，直接<code>ls</code>再<code>cat flag2</code>就可以</li>
 </ol>
-<p><img alt="" src="../image-18.png" /></p>
-<p><img alt="" src="../image-17.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-18.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-17.png" /></p>
 <h3 id="13-inject_me">inject_me<a class="headerlink" href="#13-inject_me" title="Permanent link">&para;</a></h3>
 <h4 id="一些知识没学过汇编qwq">一些知识（没学过汇编qwq）<a class="headerlink" href="#一些知识没学过汇编qwq" title="Permanent link">&para;</a></h4>
 <ol>
@@ -2293,8 +2293,8 @@ ret                ; 函数结束，返回</code></pre>
     asm("mov eax, edi; or eax, esi; ret"),   # OR
     asm("mov eax, edi; xor eax, esi; ret"),  # XOR
 ]</code></pre>
-<p><img alt="" src="../image-26.png" /></p>
-<p><img alt="" src="../image-27.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-26.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-27.png" /></p>
 <h3 id="14-bypass_me">bypass_me<a class="headerlink" href="#14-bypass_me" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
@@ -2320,9 +2320,9 @@ ret                ; 函数结束，返回</code></pre>
 </ul>
 </li>
 </ol>
-<p><img alt="" src="../image-28.png" /></p>
-<p><img alt="" src="../image-30.png" /></p>
-<p><img alt="" src="../image-29.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-28.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-30.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-29.png" /></p>
 <h2 class="no-number" id="task-2-alpha">Task 2 Alpha<a class="headerlink" href="#task-2-alpha" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>这道题是我 Lab0 + Lab 1 做的时间最长的一道题……</p>
@@ -2442,8 +2442,8 @@ open('encoded.bin', 'wb').write(enc)</code></pre>
 </ul>
 </li>
 </ol>
-<p><img alt="" src="../image-31.png" /></p>
-<p><img alt="" src="../image-33.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-31.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-33.png" /></p>
 <div class="admonition note">
 <p class="admonition-title">补充截图待补</p>
 <p>本节的六张补充截图暂缺，文字步骤与已有截图保留。</p>
@@ -2481,8 +2481,8 @@ open('encoded.bin', 'wb').write(enc)</code></pre>
 <p>需要说明的是，这里的地址似乎是不确定的，可能需要暴力枚举各种不同的地址qwq
 有一部分代码交给AI完成了，实在是搞不太清楚orz</p>
 </blockquote>
-<p><img alt="" src="../image-34.png" /></p>
-<p><img alt="" src="../image-35.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-34.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-35.png" /></p>
 <h2 class="no-number" id="task-4-sbuf">Task 4 sbuf<a class="headerlink" href="#task-4-sbuf" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>这道题的核心是利用计算器表达式求值过程中 pop/push 不匹配造成的栈下溢，实现对栈上数据的任意写入，最终劫持控制流到 <code>execve("/bin/sh")</code> 拿到 shell。</p>
@@ -2524,23 +2524,23 @@ open('encoded.bin', 'wb').write(enc)</code></pre>
 </ul>
 </li>
 </ol>
-<p><img alt="" src="../image-36.png" /></p>
-<p><img alt="" src="../image-37.png" /></p>
-<p><img alt="" src="../image-38.png" /></p>
-<p><img alt="" src="../image-39.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-36.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-37.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-38.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-39.png" /></p>
 <ol start="4">
 <li>
 <p>调试过程</p>
 <ul>
 <li><code>rdi</code> 指向 state 地址，栈上有 payload 字符串</li>
 </ul>
-<p><img alt="" src="../image-40.png" /></p>
-<p><img alt="" src="../image-41.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-40.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-41.png" /></p>
 <ul>
 <li>栈的下溢示意</li>
 </ul>
-<p><img alt="" src="../image-42.png" /></p>
-<p><img alt="" src="../image-43.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-42.png" /></p>
+<p><img alt="" decoding="async" loading="lazy" src="../image-43.png" /></p>
 </li>
 </ol>
 
@@ -2683,8 +2683,6 @@ open('encoded.bin', 'wb').write(enc)</code></pre>
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       

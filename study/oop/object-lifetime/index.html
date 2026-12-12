@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="久诚的 CTF 学习笔记">
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
       
       
         <meta name="author" content="Jiucheng">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Lec 2 对象生命周期 - Jiucheng's CTF Note</title>
+        <title>Lec 2 对象生命周期 - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -2319,7 +2319,7 @@
 
 
 <h1 id="lec-2-对象生命周期">Lec 2 对象生命周期<a class="headerlink" href="#lec-2-对象生命周期" title="Permanent link">&para;</a></h1>
-<p><img alt="对象的创建、使用、拷贝与销毁流程" src="../images/image.png" /></p>
+<p><img alt="对象的创建、使用、拷贝与销毁流程" decoding="async" loading="lazy" src="../images/image.png" /></p>
 <h2 id="构造函数constructor">构造函数（Constructor）<a class="headerlink" href="#构造函数constructor" title="Permanent link">&para;</a></h2>
 <p>构造函数的作用是在对象创建时完成初始化，使对象进入合法的初始状态</p>
 <p>不同的创建方式会调用不同的构造函数</p>
@@ -2341,7 +2341,7 @@ public:
 A b(10);  // ✅</code></pre>
 <p>这说明如果程序员已经声明了构造函数，编译器就不会再隐式声明默认构造函数。如果我们仍然需要默认构造函数，可以主动声明 <code>A() = default;</code>。</p>
 <h3 id="初始化列表和函数体赋值有什么区别">初始化列表和函数体赋值有什么区别？<a class="headerlink" href="#初始化列表和函数体赋值有什么区别" title="Permanent link">&para;</a></h3>
-<p><img alt="初始化列表与构造函数体赋值的对照" src="../images/image-1.png" /></p>
+<p><img alt="初始化列表与构造函数体赋值的对照" decoding="async" loading="lazy" src="../images/image-1.png" /></p>
 <pre class="highlight"><code class="language-cpp">// 写法一：在初始化列表中初始化 x
 A(int n) : x(n) {}
 
@@ -2472,7 +2472,7 @@ int main() {
     A b(2);
     A c(3);
 }</code></pre>
-<p><img alt="三个局部对象按创建顺序构造、按相反顺序析构" src="../images/image-2.png" /></p>
+<p><img alt="三个局部对象按创建顺序构造、按相反顺序析构" decoding="async" loading="lazy" src="../images/image-2.png" /></p>
 <h2 id="拷贝构造与拷贝赋值">拷贝构造与拷贝赋值<a class="headerlink" href="#拷贝构造与拷贝赋值" title="Permanent link">&para;</a></h2>
 <pre class="highlight"><code class="language-cpp">A a(10);
 A b = a;
@@ -2793,8 +2793,6 @@ int main() {
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       

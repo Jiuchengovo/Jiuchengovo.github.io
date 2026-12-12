@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="久诚的 CTF 学习笔记">
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
       
       
         <meta name="author" content="Jiucheng">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Lec 4 多态 - Jiucheng's CTF Note</title>
+        <title>Lec 4 多态 - Jiucheng's Site</title>
       
     
     
@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=527941544f2e">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -143,7 +143,7 @@
 
 <header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-header__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
@@ -382,13 +382,13 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Jiucheng&#39;s CTF Note" class="md-nav__button md-logo" aria-label="Jiucheng's CTF Note" data-md-component="logo">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
       <!-- Jiucheng 字体图标 Logo -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
   <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
 </svg>
     </a>
-    Jiucheng's CTF Note
+    Jiucheng's Site
   </label>
   
     <div class="md-nav__source">
@@ -2634,7 +2634,7 @@ public:
 <p>常见的 C++ 编译器会为这样的多态类构建一张虚函数表（vtable），用来保存虚函数的调用入口。</p>
 <p>对象内部通常还有一个隐藏的虚函数表指针（vptr），指向对应的虚函数表。</p>
 <p>图中的 <code>f()</code> 和 <code>g()</code> 都是虚函数。<code>Derived</code> 重写了 <code>f()</code>，<code>g()</code> 仍使用 <code>Base</code> 的实现。</p>
-<p><img alt="虚函数表与虚函数表指针示意图" src="../images/image-7.png" /></p>
+<p><img alt="虚函数表与虚函数表指针示意图" decoding="async" loading="lazy" src="../images/image-7.png" /></p>
 <h3 id="一些判断">一些判断<a class="headerlink" href="#一些判断" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2725,8 +2725,8 @@ public:
 <pre class="highlight"><code class="language-cpp">// Shape s;               // ❌ 抽象类不能直接实例化
 // Shape* p = new Shape;  // ❌ 同样会尝试实例化 Shape
 Shape* p = nullptr;       // ✅ 可以声明抽象类的指针</code></pre>
-<p><img alt="Shape 是抽象类，Rectangle 和 Circle 是具体类" src="../images/image-8.png" /></p>
-<p><img alt="关于抽象类与纯虚函数的判断题" src="../images/image-9.png" /></p>
+<p><img alt="Shape 是抽象类，Rectangle 和 Circle 是具体类" decoding="async" loading="lazy" src="../images/image-8.png" /></p>
+<p><img alt="关于抽象类与纯虚函数的判断题" decoding="async" loading="lazy" src="../images/image-9.png" /></p>
 <h2 id="对象切片与虚析构函数">对象切片与虚析构函数<a class="headerlink" href="#对象切片与虚析构函数" title="Permanent link">&para;</a></h2>
 <h3 id="对象切片object-slicing">对象切片（Object Slicing）<a class="headerlink" href="#对象切片object-slicing" title="Permanent link">&para;</a></h3>
 <pre class="highlight"><code class="language-cpp">Derived d;
@@ -2734,7 +2734,7 @@ Base b = d;
 Base&amp; r = d;
 Base* p = &amp;d;</code></pre>
 <p><code>Base b = d;</code> 只拷贝 <code>d</code> 的 <code>Base</code> 子对象，得到一个独立的 <code>Base</code> 对象，这就是对象切片。<code>r</code> 和 <code>p</code> 都仍然访问原来的 <code>Derived</code> 对象。</p>
-<p><img alt="把 Derived 对象拷贝给 Base 对象时发生对象切片" src="../images/image-10.png" /></p>
+<p><img alt="把 Derived 对象拷贝给 Base 对象时发生对象切片" decoding="async" loading="lazy" src="../images/image-10.png" /></p>
 <h3 id="函数参数也会造成对象切片">函数参数也会造成对象切片！<a class="headerlink" href="#函数参数也会造成对象切片" title="Permanent link">&para;</a></h3>
 <pre class="highlight"><code class="language-cpp">#include &lt;iostream&gt;
 
@@ -3086,8 +3086,6 @@ Point: 4 5</code></pre>
         <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
       
         <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
-      
-        <script src="../../../theme/js/site-images.js?v=73b47e0d626e"></script>
       
         <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
       
