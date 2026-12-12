@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=f1d71a5d009d">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -854,7 +854,7 @@
   <a href="#11-nocrash" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1 nocrash
+        nocrash
       
     </span>
   </a>
@@ -865,7 +865,7 @@
   <a href="#12-login_me" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.2 login_me
+        login_me
       
     </span>
   </a>
@@ -876,12 +876,12 @@
   <a href="#13-inject_me" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.3 inject_me
+        inject_me
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1.3 inject_me">
+    <nav class="md-nav" aria-label="inject_me">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -915,7 +915,7 @@
   <a href="#14-bypass_me" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.4 bypass_me
+        bypass_me
       
     </span>
   </a>
@@ -2076,7 +2076,7 @@
   <a href="#11-nocrash" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.1 nocrash
+        nocrash
       
     </span>
   </a>
@@ -2087,7 +2087,7 @@
   <a href="#12-login_me" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.2 login_me
+        login_me
       
     </span>
   </a>
@@ -2098,12 +2098,12 @@
   <a href="#13-inject_me" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.3 inject_me
+        inject_me
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="1.3 inject_me">
+    <nav class="md-nav" aria-label="inject_me">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2137,7 +2137,7 @@
   <a href="#14-bypass_me" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1.4 bypass_me
+        bypass_me
       
     </span>
   </a>
@@ -2212,12 +2212,12 @@
 <blockquote>
 <p>相当于从 0 学汇编……</p>
 </blockquote>
-<h2 id="task1">Task1<a class="headerlink" href="#task1" title="Permanent link">&para;</a></h2>
-<h3 id="11-nocrash">1.1 nocrash<a class="headerlink" href="#11-nocrash" title="Permanent link">&para;</a></h3>
+<h2 class="no-number" id="task1">Task1<a class="headerlink" href="#task1" title="Permanent link">&para;</a></h2>
+<h3 id="11-nocrash">nocrash<a class="headerlink" href="#11-nocrash" title="Permanent link">&para;</a></h3>
 <p>通过直接分析源码<code>nocrash.c</code>即可，这里用到的是除0错误
 只要将第二个input设置为0即可</p>
 <p><img alt="" src="../image-44.png" /></p>
-<h3 id="12-login_me">1.2 login_me<a class="headerlink" href="#12-login_me" title="Permanent link">&para;</a></h3>
+<h3 id="12-login_me">login_me<a class="headerlink" href="#12-login_me" title="Permanent link">&para;</a></h3>
 <p>首先按照要求用一下gdb</p>
 <blockquote>
 <p>其实不一定要用。因为凭借我贫瘠的C语言知识也知道在main里面开数组是存在栈上的，就是顺序这里可能看的清晰一点</p>
@@ -2241,7 +2241,7 @@
 </ol>
 <p><img alt="" src="../image-18.png" /></p>
 <p><img alt="" src="../image-17.png" /></p>
-<h3 id="13-inject_me">1.3 inject_me<a class="headerlink" href="#13-inject_me" title="Permanent link">&para;</a></h3>
+<h3 id="13-inject_me">inject_me<a class="headerlink" href="#13-inject_me" title="Permanent link">&para;</a></h3>
 <h4 id="一些知识没学过汇编qwq">一些知识（没学过汇编qwq）<a class="headerlink" href="#一些知识没学过汇编qwq" title="Permanent link">&para;</a></h4>
 <ol>
 <li>CPU 只认识机器码（101010...） CPU 是电路的集合，它只能理解高电平和低电平，也就是 0 和 1。比如我们写代码 <code>a + b</code>，CPU 根本不认识。CPU 只认识类似这样的东西：
@@ -2295,7 +2295,7 @@ ret                ; 函数结束，返回</code></pre>
 ]</code></pre>
 <p><img alt="" src="../image-26.png" /></p>
 <p><img alt="" src="../image-27.png" /></p>
-<h3 id="14-bypass_me">1.4 bypass_me<a class="headerlink" href="#14-bypass_me" title="Permanent link">&para;</a></h3>
+<h3 id="14-bypass_me">bypass_me<a class="headerlink" href="#14-bypass_me" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
 <p>前置知识</p>
@@ -2323,7 +2323,7 @@ ret                ; 函数结束，返回</code></pre>
 <p><img alt="" src="../image-28.png" /></p>
 <p><img alt="" src="../image-30.png" /></p>
 <p><img alt="" src="../image-29.png" /></p>
-<h2 id="task-2-alpha">Task 2 Alpha<a class="headerlink" href="#task-2-alpha" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-2-alpha">Task 2 Alpha<a class="headerlink" href="#task-2-alpha" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>这道题是我 Lab0 + Lab 1 做的时间最长的一道题……</p>
 </blockquote>
@@ -2450,7 +2450,7 @@ open('encoded.bin', 'wb').write(enc)</code></pre>
 </div>
 <!-- 原图未随仓库提交；补齐正确截图后再恢复：image-47.png 至 image-52.png。 -->
 
-<h2 id="task-3-sbofsc">Task 3 sbofsc<a class="headerlink" href="#task-3-sbofsc" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-3-sbofsc">Task 3 sbofsc<a class="headerlink" href="#task-3-sbofsc" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>代码分析</p>
@@ -2483,7 +2483,7 @@ open('encoded.bin', 'wb').write(enc)</code></pre>
 </blockquote>
 <p><img alt="" src="../image-34.png" /></p>
 <p><img alt="" src="../image-35.png" /></p>
-<h2 id="task-4-sbuf">Task 4 sbuf<a class="headerlink" href="#task-4-sbuf" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-4-sbuf">Task 4 sbuf<a class="headerlink" href="#task-4-sbuf" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>这道题的核心是利用计算器表达式求值过程中 pop/push 不匹配造成的栈下溢，实现对栈上数据的任意写入，最终劫持控制流到 <code>execve("/bin/sh")</code> 拿到 shell。</p>
 </blockquote>

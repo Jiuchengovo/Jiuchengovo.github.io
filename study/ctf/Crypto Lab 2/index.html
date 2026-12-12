@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=f1d71a5d009d">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -2885,7 +2885,7 @@
 
 
 <h1 id="crypto-lab-2">Crypto Lab 2<a class="headerlink" href="#crypto-lab-2" title="Permanent link">&para;</a></h1>
-<h2 id="task-1-rsa-party">Task 1 RSA Party<a class="headerlink" href="#task-1-rsa-party" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-1-rsa-party">Task 1 RSA Party<a class="headerlink" href="#task-1-rsa-party" title="Permanent link">&para;</a></h2>
 <div class="admonition success">
 <p class="admonition-title">Flag: <code>ZJUCTF{?!Rs@_MA$TEr!?}</code></p>
 </div>
@@ -2910,7 +2910,7 @@
 \end{aligned}
 \]</div>
 <p>其中 <span class="arithmatex">\(m\)</span> 是明文整数（<span class="arithmatex">\(0 \leq m &lt; N\)</span>），<span class="arithmatex">\(c\)</span> 是密文。</p>
-<h3 id="16-fermat-factorization">1/6: Fermat Factorization<a class="headerlink" href="#16-fermat-factorization" title="Permanent link">&para;</a></h3>
+<h3 class="no-number" id="16-fermat-factorization">1/6: Fermat Factorization<a class="headerlink" href="#16-fermat-factorization" title="Permanent link">&para;</a></h3>
 <p><strong>漏洞</strong>：<span class="arithmatex">\(p\)</span> 和 <span class="arithmatex">\(q\)</span> 很接近（差距 ≤ 10000）。</p>
 <p><strong>原理</strong>：<span class="arithmatex">\(N = pq = \left(\frac{p+q}{2}\right)^2 - \left(\frac{p-q}{2}\right)^2 = a^2 - b^2\)</span></p>
 <p>从 <span class="arithmatex">\(a = \lceil\sqrt{N}\rceil\)</span> 开始，每次 <span class="arithmatex">\(a \leftarrow a+1\)</span>，检查 <span class="arithmatex">\(a^2 - N\)</span> 是否为完全平方数。由于 <span class="arithmatex">\(p\)</span> 和 <span class="arithmatex">\(q\)</span> 的差值很小，循环次数在可接受的范围内，这样我们就完成了攻击。</p>
@@ -2924,7 +2924,7 @@
         if b * b == b2:
             return a + b, a - b
         a += 1</code></pre>
-<h3 id="26-pollard-p-1">2/6: Pollard p-1<a class="headerlink" href="#26-pollard-p-1" title="Permanent link">&para;</a></h3>
+<h3 class="no-number" id="26-pollard-p-1">2/6: Pollard p-1<a class="headerlink" href="#26-pollard-p-1" title="Permanent link">&para;</a></h3>
 <p><strong>漏洞</strong>：<span class="arithmatex">\(p-1\)</span> 的所有质因子都很小，≤ 1000，且每个质因子的幂 ≤ <span class="arithmatex">\(2^{16}\)</span>。</p>
 <p><strong>原理</strong>：令 <span class="arithmatex">\(M = \operatorname{lcm}(1, 2, \dots, B)\)</span>，计算 <span class="arithmatex">\(a^M \bmod N\)</span>。由费马小定理，<span class="arithmatex">\(a^M \equiv 1 \pmod p\)</span>，所以 <span class="arithmatex">\(\gcd(a^M - 1, N) = p\)</span>。</p>
 <p><strong>理解</strong>：费马小定理告诉我们 <span class="arithmatex">\(a^{p-1} \equiv 1 \pmod p\)</span>。如果 <span class="arithmatex">\(p-1\)</span> 只由小质数组成（比如 <span class="arithmatex">\(p-1 = 2^3 \times 3 \times 5\)</span>），那我们找一个足够大的 <span class="arithmatex">\(M\)</span>（囊括所有小质数的幂），<span class="arithmatex">\(M\)</span> 一定是 <span class="arithmatex">\(p-1\)</span> 的倍数。此时 <span class="arithmatex">\(a^M \equiv 1 \pmod p\)</span>，即 <span class="arithmatex">\(p \mid (a^M - 1)\)</span>。同时我们还知道 <span class="arithmatex">\(p \mid N\)</span>，所以 <span class="arithmatex">\(\gcd(a^M - 1, N)\)</span> 能把 <span class="arithmatex">\(p\)</span> 找出来。</p>
@@ -2939,7 +2939,7 @@
     x = pow(a, M, n)
     p = gcd(x - 1, n)
     return p, n // p</code></pre>
-<h3 id="36-common-modulus-attack">3/6: Common Modulus Attack<a class="headerlink" href="#36-common-modulus-attack" title="Permanent link">&para;</a></h3>
+<h3 class="no-number" id="36-common-modulus-attack">3/6: Common Modulus Attack<a class="headerlink" href="#36-common-modulus-attack" title="Permanent link">&para;</a></h3>
 <div class="admonition info">
 <p class="admonition-title">和 Lab 1 的一道题很像（共模攻击！）</p>
 </div>
@@ -2951,14 +2951,14 @@ if a &lt; 0:
     m = pow(modinv(c1, n), -a, n) * pow(c2, b, n) % n
 else:
     m = pow(c1, a, n) * pow(modinv(c2, n), -b, n) % n</code></pre>
-<h3 id="46-hastad-broadcast">4/6: Hastad Broadcast<a class="headerlink" href="#46-hastad-broadcast" title="Permanent link">&para;</a></h3>
+<h3 class="no-number" id="46-hastad-broadcast">4/6: Hastad Broadcast<a class="headerlink" href="#46-hastad-broadcast" title="Permanent link">&para;</a></h3>
 <p><strong>漏洞</strong>：相同明文 <span class="arithmatex">\(m\)</span> 用 <span class="arithmatex">\(e=3\)</span> 加密，给出了 3 个不同的模数 <span class="arithmatex">\(N_1, N_2, N_3\)</span>。</p>
 <p><strong>原理</strong>：中国剩余定理（CRT）求 <span class="arithmatex">\(m^3 \bmod (N_1 N_2 N_3)\)</span>，然后开三次方根。</p>
 <p>因为 <span class="arithmatex">\(m &lt; \min(N_i)\)</span>，所以 <span class="arithmatex">\(m^3 &lt; N_1 N_2 N_3\)</span>，CRT 的结果就是精确的 <span class="arithmatex">\(m^3\)</span>。</p>
 <p><strong>理解</strong>：<span class="arithmatex">\(e\)</span> 太小了， <span class="arithmatex">\(m^e\)</span> 不够大，取模运算就失效了</p>
 <pre class="highlight"><code class="language-python">M = crt([c1, c2, c3], [n1, n2, n3])
 m = iroot(M, 3)  # 整数三次方根</code></pre>
-<h3 id="56-franklin-reiter-attack">5/6: Franklin-Reiter Attack<a class="headerlink" href="#56-franklin-reiter-attack" title="Permanent link">&para;</a></h3>
+<h3 class="no-number" id="56-franklin-reiter-attack">5/6: Franklin-Reiter Attack<a class="headerlink" href="#56-franklin-reiter-attack" title="Permanent link">&para;</a></h3>
 <p><strong>漏洞</strong>：<span class="arithmatex">\(e=3\)</span>，同一个 <span class="arithmatex">\(N\)</span> 下加密了 <span class="arithmatex">\(m\)</span> 和 <span class="arithmatex">\(m + \text{pad}\)</span>，且 pad 已知。</p>
 <p><strong>原理</strong>：这两个多项式一定存在公共根 <span class="arithmatex">\(m\)</span>：</p>
 <div class="arithmatex">\[f_1(x) = x^3 - c_1,\quad f_2(x) = (x + \text{pad})^3 - c_2\]</div>
@@ -2977,7 +2977,7 @@ C = (pad**3 + c1 - c2) % n
 x_coeff = (A * C - B * B) % n
 constant = (A * A * c1 - B * C) % n
 m = (-constant * modinv(x_coeff, n)) % n</code></pre>
-<h3 id="66-wieners-attack">6/6: Wiener's Attack<a class="headerlink" href="#66-wieners-attack" title="Permanent link">&para;</a></h3>
+<h3 class="no-number" id="66-wieners-attack">6/6: Wiener's Attack<a class="headerlink" href="#66-wieners-attack" title="Permanent link">&para;</a></h3>
 <p><strong>漏洞</strong>：私钥 <span class="arithmatex">\(d\)</span> 很小（约 200 bits），远小于 <span class="arithmatex">\(N^{1/4}\)</span>。</p>
 <p><strong>原理</strong>：由 <span class="arithmatex">\(ed \equiv 1 \pmod{\varphi}\)</span> 得 <span class="arithmatex">\(ed - k\varphi = 1\)</span>，即：</p>
 <div class="arithmatex">\[\left|\frac{e}{N} - \frac{k}{d}\right| &lt; \frac{1}{2d^2}\]</div>
@@ -3043,7 +3043,7 @@ m = (-constant * modinv(x_coeff, n)) % n</code></pre>
 </tbody>
 </table>
 <hr />
-<h2 id="task-2-killerecc">Task 2 KillerECC<a class="headerlink" href="#task-2-killerecc" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-2-killerecc">Task 2 KillerECC<a class="headerlink" href="#task-2-killerecc" title="Permanent link">&para;</a></h2>
 <div class="admonition success">
 <p class="admonition-title">Flag: <code>ZJUCTF{eLl1PTiC_6_6_0_was_nOt_fIn3}</code></p>
 </div>
@@ -3081,7 +3081,7 @@ r, s2 = sign("1")    # h2 = 1
 
 k = ((N-1 - 1) * pow((s1 - s2) % N, -1, N)) % N
 d = (pow(r, -1, N) * (s1 * k - (N-1))) % N</code></pre>
-<h2 id="task-3-ezcopper">Task 3 EZcopper<a class="headerlink" href="#task-3-ezcopper" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-3-ezcopper">Task 3 EZcopper<a class="headerlink" href="#task-3-ezcopper" title="Permanent link">&para;</a></h2>
 <div class="admonition success">
 <p class="admonition-title">Flag: <code>ZJUCTF{y0u_HavE_l3@rnt_thE_coppER$miTH_m37hod_sO_c13VEr!!!!}</code></p>
 </div>
@@ -3133,7 +3133,7 @@ from Crypto.Util.number import long_to_bytes
 p = math.gcd(N, pow(c1, N, N) - c2)  # 一步分解 N
 m = c1 % p                             # 直接得到明文
 flag = long_to_bytes(m)</code></pre>
-<h2 id="task-4-ezdlp">Task 4 EZDLP<a class="headerlink" href="#task-4-ezdlp" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-4-ezdlp">Task 4 EZDLP<a class="headerlink" href="#task-4-ezdlp" title="Permanent link">&para;</a></h2>
 <div class="admonition success">
 <p class="admonition-title">Flag: <code>ZJUCTF{poHl19_h3L1m@n_al6O!?}</code></p>
 </div>
@@ -3182,7 +3182,7 @@ for i in range(k):
 
 key = md5(str(x).encode()).digest()
 flag = AES.new(key, AES.MODE_ECB).decrypt(ct).rstrip(b'\x00')</code></pre>
-<h2 id="task-5-ezhnp">Task 5 EZHNP<a class="headerlink" href="#task-5-ezhnp" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-5-ezhnp">Task 5 EZHNP<a class="headerlink" href="#task-5-ezhnp" title="Permanent link">&para;</a></h2>
 <blockquote>
 <p>Bonus 的两道题很大程度的上用了AI（包括代码及原理解释……）已经尽量把自己的理解写进报告了</p>
 </blockquote>
@@ -3253,7 +3253,7 @@ for row in range(dim):
     if abs(B[row, t]) == K:
         k0 = B[row, t-1] % n
         sk = ((k0 - b_all[0]) * pow(a_all[0], -1, n)) % n</code></pre>
-<h2 id="task-6-regev">Task 6 Regev<a class="headerlink" href="#task-6-regev" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-6-regev">Task 6 Regev<a class="headerlink" href="#task-6-regev" title="Permanent link">&para;</a></h2>
 <div class="admonition success">
 <p class="admonition-title">Flag: <code>ZJUCTF{LLL_60_brrrr}</code></p>
 </div>

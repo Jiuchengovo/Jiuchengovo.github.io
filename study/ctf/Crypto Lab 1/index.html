@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../../theme/css/components.css?v=f1d71a5d009d">
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=765300932202">
     
       <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -921,7 +921,7 @@
   <a href="#1-利用-gcd-恢复模数" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 利用 GCD 恢复模数
+        利用 GCD 恢复模数
       
     </span>
   </a>
@@ -932,7 +932,7 @@
   <a href="#2-共模攻击" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 共模攻击
+        共模攻击
       
     </span>
   </a>
@@ -943,7 +943,7 @@
   <a href="#3-从-r-和-n-恢复完整的-m" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 从 \(r\) 和 \(n\) 恢复完整的 \(m\)
+        从 \(r\) 和 \(n\) 恢复完整的 \(m\)
       
     </span>
   </a>
@@ -2528,7 +2528,7 @@
   <a href="#1-利用-gcd-恢复模数" class="md-nav__link">
     <span class="md-ellipsis">
       
-        1. 利用 GCD 恢复模数
+        利用 GCD 恢复模数
       
     </span>
   </a>
@@ -2539,7 +2539,7 @@
   <a href="#2-共模攻击" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 共模攻击
+        共模攻击
       
     </span>
   </a>
@@ -2550,7 +2550,7 @@
   <a href="#3-从-r-和-n-恢复完整的-m" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. 从 \(r\) 和 \(n\) 恢复完整的 \(m\)
+        从 \(r\) 和 \(n\) 恢复完整的 \(m\)
       
     </span>
   </a>
@@ -2811,7 +2811,7 @@
 
 
 <h1 id="crypto-lab-1">Crypto Lab 1<a class="headerlink" href="#crypto-lab-1" title="Permanent link">&para;</a></h1>
-<h2 id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-1">Task 1<a class="headerlink" href="#task-1" title="Permanent link">&para;</a></h2>
 <h3 id="图片处理">图片处理<a class="headerlink" href="#图片处理" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
@@ -2863,7 +2863,7 @@ def random_key():
 </li>
 </ol>
 <hr />
-<h2 id="task-2-vigenere-encrypt">Task 2 vigenere-encrypt<a class="headerlink" href="#task-2-vigenere-encrypt" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-2-vigenere-encrypt">Task 2 vigenere-encrypt<a class="headerlink" href="#task-2-vigenere-encrypt" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">说明</p>
 <p>本 task 的脚本编写绝大部分借助了 AI，能力实在有限 orz。其实感觉这篇报告更多的是在解释 AI 为什么这么写……</p>
@@ -2929,7 +2929,7 @@ def random_key():
 </li>
 </ol>
 <hr />
-<h2 id="task-3-onelinersa">Task 3 OneLineRSA<a class="headerlink" href="#task-3-onelinersa" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-3-onelinersa">Task 3 OneLineRSA<a class="headerlink" href="#task-3-onelinersa" title="Permanent link">&para;</a></h2>
 <h3 id="题目理解">题目理解<a class="headerlink" href="#题目理解" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
@@ -2966,7 +2966,7 @@ def random_key():
 <p class="admonition-title">说明</p>
 <p>我们利用一个例子能够很好的讲清楚……</p>
 </div>
-<h4 id="1-利用-gcd-恢复模数">1. 利用 GCD 恢复模数<a class="headerlink" href="#1-利用-gcd-恢复模数" title="Permanent link">&para;</a></h4>
+<h4 id="1-利用-gcd-恢复模数">利用 GCD 恢复模数<a class="headerlink" href="#1-利用-gcd-恢复模数" title="Permanent link">&para;</a></h4>
 <p>原理：对任意两个指数 <span class="arithmatex">\(e_i, e_j\)</span>，有</p>
 <div class="arithmatex">\[c_i^{e_j} = (m^{e_i})^{e_j} = m^{e_i e_j} = (m^{e_j})^{e_i} = c_j^{e_i} \pmod n\]</div>
 <p>因此 <span class="arithmatex">\(c_i^{e_j} - c_j^{e_i}\)</span> 是 <span class="arithmatex">\(n\)</span> 的倍数。对多组指数取 GCD 即可提取 <span class="arithmatex">\(n\)</span>。</p>
@@ -2980,7 +2980,7 @@ def random_key():
 <p>本质上就是把同一个 <span class="arithmatex">\(m^{e_1 \cdot e_2}\)</span> 用两条路径算出来，结果 <span class="arithmatex">\(\bmod n\)</span> 相等，它们的差一定是 <span class="arithmatex">\(n\)</span> 的倍数。多组差求出最大公约数即为 <span class="arithmatex">\(n\)</span> 的值。</p>
 </div>
 <p>本题中指数 <code>[65, 65, 65, 240, 159, 152, 141]</code>。程序将 65 作为基指数，分别与其余指数交叉，对差值取 GCD 再剔除小质因子即得 <span class="arithmatex">\(n\)</span>。</p>
-<h4 id="2-共模攻击">2. 共模攻击<a class="headerlink" href="#2-共模攻击" title="Permanent link">&para;</a></h4>
+<h4 id="2-共模攻击">共模攻击<a class="headerlink" href="#2-共模攻击" title="Permanent link">&para;</a></h4>
 <p>原理：如果两个加密指数 <span class="arithmatex">\(e_a, e_b\)</span> 互质，那么通过扩展欧几里得算法能够找到 <span class="arithmatex">\(a \cdot e_a + b \cdot e_b = 1\)</span>，能够得出如下等式：</p>
 <div class="arithmatex">\[m = m^{1} = m^{a \cdot e_a + b \cdot e_b} = (m^{e_a})^{a} \cdot (m^{e_b})^{b} = c_a^{\,a} \cdot c_b^{\,b} \pmod n\]</div>
 <p>这说明不需要私钥，只用两个密文就能直接恢复 <span class="arithmatex">\(m \bmod n\)</span>。</p>
@@ -2995,7 +2995,7 @@ def random_key():
 <p><span class="arithmatex">\(\quad = 1600 \times 74 \bmod 101 = 7\)</span> ✓</p>
 </div>
 <p>程序中选取 <span class="arithmatex">\(\gcd(65, 159)=1\)</span>，计算出 <span class="arithmatex">\(r = m \bmod n\)</span>，并用其余指数（240, 152, 141）逐一验证通过。</p>
-<h4 id="3-从-r-和-n-恢复完整的-m">3. 从 <span class="arithmatex">\(r\)</span> 和 <span class="arithmatex">\(n\)</span> 恢复完整的 <span class="arithmatex">\(m\)</span><a class="headerlink" href="#3-从-r-和-n-恢复完整的-m" title="Permanent link">&para;</a></h4>
+<h4 id="3-从-r-和-n-恢复完整的-m">从 <span class="arithmatex">\(r\)</span> 和 <span class="arithmatex">\(n\)</span> 恢复完整的 <span class="arithmatex">\(m\)</span><a class="headerlink" href="#3-从-r-和-n-恢复完整的-m" title="Permanent link">&para;</a></h4>
 <p>通过 <span class="arithmatex">\(n = \text{nextprime}(m \gg 150)\)</span> 来还原 flag 即可。</p>
 <p>令 <span class="arithmatex">\(h = m \gg 150\)</span>（flag 的高位部分），由于 <span class="arithmatex">\(n\)</span> 是 <span class="arithmatex">\(h\)</span> 之后的下一个素数，<span class="arithmatex">\(h\)</span> 必在 <span class="arithmatex">\([\text{prevprime}(n),\; n-1]\)</span> 区间内，即素数间隙中。</p>
 <p>对 <span class="arithmatex">\(m = k \cdot n + r\)</span>，每个候选 <span class="arithmatex">\(h\)</span> 产生一个 <span class="arithmatex">\(k\)</span> 的区间：</p>
@@ -3004,7 +3004,7 @@ def random_key():
 <p>由于 <span class="arithmatex">\(n\)</span> 约 177 bytes <span class="arithmatex">\(&gt; 150\)</span>，<span class="arithmatex">\(2^{150}/n &lt; 1\)</span>，每个 <span class="arithmatex">\(h\)</span> 至多对应一个 <span class="arithmatex">\(k\)</span>。遍历素数间隙（本例约 180 个值），对每个候选 <span class="arithmatex">\(m\)</span> 检查是否为可打印 ASCII，即可锁定 flag。</p>
 <p><img alt="RSA 解题结果" src="../crypto-lab1-rsa.png" /></p>
 <hr />
-<h2 id="task-4-零知识证明">Task 4 零知识证明<a class="headerlink" href="#task-4-零知识证明" title="Permanent link">&para;</a></h2>
+<h2 class="no-number" id="task-4-零知识证明">Task 4 零知识证明<a class="headerlink" href="#task-4-零知识证明" title="Permanent link">&para;</a></h2>
 <div class="admonition info">
 <p class="admonition-title">参考</p>
 <p>Wikipedia：<a href="https://zh.wikipedia.org/wiki/%E9%9B%B6%E7%9F%A5%E8%AF%86%E8%AF%81%E6%98%8E">https://zh.wikipedia.org/wiki/%E9%9B%B6%E7%9F%A5%E8%AF%86%E8%AF%81%E6%98%8E</a></p>
