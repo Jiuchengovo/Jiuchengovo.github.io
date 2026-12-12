@@ -1,6 +1,6 @@
 # Lab 1：Web
 
-## Task 1
+## Task 1 {.no-number}
 > Shell 就是 Linux 的命令解释器 可以认为其本身就是一种脚本语言
 
 
@@ -32,7 +32,7 @@
 
 ![](image-9.png)
 
-## Task 2
+## Task 2 {.no-number}
 
 > 需要知道的知识大概就是一些前后端的基础知识，但是我从来没看具体看过前后端的代码所以很痛苦qwq
 > 如果熟练的话感觉这道题很简单捏
@@ -107,7 +107,7 @@ class Handler(socketserver.StreamRequestHandler):
 
 ![](image-10.png)
 
-## Task 3
+## Task 3 {.no-number}
 
 ### 什么是zip_slip?
 - Zip Slip是一种路径穿越漏洞，发生在程序解压 ZIP 文件时，没有对 ZIP 内部条目的文件名做安全检查。
@@ -154,7 +154,7 @@ extra_path = normalized_path(request.form.get("path"))
 
 ![](image-25.png)
 
-## Task 4(这里并不在作业要求范围内，但是ZJU::CTF上有题所以也记录在这里)
+## Task 4(这里并不在作业要求范围内，但是ZJU::CTF上有题所以也记录在这里) {.no-number}
 
 > 课上讲了远程所以我在远程上试了好多时间…… 但是发现可能并不需要
 

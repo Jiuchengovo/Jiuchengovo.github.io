@@ -1,6 +1,6 @@
 # Misc Lab 3
 
-## Task 1：songmingti
+## Task 1：songmingti {.no-number}
 
 ### 背景知识
 
@@ -11,7 +11,7 @@ JPEG 文件以 **SOI (Start of Image)** 标记 `FF D8` 开头，以 **EOI (End o
 
 ### 解题步骤
 
-#### 1. 初步分析
+#### 初步分析 {#1-初步分析}
 
 用 `file` 命令查看文件基本信息：
 
@@ -22,7 +22,7 @@ file "songmingti.jpg"
 
 第一张图片直接打开即可看到 **前半段 flag**。
 
-#### 2. 发现隐藏数据
+#### 发现隐藏数据 {#2-发现隐藏数据}
 
 > 其实直接丢进stegsolve这样的图片分析工具也可以，在这里记录一下python代码写法
 
@@ -41,7 +41,7 @@ print(f"Data after JPEG EOF: {len(after)} bytes")
 
 发现在 `FF D9` 之后还有约 39KB 的额外数据，且开头为 `FF D8`（JPEG 文件头 SOI marker），说明这是一个**完整隐藏的 JPEG 图片**。
 
-#### 3. 提取隐藏图片
+#### 提取隐藏图片 {#3-提取隐藏图片}
 
 ```python
 with open("songmingti (1).jpg", "rb") as f:
@@ -59,13 +59,13 @@ with open("hidden.jpg", "wb") as f:
 
 ![](hidden.jpg)
 
-#### 4. 拼接获得完整 Flag
+#### 拼接获得完整 Flag {#4-拼接获得完整-flag}
 
 将两张图片中的 flag 拼接：`AAA{the_true_fans_fans_nmb_-1s!}`，这样我们就得到了最终的flag
 
 
 
-## Task 2：Find the Spot
+## Task 2：Find the Spot {.no-number}
 
 > 最简单的一集 感动 TwT
 
@@ -79,7 +79,7 @@ flag：flag{520精品集合店_儿童游玩需有家长陪同}
 
 ---
 
-## Task 3：EZStego
+## Task 3：EZStego {.no-number}
 
 > 代码部分有 AI 的帮助
 
@@ -111,7 +111,7 @@ EZStego 由 Romana Machado 设计，是最早的 PNG 调色板隐写算法之一
 
 ### 解题步骤
 
-#### 1. 分析图像
+#### 分析图像 {#1-分析图像}
 
 ```python
 from PIL import Image
@@ -124,7 +124,7 @@ print(img.size)   # (800, 369)
 - 包含 256 色调色板
 - 所有像素数据都是调色板索引（0–255）
 
-#### 2. 按亮度排序调色板
+#### 按亮度排序调色板 {#2-按亮度排序调色板}
 
 ```python
 palette = img.getpalette()
@@ -139,7 +139,7 @@ sorted_by_lum = sorted(colors, key=lambda x: x[1])
 index_to_pos = {orig_idx: pos for pos, (orig_idx, _) in enumerate(sorted_by_lum)}
 ```
 
-#### 3. 提取 LSB 比特
+#### 提取 LSB 比特 {#3-提取-lsb-比特}
 
 ```python
 import numpy as np
@@ -155,7 +155,7 @@ for row in range(pixels.shape[0]):
 
 `800 × 369 = 295,200` 个像素 → `295,200` bit → 最终一共得到 `36,900` 字节的隐藏数据。
 
-#### 4. 转换为字节并提取 Flag
+#### 转换为字节并提取 Flag {#4-转换为字节并提取-flag}
 
 ```python
 data = bytearray()
@@ -213,7 +213,7 @@ for match in re.finditer(r'[A-Z]{3,}\{[^}]+\}', text):
 
 
 
-## Task 4：Time & Power — 侧信道功率分析
+## Task 4：Time & Power — 侧信道功率分析 {.no-number}
 
 > **Flag** : `0ops{power_1s_a11_y0u_n55d}`
 
@@ -244,7 +244,7 @@ for match in re.finditer(r'[A-Z]{3,}\{[^}]+\}', text):
 
 ### 解题步骤
 
-#### 1. 理解数据结构
+#### 理解数据结构 {#1-理解数据结构}
 
 首先加载 `.npz` 文件查看数据结构：
 
@@ -268,7 +268,7 @@ print(data.keys())  # ['input', 'input_id', 'power']
 - 每个位置尝试了 **39** 个候选字符（a-z, 0-9, `_`, `{`, `}`）
 - 39 × 27 = **1053** 条功率轨迹，每条轨迹 **100** 个采样点
 
-#### 2. 攻击方法：单点最大偏离
+#### 攻击方法：单点最大偏离 {#2-攻击方法单点最大偏离}
 
 > 参考了题目简介里提到的那道题的writeup
 
@@ -286,7 +286,7 @@ best_idx = np.argmax(max_abs_diff)              # 偏离最大的轨迹 = 正确
 ```
 
 
-#### 3. 功率轨迹可视化
+#### 功率轨迹可视化 {#3-功率轨迹可视化}
 
 对每个 flag 位置的 39 条功率轨迹进行可视化，可以直观地观察正确字符（红色）在某采样点处的**异常尖峰**：
 

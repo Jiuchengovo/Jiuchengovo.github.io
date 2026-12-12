@@ -3,7 +3,7 @@
 > 可能某些标题含人量不是很足因为我写到这个lab的时候已经没精力排版了 由AI进行markdown的排版 但是未标注AI的地方都是我自己写的
 
 
-## Task 1.1
+## Task 1.1 {.no-number}
 
 > 计算机好神奇……
 > Task 1.1 就是把源代码逐步"翻译"成 CPU 能直接执行的机器指令的过程。
@@ -52,7 +52,7 @@ clang:  C++ → LLVM IR → 汇编 → 机器码 → 可执行文件
 
 ---
 
-## Task 1.2 — 汇编与调试分析
+## Task 1.2 — 汇编与调试分析 {.no-number}
 
 
 逆推 flag 很简单，就按照 C++ 代码一步步逆回去就可以了。
@@ -66,7 +66,7 @@ clang:  C++ → LLVM IR → 汇编 → 机器码 → 可执行文件
 
 ![](rev-image-32.png) *clang main*
 
-#### GCC 的 Lambda 实现
+#### GCC 的 Lambda 实现 {.no-number}
 
 Lambda 被编译为独立的匿名类，并保留了源码中的变量名作为符号名。在 Ghidra 的 Symbol Tree 中搜索 `cmp` 就可以找到 `cmp::operator()` 函数，图片上就是这个函数。
 
@@ -81,7 +81,7 @@ CALL cmp::{lambda}#1::operator()<unsigned char>
 
 可以看出参数通过寄存器传递（`esi`、`edx`、`ecx`、`r8`）。
 
-#### Clang 的 Lambda 实现
+#### Clang 的 Lambda 实现 {.no-number}
 
 Lambda 也会被编译为独立匿名类，但符号名为编译器自动生成的 `$_0`（无意义的序号标识）。Ghidra 中搜索 `$_0` 才可以找到。
 
@@ -98,7 +98,7 @@ CALL $_0::operator()<unsigned char>
 ![](rev-image-34.png) *clang lambda*
 
 
-#### GCC 汇编实现（地址 `0x10233f`）
+#### GCC 汇编实现（地址 `0x10233f`） {.no-number}
 
 ```asm
 LEA  RAX, [RBP-0x7c]
@@ -130,7 +130,7 @@ MOV  RDI, RAX
 CALL std::ranges::iota_view<int,int>::_Iterator::operator++ ; i++
 ```
 
-#### Clang 汇编实现（地址 `0x10231a`）
+#### Clang 汇编实现（地址 `0x10231a`） {.no-number}
 
 ```asm
 LEA  RDI, [RBP-0x84]
@@ -158,7 +158,7 @@ LEA  RDI, [RBP-0x84]
 CALL iota_view::_Iterator::operator++       ; i++
 ```
 
-#### 对比总结
+#### 对比总结 {.no-number}
 
 | 对比维度 | GCC | Clang |
 |---------|-----|-------|
@@ -177,7 +177,7 @@ CALL iota_view::_Iterator::operator++       ; i++
 ![](rev-image-37.png) *clang iota 2*
 
 
-#### 基础操作
+#### 基础操作 {.no-number}
 
 加载程序、查看源码、设置断点：
 
@@ -189,7 +189,7 @@ CALL iota_view::_Iterator::operator++       ; i++
 
 ![](rev-image-40.png)
 
-#### Lambda 函数动态分析
+#### Lambda 函数动态分析 {.no-number}
 
 步入 lambda，查看参数：
 
@@ -199,7 +199,7 @@ CALL iota_view::_Iterator::operator++       ; i++
 
 ![](rev-image-42.png)
 
-#### 常用命令速查
+#### 常用命令速查 {.no-number}
 
 | 命令 | 作用 |
 |------|------|
@@ -218,7 +218,7 @@ CALL iota_view::_Iterator::operator++       ; i++
 
 ---
 
-## Task 2 — rev_more（Go 程序逆向）
+## Task 2 — rev_more（Go 程序逆向） {.no-number}
 
 
 该文件**未剥离符号（not stripped）**，Ghidra 能够直接显示出所有 Go 函数的原始名称。
@@ -334,7 +334,7 @@ Flag 每 8 字节拆成左右两个数 `v0` 和 `v1`，程序用长度为 16 字
 
 ---
 
-## Task 3 — rev_again
+## Task 3 — rev_again {.no-number}
 
 
 将文件放 Ghidra 里，看 Program Trees，发现 `UPX0`、`UPX1`。

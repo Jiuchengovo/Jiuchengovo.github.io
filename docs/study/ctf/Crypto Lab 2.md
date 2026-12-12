@@ -1,6 +1,6 @@
 # Crypto Lab 2
 
-## Task 1 RSA Party
+## Task 1 RSA Party {.no-number}
 
 !!! success "Flag: `ZJUCTF{?!Rs@_MA$TEr!?}`"
 
@@ -32,7 +32,7 @@ $$
 
 其中 $m$ 是明文整数（$0 \leq m < N$），$c$ 是密文。
 
-### 1/6: Fermat Factorization
+### 1/6: Fermat Factorization {.no-number}
 
 **漏洞**：$p$ 和 $q$ 很接近（差距 ≤ 10000）。
 
@@ -53,7 +53,7 @@ def fermat_factor(n):
         a += 1
 ```
 
-### 2/6: Pollard p-1
+### 2/6: Pollard p-1 {.no-number}
 
 **漏洞**：$p-1$ 的所有质因子都很小，≤ 1000，且每个质因子的幂 ≤ $2^{16}$。
 
@@ -75,7 +75,7 @@ def pollard_p1(n, bound=100000):
     return p, n // p
 ```
 
-### 3/6: Common Modulus Attack
+### 3/6: Common Modulus Attack {.no-number}
 
 !!! info "和 Lab 1 的一道题很像（共模攻击！）"
 
@@ -93,7 +93,7 @@ else:
     m = pow(c1, a, n) * pow(modinv(c2, n), -b, n) % n
 ```
 
-### 4/6: Hastad Broadcast
+### 4/6: Hastad Broadcast {.no-number}
 
 **漏洞**：相同明文 $m$ 用 $e=3$ 加密，给出了 3 个不同的模数 $N_1, N_2, N_3$。
 
@@ -108,7 +108,7 @@ M = crt([c1, c2, c3], [n1, n2, n3])
 m = iroot(M, 3)  # 整数三次方根
 ```
 
-### 5/6: Franklin-Reiter Attack
+### 5/6: Franklin-Reiter Attack {.no-number}
 
 **漏洞**：$e=3$，同一个 $N$ 下加密了 $m$ 和 $m + \text{pad}$，且 pad 已知。
 
@@ -137,7 +137,7 @@ constant = (A * A * c1 - B * C) % n
 m = (-constant * modinv(x_coeff, n)) % n
 ```
 
-### 6/6: Wiener's Attack
+### 6/6: Wiener's Attack {.no-number}
 
 **漏洞**：私钥 $d$ 很小（约 200 bits），远小于 $N^{1/4}$。
 
@@ -183,7 +183,7 @@ def wiener(n, e, c):
 
 ---
 
-## Task 2 KillerECC
+## Task 2 KillerECC {.no-number}
 
 !!! success "Flag: `ZJUCTF{eLl1PTiC_6_6_0_was_nOt_fIn3}`"
 
@@ -231,7 +231,7 @@ k = ((N-1 - 1) * pow((s1 - s2) % N, -1, N)) % N
 d = (pow(r, -1, N) * (s1 * k - (N-1))) % N
 ```
 
-## Task 3 EZcopper
+## Task 3 EZcopper {.no-number}
 
 !!! success "Flag: `ZJUCTF{y0u_HavE_l3@rnt_thE_coppER$miTH_m37hod_sO_c13VEr!!!!}`"
 
@@ -312,7 +312,7 @@ m = c1 % p                             # 直接得到明文
 flag = long_to_bytes(m)
 ```
 
-## Task 4 EZDLP
+## Task 4 EZDLP {.no-number}
 
 !!! success "Flag: `ZJUCTF{poHl19_h3L1m@n_al6O!?}`"
 
@@ -377,7 +377,7 @@ key = md5(str(x).encode()).digest()
 flag = AES.new(key, AES.MODE_ECB).decrypt(ct).rstrip(b'\x00')
 ```
 
-## Task 5 EZHNP
+## Task 5 EZHNP {.no-number}
 
 > Bonus 的两道题很大程度的上用了AI（包括代码及原理解释……）已经尽量把自己的理解写进报告了
 
@@ -474,7 +474,7 @@ for row in range(dim):
         sk = ((k0 - b_all[0]) * pow(a_all[0], -1, n)) % n
 ```
 
-## Task 6 Regev
+## Task 6 Regev {.no-number}
 
 !!! success "Flag: `ZJUCTF{LLL_60_brrrr}`"
 
