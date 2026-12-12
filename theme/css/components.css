@@ -1839,3 +1839,10 @@ body.rainbow-active .md-sidebar__inner {
 @media (max-width: 44.984375em) {
   .md-typeset .course-grid { grid-template-columns: 1fr; }
 }
+
+.md-typeset h1 + .article-length {
+  margin: -1.05rem 0 1.2rem;
+  color: var(--md-default-fg-color--light);
+  font-size: .68rem;
+  line-height: 1.5;
+}
