@@ -1821,22 +1821,41 @@ body.rainbow-active .md-sidebar__inner {
 }
 .course-card .course-meta {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: .45rem;
   margin-bottom: .4rem;
   font: 600 .68rem var(--md-code-font-family, monospace);
-  color: var(--md-typeset-a-color);
+  color: var(--course-color);
+}
+.course-meta svg,
+.study-discussion svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .course-meta span {
+  margin-left: auto;
   font: 400 .68rem var(--md-text-font-family, sans-serif);
   color: var(--md-default-fg-color--light);
+}
+.course-grid { --course-color: var(--fgColor-accent); }
+.course-card[data-course="oop"] { --course-color: var(--fgColor-done); }
+.course-card[data-course="ads"] { --course-color: var(--fgColor-success); }
+.course-card[data-course="computer-systems"] { --course-color: var(--fgColor-attention); }
+[data-md-color-scheme="default"] .course-meta {
+  color: color-mix(in srgb, var(--course-color) 72%, #171512);
 }
 .md-typeset .course-card strong {
   color: var(--md-default-fg-color);
   font-size: .9rem;
 }
 .md-typeset a.course-card:is(:hover, :focus-visible) {
-  border-color: var(--md-typeset-a-color);
+  border-color: var(--course-color);
+  background: color-mix(in srgb, var(--course-color) 6%, var(--home-panel));
   box-shadow: var(--shadow-sm);
 }
 .md-typeset a.course-card:focus-visible {
@@ -1845,6 +1864,38 @@ body.rainbow-active .md-sidebar__inner {
 }
 @media (max-width: 44.984375em) {
   .md-typeset .course-grid { grid-template-columns: 1fr; }
+}
+
+/* The directory discussion is separate from numbered article sections. */
+.site-comments:has(> .study-discussion) {
+  margin-top: 1.35rem;
+  padding: clamp(.7rem, 2vw, 1.1rem);
+  border: 1px solid var(--home-border);
+  border-radius: var(--radius-lg);
+  background: var(--home-panel);
+}
+.study-discussion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: .9rem;
+}
+.md-typeset .study-discussion h2 {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: .95rem;
+}
+.study-discussion svg { color: var(--md-typeset-a-color); }
+.study-discussion a { font-size: .68rem; }
+.md-typeset .study-discussion ~ .site-comments__status {
+  margin: 0;
+  font-size: .72rem;
 }
 
 .md-typeset h1 + .article-length {
