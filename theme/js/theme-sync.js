@@ -26,6 +26,7 @@
   /** 读取材料主题写入 localStorage 的 palette。 */
   function readSavedPalette() {
     try {
+      if (typeof __md_get === "function") return __md_get(STORAGE_KEY);
       var raw = localStorage.getItem(STORAGE_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch (e) {
@@ -51,8 +52,8 @@
       }
     }
 
-    // 3) 最终回退到系统偏好
-    return matchMedia("(prefers-color-scheme: dark)").matches ? "slate" : "default";
+    // 3) 首次访问使用浅色主题
+    return "default";
   }
 
   function currentMode() {

@@ -53,7 +53,7 @@
     
       <link rel="stylesheet" href="../../theme/css/main.css?v=099888ca5b7e">
     
-      <link rel="stylesheet" href="../../theme/css/components.css?v=6728cfc285d6">
+      <link rel="stylesheet" href="../../theme/css/components.css?v=770715f5a904">
     
       <link rel="stylesheet" href="../../theme/css/warm-light.css?v=8ae55753f881">
     
@@ -74,9 +74,14 @@
         if (saved && saved.color && saved.color.scheme) {
           // 尊重用户已保存的选择
           scheme = saved.color.scheme;
+          // Material also stores the selected radio index. Keep older choices after reordering.
+          var index = scheme === "slate" ? 1 : 0;
+          if (saved.index !== index) {
+            saved.index = index;
+            __md_set("__palette", saved);
+          }
         } else {
-          // 站点默认深色
-          scheme = "slate";
+          scheme = "default";
         }
         document.documentElement.setAttribute("data-md-color-scheme", scheme);
         var hljsTheme = document.createElement("link");
@@ -120,7 +125,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -174,20 +179,20 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
     
-      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_1">
     
-      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
       </label>
     
   
@@ -1930,7 +1935,9 @@
 
 
 <section class="site-comments" aria-labelledby="site-comments-title">
+  
   <h2 id="site-comments-title">评论</h2>
+  
   <div class="giscus"
        data-repo="Jiuchengovo/Jiuchengovo.github.io"
        data-repo-id="R_kgDOSUBROw"
@@ -2035,7 +2042,7 @@
     
       <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
       
-        <script src="../../theme/js/theme-sync.js?v=c24e4e6b78f0"></script>
+        <script src="../../theme/js/theme-sync.js?v=353ae7efeb08"></script>
       
         <script src="../../theme/js/mathjax.js?v=0bc1c4b67faf"></script>
       
@@ -2059,7 +2066,7 @@
       
         <script src="../../theme/js/site-github.js?v=9e513e7475b7"></script>
       
-        <script src="../../theme/js/site-comments.js?v=79721cc3f863"></script>
+        <script src="../../theme/js/site-comments.js?v=45b9d1b1665e"></script>
       
     
   </body>
