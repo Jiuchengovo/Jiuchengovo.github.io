@@ -24,3 +24,5 @@
     <span>处理器数据通路、流水线与分支预测</span>
   </a>
 </div>
+
+<p class="course-byline" lang="en">By ZJU Yuming Peng</p>
