@@ -1800,6 +1800,13 @@ body.rainbow-active .md-sidebar__inner {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .8rem;
 }
+.md-typeset .course-byline {
+  margin: .9rem 0 0;
+  text-align: right;
+  color: var(--md-default-fg-color--light);
+  font-size: .68rem;
+  letter-spacing: .035em;
+}
 .md-typeset a.course-card {
   display: flex;
   flex-direction: column;
