@@ -12,9 +12,14 @@
         if (saved && saved.color && saved.color.scheme) {
           // 尊重用户已保存的选择
           scheme = saved.color.scheme;
+          // Material also stores the selected radio index. Keep older choices after reordering.
+          var index = scheme === "slate" ? 1 : 0;
+          if (saved.index !== index) {
+            saved.index = index;
+            __md_set("__palette", saved);
+          }
         } else {
-          // 站点默认深色
-          scheme = "slate";
+          scheme = "default";
         }
         document.documentElement.setAttribute("data-md-color-scheme", scheme);
         var hljsTheme = document.createElement("link");
