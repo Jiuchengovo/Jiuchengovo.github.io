@@ -31,7 +31,7 @@
     // A separate discussion for each URL, including after instant navigation.
     script.setAttribute("data-mapping", "pathname");
     script.setAttribute("data-strict", "1");
-    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-reactions-enabled", root.querySelector(".study-discussion") ? "0" : "1");
     script.setAttribute("data-emit-metadata", "0");
     script.setAttribute("data-input-position", "top");
     script.setAttribute("data-theme", theme());
