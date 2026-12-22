@@ -134,6 +134,9 @@ nav:
           - Lec 2 对象生命周期: study/oop/object-lifetime.md
           - Lec 3 继承: study/oop/inheritance.md
           - Lec 4 多态: study/oop/polymorphism.md
+          - Lec 5 运算符重载与类型转换: study/oop/operator-overloading.md
+          - Lec 6 模板与泛型编程: study/oop/templates.md
+          - Lec 7 异常处理与资源管理: study/oop/exception-handling.md
       - 高级数据结构与算法分析:
           - ADS 目录: study/ads/index.md
           - Lec 11 近似算法: study/ads/approximation.md
