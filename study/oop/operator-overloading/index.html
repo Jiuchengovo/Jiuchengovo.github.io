@@ -1,0 +1,3561 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="久诚的个人网站，收录浙江大学计算机课程笔记、CTF 实验报告、学习工具与随笔。">
+      
+      
+        <meta name="author" content="Jiucheng">
+      
+      
+        <link rel="canonical" href="https://jiuchengovo.github.io/study/oop/operator-overloading/">
+      
+      
+        <link rel="prev" href="../polymorphism/">
+      
+      
+        <link rel="next" href="../templates/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../theme/assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Lec 5 运算符重载与类型转换 - Jiucheng's Site</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../theme/css/variables.css?v=9f9b41943f15">
+    
+      <link rel="stylesheet" href="../../../theme/css/main.css?v=099888ca5b7e">
+    
+      <link rel="stylesheet" href="../../../theme/css/components.css?v=770715f5a904">
+    
+      <link rel="stylesheet" href="../../../theme/css/warm-light.css?v=8ae55753f881">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <link rel="preload" as="style" href="/theme/css/github.min.css">
+  <link rel="preload" as="style" href="/theme/css/github-dark.min.css">
+  <script>
+    (function () {
+      try {
+        var saved = (typeof __md_get === "function") ? __md_get("__palette") : null;
+        var scheme;
+        if (saved && saved.color && saved.color.scheme) {
+          // 尊重用户已保存的选择
+          scheme = saved.color.scheme;
+          // Material also stores the selected radio index. Keep older choices after reordering.
+          var index = scheme === "slate" ? 1 : 0;
+          if (saved.index !== index) {
+            saved.index = index;
+            __md_set("__palette", saved);
+          }
+        } else {
+          scheme = "default";
+        }
+        document.documentElement.setAttribute("data-md-color-scheme", scheme);
+        var hljsTheme = document.createElement("link");
+        hljsTheme.id = "hljs-theme";
+        hljsTheme.rel = "stylesheet";
+        hljsTheme.href = scheme === "slate"
+          ? "/theme/css/github-dark.min.css"
+          : "/theme/css/github.min.css";
+        document.head.appendChild(hljsTheme);
+        var attach = function () {
+          document.body.setAttribute("data-md-color-scheme", scheme);
+          new MutationObserver(function () {
+            var s = document.body.getAttribute("data-md-color-scheme");
+            if (s) document.documentElement.setAttribute("data-md-color-scheme", s);
+          }).observe(document.body, {
+            attributes: true,
+            attributeFilter: ["data-md-color-scheme"],
+          });
+        };
+        if (document.body) {
+          attach();
+        } else {
+          new MutationObserver(function (_, obs) {
+            if (document.body) {
+              attach();
+              obs.disconnect();
+            }
+          }).observe(document.documentElement, { childList: true });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lec-5-运算符重载与类型转换" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-header__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
+      <!-- Jiucheng 字体图标 Logo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
+  <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
+</svg>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lec 5 运算符重载与类型转换
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换至深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换至浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换至浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Jiuchengovo.github.io
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  学习
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../tools/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  工具
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../diaries/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  随笔
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Jiucheng&#39;s Site" class="md-nav__button md-logo" aria-label="Jiucheng's Site" data-md-component="logo">
+      <!-- Jiucheng 字体图标 Logo -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" class="bf-logo" role="img" aria-label="Jiucheng">
+  <text x="0" y="36" class="bf-logo__text">Jiucheng</text>
+</svg>
+    </a>
+    Jiucheng's Site
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Jiuchengovo.github.io
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ctf/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CTF 夺旗赛
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CTF 夺旗赛
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%200/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Lab%201%EF%BC%9AWeb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Web_Lab1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web基础知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Pwn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pwn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Lab%201%20Misc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/rev%20lab%201/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reverse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Misc%20Lab%202/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2_5" id="__nav_2_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab 3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Crypto%20Lab%203/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ctf/Misc%20Lab%203/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 面向对象程序设计
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ 面向对象程序设计
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../classes-and-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 1 类与对象
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../object-lifetime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 2 对象生命周期
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 3 继承
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polymorphism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 4 多态
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 5 运算符重载与类型转换
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 5 运算符重载与类型转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#运算符重载基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运算符重载基础
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="运算符重载基础">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#运算符重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运算符重载
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#返回对象还是引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        返回对象还是引用？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#运算符重载的判断与限制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运算符重载的判断与限制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常见运算符能否重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见运算符能否重载
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#成员函数与非成员函数重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成员函数与非成员函数重载
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="成员函数与非成员函数重载">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#两种重载方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两种重载方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#什么时候使用非成员函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么时候使用非成员函数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#流插入与流提取运算符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流插入与流提取运算符
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常用运算符实现方式总结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常用运算符实现方式总结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#算术比较与复合赋值运算符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        算术、比较与复合赋值运算符
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="算术、比较与复合赋值运算符">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#普通算术与复合赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        普通算术与复合赋值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#比较运算符的重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        比较运算符的重载
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#前置与后置自增自减" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置与后置自增、自减
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="前置与后置自增、自减">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#前置与后置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置与后置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#嵌套实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        嵌套实现
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#下标函数调用解引用与箭头运算符重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下标、函数调用、解引用与箭头运算符重载
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="下标、函数调用、解引用与箭头运算符重载">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#下标运算符-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下标运算符 operator[]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#函数调用运算符operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        函数调用运算符operator()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#解引用运算符operator--箭头运算符operator-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        解引用运算符operator* &amp; 箭头运算符operator-&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#类型转换函数与-explicit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        类型转换函数与 explicit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="类型转换函数与 explicit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c-中的两个类型转换方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ 中的两个类型转换方向
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C++ 中的两个类型转换方向">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#转换构造函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转换构造函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#类型转换函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        类型转换函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        explicit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="explicit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#修饰构造函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修饰构造函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#修饰类型转换函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修饰类型转换函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../templates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 6 模板与泛型编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exception-handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 7 异常处理与资源管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../ads/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    高级数据结构与算法分析
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    高级数据结构与算法分析
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ads/approximation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 11 近似算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ads/local-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 12 局部搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ads/randomized-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 13 随机算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ads/parallel-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 14 并行算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../computer-systems/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机系统原理
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_5" id="__nav_2_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机系统原理
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../computer-systems/processor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lec 4 处理器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../tools/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工具
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/ads-visualization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADS 算法可视化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/sports-check-in/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    科技打卡
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../diaries/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    随笔
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    随笔
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../diaries/nansanhuan-east-road/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    《南三环东路》
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#运算符重载基础" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运算符重载基础
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="运算符重载基础">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#运算符重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运算符重载
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#返回对象还是引用" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        返回对象还是引用？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#运算符重载的判断与限制" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运算符重载的判断与限制
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常见运算符能否重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见运算符能否重载
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#成员函数与非成员函数重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        成员函数与非成员函数重载
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="成员函数与非成员函数重载">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#两种重载方式" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        两种重载方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#什么时候使用非成员函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        什么时候使用非成员函数？
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#流插入与流提取运算符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流插入与流提取运算符
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#常用运算符实现方式总结" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常用运算符实现方式总结
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#算术比较与复合赋值运算符" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        算术、比较与复合赋值运算符
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="算术、比较与复合赋值运算符">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#普通算术与复合赋值" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        普通算术与复合赋值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#比较运算符的重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        比较运算符的重载
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#前置与后置自增自减" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置与后置自增、自减
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="前置与后置自增、自减">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#前置与后置" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置与后置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#嵌套实现" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        嵌套实现
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#下标函数调用解引用与箭头运算符重载" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下标、函数调用、解引用与箭头运算符重载
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="下标、函数调用、解引用与箭头运算符重载">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#下标运算符-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下标运算符 operator[]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#函数调用运算符operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        函数调用运算符operator()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#解引用运算符operator--箭头运算符operator-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        解引用运算符operator* &amp; 箭头运算符operator-&gt;
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#类型转换函数与-explicit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        类型转换函数与 explicit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="类型转换函数与 explicit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c-中的两个类型转换方向" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++ 中的两个类型转换方向
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="C++ 中的两个类型转换方向">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#转换构造函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        转换构造函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#类型转换函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        类型转换函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#explicit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        explicit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="explicit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#修饰构造函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修饰构造函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#修饰类型转换函数" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修饰类型转换函数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+    <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io/edit/master/docs/study/oop/operator-overloading.md" title="编辑此页" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+
+
+
+<h1 id="lec-5-运算符重载与类型转换">Lec 5 运算符重载与类型转换<a class="headerlink" href="#lec-5-运算符重载与类型转换" title="Permanent link">&para;</a></h1><div class="article-length">约 1,965 字</div>
+<h2 id="运算符重载基础">运算符重载基础<a class="headerlink" href="#运算符重载基础" title="Permanent link">&para;</a></h2>
+<h3 id="运算符重载">运算符重载<a class="headerlink" href="#运算符重载" title="Permanent link">&para;</a></h3>
+<p>假设我们定义一个二维向量类，我们希望能够像普通整数一样进行加法，但是编译器并不知道两个 Vec2 对象相加是什么意思，因此，我们需要自己定义 + 的行为：</p>
+<pre class="highlight"><code class="language-cpp">class Vec2 {
+private:
+    int x, y;
+
+public:
+    Vec2(int x, int y) : x(x), y(y) {}
+
+    Vec2 operator+(const Vec2&amp; other) const {
+        return Vec2(x + other.x, y + other.y);
+    }
+};</code></pre>
+<p>运算符重载本质上就是一种特殊的函数调用语法。以刚才的代码为例，它有以下的组成部分：</p>
+<table>
+<thead>
+<tr>
+<th>组成部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vec2</code></td>
+<td>返回值类型</td>
+</tr>
+<tr>
+<td><code>operator+</code></td>
+<td>函数名</td>
+</tr>
+<tr>
+<td><code>const Vec2&amp; other</code></td>
+<td>右操作数</td>
+</tr>
+<tr>
+<td>末尾的 <code>const</code></td>
+<td>本例中保证左操作数的成员 <code>x</code>、<code>y</code> 不被修改</td>
+</tr>
+<tr>
+<td><code>return Vec2(...)</code></td>
+<td>创建并返回结果对象</td>
+</tr>
+</tbody>
+</table>
+<p>当执行 a + b 时：</p>
+<ul>
+<li>左操作数 a 对应 *this。</li>
+<li>右操作数 b 对应 other。</li>
+<li>返回值是一个新的 Vec2 对象。
+注意，虽然 + 是二元运算符，但成员函数形式只需要一个显式参数，因为另一个操作数通过 this 传入。</li>
+</ul>
+<h3 id="返回对象还是引用">返回对象还是引用？<a class="headerlink" href="#返回对象还是引用" title="Permanent link">&para;</a></h3>
+<p>可以看以下两个例子:</p>
+<pre class="highlight"><code class="language-cpp">Vec2 operator+(const Vec2&amp; other) const {
+    return Vec2(x + other.x, y + other.y);
+}</code></pre>
+<p>应该按值返回，因为它创建了一个新的结果对象。</p>
+<pre class="highlight"><code class="language-cpp">Vec2&amp; operator+=(const Vec2&amp; other) {
+    x += other.x;
+    y += other.y;
+    return *this;
+}</code></pre>
+<p>对于复合赋值，通常按引用返回，因为它修改的是自身对象，这和拷贝赋值运算符 <code>operator=</code> 是一样的。</p>
+<h3 id="运算符重载的判断与限制">运算符重载的判断与限制<a class="headerlink" href="#运算符重载的判断与限制" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>正误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可以改变运算符的优先级</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>可以改变运算符的结合性</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>可以改变运算符的操作数数量</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>可以创造新的运算符</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>可以改变两个内置类型之间原有的运算规则</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>同一个运算符可以有多个重载版本</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>运算符重载函数可以是虚函数（适用的成员函数形式）</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>例如，你不能定义一种新的运算符 ** 表示乘方，也不能让 + 的优先级高于 *。对于我们常见的普通运算符重载，至少有一个操作数必须是类类型或枚举类型。</p>
+<h3 id="常见运算符能否重载">常见运算符能否重载<a class="headerlink" href="#常见运算符能否重载" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>含义</th>
+<th>能否重载</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>成员访问</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>.*</code></td>
+<td>成员指针访问</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>::</code></td>
+<td>作用域限定</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>?:</code></td>
+<td>条件运算符</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>sizeof</code></td>
+<td>获取大小</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><code>-&gt;</code></td>
+<td>箭头运算符</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>下标运算符</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>函数调用运算符</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p>尤其注意 <code>.</code> 和 <code>-&gt;</code>，前者不能重载，后者可以。此外，重载了 + 并不意味着编译器会自动帮你实现 +=。类似地，重载 * 也不会自动产生 /。</p>
+<h2 id="成员函数与非成员函数重载">成员函数与非成员函数重载<a class="headerlink" href="#成员函数与非成员函数重载" title="Permanent link">&para;</a></h2>
+<p>什么时候应该把运算符重载写成成员函数，什么时候应该写成非成员函数呢？</p>
+<h3 id="两种重载方式">两种重载方式<a class="headerlink" href="#两种重载方式" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-cpp">// 成员函数重载
+class Vec2 {
+private:
+    int x, y;
+
+public:
+    Vec2(int x, int y) : x(x), y(y) {}
+
+    Vec2 operator+(const Vec2&amp; b) const {
+        return Vec2(x + b.x, y + b.y);
+    }
+};</code></pre>
+<pre class="highlight"><code class="language-cpp">// 友元非成员函数重载
+class Vec2 {
+private:
+    int x, y;
+
+public:
+    Vec2(int x, int y) : x(x), y(y) {}
+
+    friend Vec2 operator+(const Vec2&amp; a,
+                          const Vec2&amp; b) {
+        return Vec2(a.x + b.x, a.y + b.y);
+    }
+};</code></pre>
+<p>这两种实现都支持<code>Vec2 c = a + b</code>，但内部的调用方式不一样</p>
+<p><img alt="成员函数重载与友元非成员函数重载的调用方式" decoding="async" loading="lazy" src="../images/image-11.png" /></p>
+<h3 id="什么时候使用非成员函数">什么时候使用非成员函数？<a class="headerlink" href="#什么时候使用非成员函数" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-cpp">class Number {
+private:
+    int value;
+
+public:
+    Number(int n) : value(n) {}
+
+    Number operator+(const Number&amp; b) const {
+        return Number(value + b.value);
+    }
+};</code></pre>
+<p>在这个例子中，由于构造函数没有加 explicit，所以允许从 int 隐式转换为 Number。</p>
+<pre class="highlight"><code class="language-cpp">Number a(10);
+
+Number b = a + 5;  // 合法
+// Number c = 5 + a;  // ❌ 编译错误</code></pre>
+<p>为什么加法交换顺序就不行了？因为成员函数形式的 operator+ 需要通过左操作数调用。在 <code>a.operator+(5)</code> 中，右操作数 5 可以隐式转换为 Number，但反过来显然不行，因为<code>int</code>没有这样的操作函数！</p>
+<p>如果改为友元非成员函数，那么两种写法都合法，这是因为两个操作数现在都是显式参数，都可以进行隐式类型转换。因此，对于 +、-、== 等希望左右操作数具有对称地位的运算符，经常采用非成员函数实现。</p>
+<h3 id="流插入与流提取运算符">流插入与流提取运算符<a class="headerlink" href="#流插入与流提取运算符" title="Permanent link">&para;</a></h3>
+<p>要支持 <code>cout &lt;&lt; a</code>，通常将 <code>operator&lt;&lt;</code> 写成非成员函数，因为左操作数是输出流。如果把它写成 Vec2 的成员函数，左操作数就会是 Vec2 对象。访问私有数据时可以把非成员函数声明为友元。</p>
+<pre class="highlight"><code class="language-cpp">class Vec2 {
+private:
+    int x, y;
+
+public:
+    Vec2(int x, int y) : x(x), y(y) {}
+
+    // 通常返回 ostream&amp;，以支持连续输出
+    friend ostream&amp; operator&lt;&lt;(ostream&amp; out,
+                              const Vec2&amp; a) {
+        out &lt;&lt; "(" &lt;&lt; a.x &lt;&lt; ", "
+            &lt;&lt; a.y &lt;&lt; ")";
+        return out;
+    }
+};</code></pre>
+<p>两个经典的重载如下：</p>
+<pre class="highlight"><code class="language-cpp">friend ostream&amp; operator&lt;&lt;(ostream&amp; out, const Vec2&amp; a);
+// 最后要写 return out
+friend istream&amp; operator&gt;&gt;(istream&amp; in, Vec2&amp; a);
+// 最后要写 return in</code></pre>
+<h3 id="常用运算符实现方式总结">常用运算符实现方式总结<a class="headerlink" href="#常用运算符实现方式总结" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>运算符</th>
+<th>推荐实现方式</th>
+<th>常用返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code>、<code>-</code>、<code>*</code>、<code>/</code></td>
+<td>非成员或成员</td>
+<td>对象</td>
+</tr>
+<tr>
+<td><code>==</code>、<code>!=</code></td>
+<td>非成员或成员</td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>+=</code>、<code>-=</code></td>
+<td>成员</td>
+<td>对象引用</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>必须是成员</td>
+<td>对象引用</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>必须是成员</td>
+<td>元素引用等</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code>（输出流）</td>
+<td>非成员，常用 <code>friend</code></td>
+<td><code>ostream&amp;</code></td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code>（输入流）</td>
+<td>非成员，常用 <code>friend</code></td>
+<td><code>istream&amp;</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="算术比较与复合赋值运算符">算术、比较与复合赋值运算符<a class="headerlink" href="#算术比较与复合赋值运算符" title="Permanent link">&para;</a></h2>
+<h3 id="普通算术与复合赋值">普通算术与复合赋值<a class="headerlink" href="#普通算术与复合赋值" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-cpp">class Number {
+private:
+    int value;
+public:
+    Number(int n) : value(n) {}
+
+    Number operator+(const Number&amp; b) const {
+        return Number(value + b.value);
+    }
+
+    Number&amp; operator+=(const Number&amp; b) {
+        value += b.value;
+        return *this;
+    }
+};</code></pre>
+<p>两者最大的区别是是否修改原对象。普通加法不需要修改左操作数，成员函数通常加末尾 <code>const</code>。复合赋值需要修改左操作数，因此这里不能加末尾 <code>const</code>。</p>
+<p><code>+=</code> 通常返回自身的引用，这样可以像内置赋值运算符一样连续操作（如 <code>a += b += c</code>）。运算符右结合的规则由 C++ 语法规定。所以对于 =、+=、-=、*= 等运算符，通常采用以下结构：</p>
+<pre class="highlight"><code class="language-cpp">Number&amp; operator+=(const Number&amp; other) {
+    // 修改自身数据
+    return *this;
+}</code></pre>
+<h3 id="比较运算符的重载">比较运算符的重载<a class="headerlink" href="#比较运算符的重载" title="Permanent link">&para;</a></h3>
+<p>比较运算符一般返回 bool，并且不修改参与比较的对象。</p>
+<pre class="highlight"><code class="language-cpp">bool operator==(const Number&amp; b) const {
+    return value == b.value;
+}
+
+bool operator&lt;(const Number&amp; b) const {
+    return value &lt; b.value;
+}</code></pre>
+<p>也可以写成友元函数：</p>
+<pre class="highlight"><code class="language-cpp">friend bool operator==(const Number&amp; a,
+                       const Number&amp; b) {
+    return a.value == b.value;
+}</code></pre>
+<p>也可以利用已有运算符实现其他比较，这里就不展开了</p>
+<h2 id="前置与后置自增自减">前置与后置自增、自减<a class="headerlink" href="#前置与后置自增自减" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>我们以 ++ 为例，--的原理是一样的</p>
+</blockquote>
+<h3 id="前置与后置">前置与后置<a class="headerlink" href="#前置与后置" title="Permanent link">&para;</a></h3>
+<pre class="highlight"><code class="language-cpp">class Counter {
+private:
+    int value;
+public:
+    Counter(int n = 0) : value(n) {}
+    // 前置++
+    Counter&amp; operator++(){
+        ++value;
+        return *this;
+    }
+    // 后置++，C++规定后置自增重载函数需要额外添加一个 int 占位参数
+    Counter operator++(int){
+        Counter temp = *this;
+        ++value;
+        // 按值返回自增前的副本，避免返回局部对象的引用
+        return temp;
+    }
+};</code></pre>
+<p>当我们执行<code>Counter b = a++</code>时，相当于执行<code>Counter b = a.operator++(0)</code>。这个 int 参数只是用来区分前置与后置，通常连参数名都不需要写。</p>
+<h3 id="嵌套实现">嵌套实现<a class="headerlink" href="#嵌套实现" title="Permanent link">&para;</a></h3>
+<p>我们还可以通过前置 ++ 实现后置 ++，这样就只需要维护一份自增逻辑。</p>
+<pre class="highlight"><code class="language-cpp">Counter&amp; operator++(){
+    value++;
+    return *this;
+}
+Counter operator++(int){
+    Counter temp = *this;
+    ++(*this);
+    return temp;
+}</code></pre>
+<p>由于后置自增通常需要额外保存旧对象，所以对于较复杂的类，当我们无需旧值时，一般优先使用前置自增。</p>
+<h2 id="下标函数调用解引用与箭头运算符重载">下标、函数调用、解引用与箭头运算符重载<a class="headerlink" href="#下标函数调用解引用与箭头运算符重载" title="Permanent link">&para;</a></h2>
+<h3 id="下标运算符-operator">下标运算符 <code>operator[]</code><a class="headerlink" href="#下标运算符-operator" title="Permanent link">&para;</a></h3>
+<p>设计一个数组类<code>Array</code></p>
+<pre class="highlight"><code class="language-cpp">class Array{
+private:
+    int data[5]{};
+
+public:
+    int&amp; operator[](int index){
+        return data[index];
+    }
+};</code></pre>
+<p>这样，当我们使用<code>a[0]</code>时，本质上是使用<code>a.operator[](0)</code>。返回<code>int&amp;</code>是为了能通过<code>a[0] = 100</code>的形式对原数组进行赋值，如果是 int 就只能返回元素的值而不能对其赋值。</p>
+<p>如果我们不希望支持修改，可以提供一个新的支持<code>const</code>对象的版本</p>
+<pre class="highlight"><code class="language-cpp">const int&amp; operator[](int index) const{
+    return data[index];
+}</code></pre>
+<h3 id="函数调用运算符operator">函数调用运算符<code>operator()</code><a class="headerlink" href="#函数调用运算符operator" title="Permanent link">&para;</a></h3>
+<p>它可以让一个对象像函数一样被调用。</p>
+<pre class="highlight"><code class="language-cpp">class Multiply{
+private:
+    int factor;
+public:
+    Multiply(int n) : factor(n) {}
+
+    int operator()(int x) const{
+        return factor * x;
+    }
+};
+
+// Usage（在 main 中）
+Multiply twice(2);
+Multiply triple(3);
+cout &lt;&lt; twice(5) &lt;&lt; endl;
+cout &lt;&lt; triple(5) &lt;&lt; endl;
+// Output: 10, 15</code></pre>
+<p>这种能够像函数一样调用的对象称为函数对象（Function Object / Functor）。</p>
+<h3 id="解引用运算符operator--箭头运算符operator-">解引用运算符<code>operator*</code> &amp; 箭头运算符<code>operator-&gt;</code><a class="headerlink" href="#解引用运算符operator--箭头运算符operator-" title="Permanent link">&para;</a></h3>
+<p>我们希望设计一个包装指针的类。</p>
+<pre class="highlight"><code class="language-cpp">class NumberPtr{
+private:
+    int *ptr;
+public:
+    NumberPtr(int* p) : ptr(p) {}
+
+    int&amp; operator*(){
+        return *ptr;
+    }
+};</code></pre>
+<p>使用时<code>*p = 20</code>等价为<code>p.operator*() = 20</code>。</p>
+<p>那如果包装的是一个类对象的指针呢？</p>
+<pre class="highlight"><code class="language-cpp">class Gear {
+public:
+    int power;
+
+    void show() {
+        cout &lt;&lt; power &lt;&lt; endl;
+    }
+};
+
+class GearPtr {
+private:
+    Gear* ptr;
+
+public:
+    GearPtr(Gear* p) : ptr(p) {}
+
+    Gear&amp; operator*() {
+        return *ptr;
+    }
+    Gear* operator-&gt;() {
+        return ptr;
+    }
+};
+
+// Usage
+Gear g;
+g.power = 100;
+GearPtr p(&amp;g);
+
+// 下面两种写法是等价的
+p-&gt;show();
+(*p).show();</code></pre>
+<h2 id="类型转换函数与-explicit">类型转换函数与 explicit<a class="headerlink" href="#类型转换函数与-explicit" title="Permanent link">&para;</a></h2>
+<h3 id="c-中的两个类型转换方向">C++ 中的两个类型转换方向<a class="headerlink" href="#c-中的两个类型转换方向" title="Permanent link">&para;</a></h3>
+<h4 id="转换构造函数">转换构造函数<a class="headerlink" href="#转换构造函数" title="Permanent link">&para;</a></h4>
+<p>把其他类型转换为自己的类类型。</p>
+<pre class="highlight"><code class="language-cpp">class Number{
+private:
+    int value;
+
+public:
+    Number(int x) : value(x) {}
+};
+
+// Correct Usage
+Number a(10);
+Number b = 20; // 编译器允许把 int 隐式转换为 Number，并利用构造函数完成初始化；
+Number c = Number(30);</code></pre>
+<h4 id="类型转换函数">类型转换函数<a class="headerlink" href="#类型转换函数" title="Permanent link">&para;</a></h4>
+<p>把自己的类类型转换为其他类型。</p>
+<pre class="highlight"><code class="language-cpp">class Number{
+private:
+    int value;
+public:
+    Number(int x) : value(x) {}
+    // 不需要返回类型！
+    operator int() const{
+        return value;
+    }
+};
+
+// Usage
+Number a(10);
+int x = a;
+cout &lt;&lt; x &lt;&lt; endl;</code></pre>
+<h3 id="explicit">explicit<a class="headerlink" href="#explicit" title="Permanent link">&para;</a></h3>
+<p>explicit 的核心作用就是限制隐式类型转换。</p>
+<h4 id="修饰构造函数">修饰构造函数<a class="headerlink" href="#修饰构造函数" title="Permanent link">&para;</a></h4>
+<p><code>explicit Number(int x) : value(x) {}</code></p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>是否合法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Number a(10);</code></td>
+<td>合法</td>
+</tr>
+<tr>
+<td><code>Number a{10};</code></td>
+<td>合法</td>
+</tr>
+<tr>
+<td><code>Number a = 10;</code></td>
+<td>不合法</td>
+</tr>
+<tr>
+<td><code>Number a = Number(10);</code></td>
+<td>合法</td>
+</tr>
+<tr>
+<td><code>static_cast&lt;Number&gt;(10)</code></td>
+<td>合法</td>
+</tr>
+</tbody>
+</table>
+<h4 id="修饰类型转换函数">修饰类型转换函数<a class="headerlink" href="#修饰类型转换函数" title="Permanent link">&para;</a></h4>
+<pre class="highlight"><code class="language-cpp">explicit operator int() const {
+    return value;
+}</code></pre>
+<p>假设已有 <code>Number a(10);</code>。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>是否合法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int x = a;</code></td>
+<td>不合法</td>
+</tr>
+<tr>
+<td><code>int x(a);</code></td>
+<td>合法</td>
+</tr>
+<tr>
+<td><code>int x = static_cast&lt;int&gt;(a);</code></td>
+<td>合法</td>
+</tr>
+</tbody>
+</table>
+<p>通常需要通过直接初始化或显式转换来使用 <code>explicit</code> 声明的转换。<code>explicit operator bool()</code> 还有一个常见用途，它可以用于 <code>if (obj)</code> 等需要布尔值的上下文。</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">要点</p>
+<ol>
+<li><code>operator[]</code> 的普通版本返回 <code>int&amp;</code>，可以修改元素，const 版本返回 <code>const int&amp;</code>。</li>
+<li><code>operator+=</code> 修改自身并返回 <code>*this</code> 的引用，<code>operator+</code> 先复制左操作数再累加，按值返回结果。若要支持 const 左操作数，成员 <code>operator+</code> 还可加末尾 <code>const</code>。</li>
+<li>复合赋值 <code>c += b += Score(1)</code> 先更新 <code>b</code>，再把更新后的 <code>b</code> 加到 <code>c</code>。后置自增保存副本，再修改原对象。</li>
+<li>输出流重载返回 <code>ostream&amp;</code>，<code>explicit operator int()</code> 需要显式转换，例如 <code>static_cast&lt;int&gt;(c)</code>。</li>
+</ol>
+</div>
+<p><code>Lec5_practice7.cpp</code></p>
+<pre class="highlight"><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+
+class Score {
+private:
+    int data[3];
+
+public:
+    // TODO 1: 构造函数
+    explicit Score(int n){
+        for(int i = 0; i &lt; 3; i++){
+            data[i] = n;
+        }
+    }
+
+    // TODO 2: 普通 operator[]
+    int&amp; operator[](int index){
+        return data[index];
+    }
+
+    // TODO 3: const operator[]
+    const int&amp; operator[](int index) const{
+        return data[index];
+    }
+
+    // TODO 4: operator+=
+    Score&amp; operator+=(const Score&amp; other){
+        for(int i = 0; i &lt; 3; ++i){
+            data[i] += other.data[i];
+        }
+        return *this;
+    }
+
+    // TODO 5: operator+
+    Score operator+(const Score&amp; other){
+        // 注意你 temp 要初始化成什么东西！
+        Score temp = *this;
+        temp += other;
+        return temp;
+    }
+
+    // TODO 6: operator&lt;&lt;
+    friend ostream&amp; operator&lt;&lt;(ostream &amp;out, const Score&amp; a){
+        out &lt;&lt; "(" &lt;&lt; a.data[0] &lt;&lt; ", " &lt;&lt; a.data[1] &lt;&lt; ", " &lt;&lt; a.data[2] &lt;&lt; ")";
+        return out;
+    }
+
+    // TODO 7: 类型转换函数
+    explicit operator int() const{
+        return data[0] + data[1] + data[2];
+    }
+
+    // TODO 8: 后置 operator++
+    // 后置自增要按值返回对象！！！！！初始化也要初始成值！！！！！
+    // 包括 +, - 什么的也都要按值返回对象
+    Score operator++(int){
+        Score temp = *this;
+        for(int i = 0; i &lt; 3; i++){
+            data[i]++;
+        }
+        return temp;
+    }
+
+
+};
+
+int main() {
+    Score a(2);
+    Score b(3);
+
+    a[1] = 7;
+
+    const Score&amp; r = a;
+    cout &lt;&lt; r[1] &lt;&lt; endl;
+
+    Score c = a + b;
+    cout &lt;&lt; c &lt;&lt; endl;
+
+    c += b += Score(1);
+
+    Score old = c++;
+
+    cout &lt;&lt; old &lt;&lt; endl;
+    cout &lt;&lt; c &lt;&lt; endl;
+
+    cout &lt;&lt; static_cast&lt;int&gt;(c) &lt;&lt; endl;
+}</code></pre>
+<p>运行结果如下。</p>
+<pre class="highlight"><code class="language-text">7
+(5, 10, 5)
+(9, 14, 9)
+(10, 15, 10)
+35</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="site-comments" aria-labelledby="site-comments-title">
+  
+  <div class="study-discussion">
+    <h2 id="site-comments-title" class="no-number">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2zM8 9h8m-8 4h5"/></svg>
+      评论与交流
+    </h2>
+    <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io/discussions">GitHub Discussions <span aria-hidden="true">↗</span></a>
+  </div>
+  
+  <div class="giscus"
+       data-repo="Jiuchengovo/Jiuchengovo.github.io"
+       data-repo-id="R_kgDOSUBROw"
+       data-light-theme="https://jiuchengovo.github.io/theme/css/giscus-light.css?v=78fef8b51e30"
+       data-category="Announcements"
+       data-category-id="DIC_kwDOSUBRO84DIxJc"></div>
+  <p class="site-comments__status" role="status" hidden></p>
+  <noscript>启用 JavaScript 后即可加载评论，也可以前往 <a href="https://github.com/Jiuchengovo/Jiuchengovo.github.io/discussions">GitHub Discussions</a>。</noscript>
+</section>
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../polymorphism/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Lec 4 多态">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                Lec 4 多态
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../templates/" class="md-footer__link md-footer__link--next" aria-label="下一页: Lec 6 模板与泛型编程">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                Lec 6 模板与泛型编程
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Jiucheng
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.tracking", "navigation.footer", "navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "content.action.edit", "content.code.annotate", "content.code.copy", "content.code.select", "search.highlight", "search.share", "search.suggest", "toc.follow"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../theme/js/theme-sync.js?v=353ae7efeb08"></script>
+      
+        <script src="../../../theme/js/mathjax.js?v=0bc1c4b67faf"></script>
+      
+        <script src="../../../theme/js/hljs/highlight.min.js?v=837a6fa5b0c7"></script>
+      
+        <script src="../../../theme/js/hljs/x86asm.min.js?v=73c8d6a92761"></script>
+      
+        <script src="../../../theme/js/hljs/cmake.min.js?v=e107ee6d92a7"></script>
+      
+        <script src="../../../theme/js/hljs/http.min.js?v=fc86f0ebfcf9"></script>
+      
+        <script src="../../../theme/js/highlight.js?v=c8074d04b453"></script>
+      
+        <script src="../../../theme/js/site.js?v=3812fb26df9f"></script>
+      
+        <script src="../../../theme/js/site-home.js?v=5a35b9b62887"></script>
+      
+        <script src="../../../theme/js/site-terminal.js?v=22f26c7a9a2f"></script>
+      
+        <script src="../../../theme/js/site-friends.js?v=f3a338c7d6bc"></script>
+      
+        <script src="../../../theme/js/site-github.js?v=9e513e7475b7"></script>
+      
+        <script src="../../../theme/js/site-comments.js?v=45b9d1b1665e"></script>
+      
+    
+  </body>
+</html>
